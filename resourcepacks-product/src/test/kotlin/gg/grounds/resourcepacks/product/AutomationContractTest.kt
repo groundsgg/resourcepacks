@@ -450,6 +450,10 @@ class AutomationContractTest {
         assertEquals(listOf("build", "public-cdn"), mapping(jobs, "release-assets")["needs"])
         assertEquals(listOf("build", "release-assets"), mapping(jobs, "stable-channel")["needs"])
         assertEquals(
+            "${'$'}{{ needs.build.outputs.prerelease == 'false' }}",
+            mapping(jobs, "stable-channel")["if"],
+        )
+        assertEquals(
             mapOf(
                 "build" to mapOf("contents" to "read", "packages" to "read"),
                 "publish" to mapOf("contents" to "read", "packages" to "write"),
@@ -464,6 +468,7 @@ class AutomationContractTest {
                 "version" to "${'$'}{{ steps.release.outputs.version }}",
                 "commit" to "${'$'}{{ steps.release.outputs.commit }}",
                 "tag" to "${'$'}{{ steps.release.outputs.tag }}",
+                "prerelease" to "${'$'}{{ steps.release.outputs.prerelease }}",
             ),
             mapping(mapping(jobs, "build"), "outputs"),
         )
@@ -1277,6 +1282,11 @@ class AutomationContractTest {
                 "echo \"tag=\$tag\" >> \"\$GITHUB_OUTPUT\"",
                 "echo \"version=\$version\" >> \"\$GITHUB_OUTPUT\"",
                 "echo \"commit=\$RELEASE_COMMIT\" >> \"\$GITHUB_OUTPUT\"",
+                "version_core=\"\${version%%+*}\"",
+                "case \"\$version_core\" in",
+                "  *-*) echo \"prerelease=true\" >> \"\$GITHUB_OUTPUT\" ;;",
+                "  *) echo \"prerelease=false\" >> \"\$GITHUB_OUTPUT\" ;;",
+                "esac",
             )
             .joinToString("\n")
 
