@@ -235,6 +235,7 @@ jobs:
 
   stable-channel:
     needs: [build, release-assets]
+    if: ${{ !contains(needs.build.outputs.version, '-') }}
     runs-on: ubuntu-24.04
     environment: production
     permissions:
