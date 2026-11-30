@@ -16,7 +16,7 @@ class DialogueContributionTest {
         val mapper = JsonMapper.builder().build()
         val manifest =
             mapper.readTree(checkNotNull(javaClass.getResourceAsStream(base + "manifest.json")))
-        assertEquals(617, manifest.get("files").size())
+        assertEquals(624, manifest.get("files").size())
         val sounds =
             mapper.readTree(
                 checkNotNull(javaClass.getResourceAsStream(base + "assets/dialogue/sounds.json"))
@@ -248,5 +248,45 @@ class DialogueContributionTest {
                     assertEquals(advance, rightmostAlpha + 2, character)
                 }
             }
+    }
+
+    @Test
+    fun `fixed Guide messages resolve one recording with approved source identity`() {
+        val base = "/grounds-dialogue/grounds-26.3/"
+        val mapper = JsonMapper.builder().build()
+        fun read(path: String) =
+            checkNotNull(javaClass.getResourceAsStream(base + path)).use { it.readBytes() }
+        val metadata = mapper.readTree(read("assets/dialogue/guide/utterances.json"))
+        val sounds = mapper.readTree(read("assets/dialogue/sounds.json"))
+        assertEquals("grounds:lobby-guide", metadata.get("dialogueId").asString())
+        assertEquals("guide", metadata.get("speakerRole").asString())
+        val expected =
+            mapOf(
+                "welcome" to "start",
+                "games" to "games",
+                "travel" to "travel",
+                "orientation" to "orientation",
+                "unavailable" to "menu_unavailable",
+                "farewell" to "farewell",
+            )
+        assertEquals(expected.keys, metadata.get("messages").properties().map { it.key }.toSet())
+        for ((key, node) in expected) {
+            val row = metadata.get("messages").get(key)
+            assertEquals(node, row.get("nodeId").asString())
+            val sound = sounds.get("guide/language/v03/$key").get("sounds")
+            assertEquals(1, sound.size())
+            assertEquals("dialogue:guide/language/v03/$key", sound.get(0).get("name").asString())
+            val bytes = read("assets/dialogue/sounds/guide/language/v03/$key.ogg")
+            val hash =
+                java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") {
+                    "%02x".format(it)
+                }
+            assertEquals(hash, row.get("fileSha256").asString())
+            assertEquals(
+                setOf("de", "en"),
+                row.get("expectedTextSha256").properties().map { it.key }.toSet(),
+            )
+        }
+        DialogueContribution.create()
     }
 }
