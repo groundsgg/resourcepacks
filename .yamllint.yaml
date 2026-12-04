@@ -1,0 +1,9 @@
+---
+extends: default
+rules:
+  # Workflow shell commands retain their exact single-line quoting.
+  line-length: disable
+  # GitHub Actions uses the unquoted `on` event key.
+  truthy:
+    check-keys: false
+  document-start: disable

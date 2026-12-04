@@ -24,6 +24,7 @@ jobs:
       version: ${{ steps.release.outputs.version }}
       commit: ${{ steps.release.outputs.commit }}
       tag: ${{ steps.release.outputs.tag }}
+      prerelease: ${{ steps.release.outputs.prerelease }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -52,6 +53,11 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "commit=$RELEASE_COMMIT" >> "$GITHUB_OUTPUT"
+          version_core="${version%%+*}"
+          case "$version_core" in
+            *-*) echo "prerelease=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "prerelease=false" >> "$GITHUB_OUTPUT" ;;
+          esac
       - name: Build the exact four artifacts
         run: ./gradlew --no-build-cache :resourcepacks-product:buildPackSet -PpackSetVersion='${{ steps.release.outputs.version }}' -PprovenanceCommit='${{ steps.release.outputs.commit }}' -PpublicationType=release -PpublicationId='${{ steps.release.outputs.tag }}' -PreleaseOutput="$RUNNER_TEMP/release"
       - name: Locally verify the immutable release
@@ -235,6 +241,7 @@ jobs:
 
   stable-channel:
     needs: [build, release-assets]
+    if: ${{ needs.build.outputs.prerelease == 'false' }}
     runs-on: ubuntu-24.04
     environment: production
     permissions:

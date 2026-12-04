@@ -20,6 +20,8 @@ val importDialogueAssets by
         inputs.files(dialogueAssets)
         inputs.file(rootProject.file("tools/import_dialogue_assets.py"))
         inputs.file(rootProject.file("tools/compile_npc_models.py"))
+        inputs.file(rootProject.file("tools/import_guide_utterances.py"))
+        inputs.dir("src/main/resources/grounds-dialogue/utterances")
         inputs.dir("src/main/resources/grounds-dialogue/theme")
         inputs.files(fileTree("src/main/resources/grounds-dialogue/voice"))
         outputs.dir(generatedResources)
@@ -31,6 +33,7 @@ val importDialogueAssets by
                 file("src/main/resources/grounds-dialogue/theme"),
                 generatedResources.get().asFile,
                 file("src/main/resources/grounds-dialogue/voice"),
+                file("src/main/resources/grounds-dialogue/utterances"),
             )
         }
     }

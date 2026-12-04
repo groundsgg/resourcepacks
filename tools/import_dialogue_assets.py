@@ -117,7 +117,7 @@ def add_guide_voice_assets(files, voice_source):
     files.update(additions)
 
 
-def main(artifact, overlay, output, voice_source=None):
+def main(artifact, overlay, output, voice_source=None, utterance_source=None):
     artifact = Path(artifact)
     if digest(artifact.read_bytes()) != ARTIFACT_SHA256:
         raise ValueError("Dialogue release artifact SHA-256 mismatch")
@@ -138,6 +138,9 @@ def main(artifact, overlay, output, voice_source=None):
         files[name] = texture.read_bytes()
     if voice_source is not None:
         add_guide_voice_assets(files, voice_source)
+    if utterance_source is not None:
+        from import_guide_utterances import add_guide_utterances
+        add_guide_utterances(files, utterance_source)
     manifest["files"] = {name: digest(value) for name, value in files.items()}
     manifest["pin"] = digest(canonical({key: manifest[key] for key in ("profile", "files", "glyphs")}))
     files["manifest.json"] = canonical(manifest)

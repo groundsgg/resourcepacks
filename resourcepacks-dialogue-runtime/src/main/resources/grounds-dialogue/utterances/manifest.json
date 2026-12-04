@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "dialogueId": "grounds:lobby-guide",
+  "speakerRole": "guide",
+  "utteranceVersion": "v03",
+  "messages": {
+    "welcome": {
+      "nodeId": "start",
+      "texts": {
+        "de": "Hallo! Ich bin dein Guide. Was möchtest du tun?",
+        "en": "Hi! I’m your guide. What would you like to do?"
+      },
+      "groundsText": "Etavé! Mi norila ni ti. Ti nemi temi ma va?",
+      "spokenText": "Etavé! Mi norila ni ti. Ti nemi temi ma va?",
+      "fileSha256": "be78c70c4980ee930dbb4c620f7b0791aa1bd45b9806408c8111f4417aa0ebe6"
+    },
+    "games": {
+      "nodeId": "games",
+      "texts": {
+        "de": "Mit dem Kompass im ersten Hotbar-Slot kannst du die verfügbaren Spiele ansehen und einen Modus auswählen.",
+        "en": "Use the compass in your first hotbar slot to browse available games. You can choose a mode there."
+      },
+      "groundsText": "Ti pana rena ri lumana sela su selu ena sali pali ni hota ni ti. Ti pana temu modu nalo.",
+      "spokenText": "Ti pana rena ri lumana sela su selu ena sali pali ni hota ni ti. Ti pana temu modu nalo.",
+      "fileSha256": "e0a6e05812dc225769997548f865629406782d9c416f2def1e8856895cdd0d24"
+    },
+    "travel": {
+      "nodeId": "travel",
+      "texts": {
+        "de": "Im Navigator kannst du eine andere Lobby oder Region wählen.",
+        "en": "The navigator lets you choose another lobby or region."
+      },
+      "groundsText": "Ti pana temu lobi soma vo ranu soma ena navora.",
+      "spokenText": "Ti pana temu lobi soma vo ranu soma ena navora.",
+      "fileSha256": "8593ca7d38cc5dec1717658bbdd263cc057c30ead83e5689d25459df09b00441"
+    },
+    "orientation": {
+      "nodeId": "orientation",
+      "texts": {
+        "de": "Mit /spawn kehrst du zum Lobby-Spawn zurück.",
+        "en": "Use /spawn to return to the lobby spawn."
+      },
+      "groundsText": "Ti hama ta senu ni lobi su /spawn.",
+      "spokenText": "Ti hama ta senu ni lobi su salaspon.",
+      "fileSha256": "723da83023c6024e60efcb910fb5936d11f50dc413f73804296bb3c94585a606"
+    },
+    "unavailable": {
+      "nodeId": "menu_unavailable",
+      "texts": {
+        "de": "Dieses Menü ist gerade nicht verfügbar. Bitte versuche es später noch einmal.",
+        "en": "That menu isn’t available right now. Please try again later."
+      },
+      "groundsText": "Moru nu sela numi. Mali peli vanu numa.",
+      "spokenText": "Moru nu sela numi. Mali peli vanu numa.",
+      "fileSha256": "20746ef0625dee32ebe3cb23fe1f7faf6addf49c0ab78b4cf170b35d058491d3"
+    },
+    "farewell": {
+      "nodeId": "farewell",
+      "texts": {
+        "de": "Bis bald! Viel Spaß auf Grounds.",
+        "en": "See you around! Have fun on Grounds."
+      },
+      "groundsText": "Venalu! Mela ena Grounds.",
+      "spokenText": "Venalu! Mela ena Grounds.",
+      "fileSha256": "cbc5b9938b31eab8ab13b7a3260282f602d00a6f5849b3fc6dee9f1c153ad6bb"
+    }
+  }
+}

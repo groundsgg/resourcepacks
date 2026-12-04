@@ -60,6 +60,7 @@ export async function advanceChannel({channel,release,bucket,endpoint,accessKey,
   const endpointUrl=endpointFor(endpoint); const view=assertReleaseArtifactContract(release); const artifact=view.artifacts.find(value=>value.role==='manifest');
   if (!artifact) fail('release manifest contract missing');
   const publication=view.manifest.publication;
+  if (channel === 'stable' && view.manifest.version.split('+')[0].includes('-')) throw new Error('prerelease cannot advance Stable');
   if ((channel === 'stable' && publication.type !== 'release') || (channel === 'edge' && publication.type !== 'build')) throw new Error('channel target publication mismatch');
   const desired=encodeChannel({channel,sequence,publication,manifest:{sha256:artifact.sha256,size:artifact.size}}); const key=`resourcepacks/packsets/grounds-global/channels/${channel}.json`; const s3=clientFor({endpoint:endpointUrl,accessKey,secretKey,s3Client});
   await exactManifest(s3,bucket,artifact.key,artifact,timeoutMs);

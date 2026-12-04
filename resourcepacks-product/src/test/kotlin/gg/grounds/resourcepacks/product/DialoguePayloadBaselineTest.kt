@@ -18,7 +18,14 @@ class DialoguePayloadBaselineTest {
         val manifest = JsonMapper.builder().build().readTree(read("manifest.json"))
         val files = manifest.get("files")
         val futureVoicePaths =
-            setOf("assets/dialogue/sounds.json", "assets/dialogue/guide/voice-bank.json") +
+            setOf(
+                "assets/dialogue/sounds.json",
+                "assets/dialogue/guide/voice-bank.json",
+                "assets/dialogue/guide/utterances.json",
+            ) +
+                listOf("welcome", "games", "travel", "orientation", "unavailable", "farewell").map {
+                    "assets/dialogue/sounds/guide/language/v03/$it.ogg"
+                } +
                 (1..3).map { "assets/dialogue/sounds/guide/end%02d.ogg".format(it) }
         val existingPayloads = files.properties().filterNot { it.key in futureVoicePaths }
         assertEquals(612, existingPayloads.size)
