@@ -36,6 +36,9 @@ internal object PauseMenuPack {
             "es" to ("Volver a Grounds" to "Salir de Grounds"),
         )
 
+    private val settingsLabels =
+        mapOf("en" to "Settings", "de" to "Einstellungen", "fr" to "Paramètres", "es" to "Ajustes")
+
     val vanillaClaims: Set<VanillaPathClaim> =
         (listOf("assets/minecraft/font/default.json") + languages.map(::languagePath))
             .map { VanillaPathClaim(PackPath.of(it)) }
@@ -55,11 +58,14 @@ internal object PauseMenuPack {
             ),
         ) +
             languages.map { language ->
-                val labels = buttonLabels[language.substringBefore('_')]
+                val family = language.substringBefore('_')
+                val labels = buttonLabels[family]
+                val settings = settingsLabels[family] ?: settingsLabels.getValue("en")
                 val json =
                     labels?.let { (back, disconnect) ->
-                        """{"menu.game":"$LOGO","menu.returnToGame":"$back","menu.disconnect":"$disconnect"}"""
-                    } ?: """{"menu.game":"$LOGO"}"""
+                        """{"menu.game":"$LOGO","menu.returnToGame":"$back","menu.disconnect":"$disconnect","key.advancements":"$settings","gui.advancements":"$settings"}"""
+                    }
+                        ?: """{"menu.game":"$LOGO","key.advancements":"$settings","gui.advancements":"$settings"}"""
                 PackEntry.text(languagePath(language), json)
             }
 
