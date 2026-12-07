@@ -1,9 +1,11 @@
 package gg.grounds.resourcepacks.product
 
 import java.util.zip.ZipFile
+import javax.imageio.ImageIO
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 
 class SettingsControlsPackTest {
     @Test
@@ -18,6 +20,22 @@ class SettingsControlsPackTest {
                         built.single { it.pack.role == PackRole.PLATFORM }.scratchFile
                     )
                 ZipFile(platform.toFile()).use { zip ->
+                    for ((path, size) in
+                        mapOf(
+                            "assets/minecraft/textures/gui/advancements/window.png" to 256,
+                            "assets/grounds/textures/gui/settings_shortcut.png" to 16,
+                        )) {
+                        val entry = assertNotNull(zip.getEntry(path), path)
+                        val image = zip.getInputStream(entry).use(ImageIO::read)
+                        assertEquals(size, image.width, path)
+                        assertEquals(size, image.height, path)
+                        assertTrue(
+                            (0 until size).all { y ->
+                                (0 until size).all { x -> image.getRGB(x, y) ushr 24 == 0 }
+                            },
+                            "The shortcut must not flash a visible advancement surface: $path",
+                        )
+                    }
                     val mapper = tools.jackson.databind.json.JsonMapper()
                     mapOf(
                             "en_us" to "Settings",

@@ -133,6 +133,7 @@ internal object ProductGraph {
                     .withWelcomeFont(held)
                     .withConnectionFont()
                     .withPauseMenu()
+                    .withSettingsShortcut()
             val contentContribution =
                 ContentContribution.withModels(held)
                     .withLicense(held.getValue(CONTENT_LICENSE_SOURCE), CONTENT_LICENSE_ENTRY)
@@ -254,6 +255,16 @@ internal object ProductGraph {
             requires,
         )
     }
+
+    private fun PackContribution.withSettingsShortcut(): PackContribution =
+        PackContribution(
+            id,
+            supportedFormats,
+            entries + SettingsShortcutPack.entries(),
+            vanillaClaims + SettingsShortcutPack.vanillaClaims,
+            provides,
+            requires,
+        )
 
     private fun PackContribution.withPauseMenu(): PackContribution =
         PackContribution(
