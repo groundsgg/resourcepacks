@@ -129,7 +129,7 @@ class MenuPackTest {
     private companion object {
         /** SHA-256 over sorted generator PNG paths, dimensions, and normalized RGBA pixels. */
         const val MENU_SPRITE_PIXELS_SHA256 =
-            "9d26b58fb209a96b05f67749c697024e2a0946e31994f9e0e09356decb936c00"
+            "ef72438e721d118747b3d24a3c2d10f8694c1c9a2bf795adfb3a22f96d840b5a"
 
         /** Generator output pins plus the preserved legacy sprite and product shader baselines. */
         val MENU_EXPECTATIONS: Map<String, Pair<Long, String>> =
@@ -348,7 +348,7 @@ class MenuPackTest {
                 "assets/grounds/textures/font/menu/v4_card_tall_edge.png" to
                     (73L to "500712b751e3afe966d7fcdae64dc0e73c472672c2e41b717ce8752ce77b41b6"),
                 "assets/grounds/textures/font/menu/v4_close.png" to
-                    (146L to "c9a6f889fd77d6a73a532d2ed1f546d2d72c1232900d17f0e9b14dd5e3aa779a"),
+                    (159L to "d4a26b4644b5961cd7d3bfd260276b46e0612bf5f00136f3454f28906ee83881"),
                 "assets/grounds/textures/font/menu/v4_compact_card.png" to
                     (88L to "f0e76ac9bac0481a5645ee2b778d73d2e3702d9ae47a3fac4dcc53482a0b5d31"),
                 "assets/grounds/textures/font/menu/v4_compact_card_edge.png" to
@@ -370,11 +370,11 @@ class MenuPackTest {
                 "assets/grounds/textures/font/menu/v4_compact_frame_top.png" to
                     (86L to "1af701eb1d18f8b98871b6e3eec14a2ceb197de3b83877c0b165aa38694a0b4c"),
                 "assets/grounds/textures/font/menu/v4_compact_language.png" to
-                    (134L to "af4947abd423036cccef16a0de7ff67c00693c4ae4f586edb9146ea49d13c85f"),
+                    (138L to "9e55b38bf3f44e11e01a26225a46bd0b26d5c402878591dd77b4d4555c95dc54"),
                 "assets/grounds/textures/font/menu/v4_compact_tab.png" to
-                    (123L to "ea2c8bafe6e4f1bbb8e56e8294a684b8421a52b79e521abdb5226151bcb2b91d"),
+                    (129L to "fb7b490ae8f0ed4f408be7e0a8a98188493ceebb7e097f4ac55656e23aa46662"),
                 "assets/grounds/textures/font/menu/v4_compact_tab_selected.png" to
-                    (132L to "f93c0abe12edf25e6b13df7af5243bbf3e083dea8a7ea2910fca0aa4531e6d2b"),
+                    (132L to "aa85c7dbc193c5ee094ff754e7a4e1a8af916416759214e31f0b977ca633f725"),
                 "assets/grounds/textures/font/menu/v4_dim.png" to
                     (95L to "ecb29685fafc60c9143b569239984b389b32c1af1425856c8065d1770d056694"),
                 "assets/grounds/textures/font/menu/v4_dim_edge.png" to
@@ -462,27 +462,27 @@ class MenuPackTest {
                 "assets/grounds/textures/font/menu/v4_language_chevron.png" to
                     (83L to "ba50b2df56c6b97e006d397a69730f3cab3352fa372b2cd1e24a477967009840"),
                 "assets/grounds/textures/font/menu/v4_language_option.png" to
-                    (134L to "af4947abd423036cccef16a0de7ff67c00693c4ae4f586edb9146ea49d13c85f"),
+                    (138L to "9e55b38bf3f44e11e01a26225a46bd0b26d5c402878591dd77b4d4555c95dc54"),
                 "assets/grounds/textures/font/menu/v4_language_selected.png" to
-                    (210L to "9d25745652e9f7da78093e9df84d431618e8a16ed6ce79f9f14d14f1f5e97252"),
+                    (216L to "021122f61c6c0bfd2acd723ab3132ae9e264f60daf2e1ad2b5686f923d4bc54b"),
                 "assets/grounds/textures/font/menu/v4_language_wide.png" to
-                    (140L to "fe45d34e6b36e81ee62e21a3d329f8405ae9f6a282c64c849b7f310d61adcae9"),
+                    (145L to "f2dd69268432fc8f1a3648ffe99099d4a8742905fa8fc86605eeeee788308e1f"),
                 "assets/grounds/textures/font/menu/v4_language_wide_selected.png" to
-                    (219L to "86d228cf32e5a2e3c18cd3a49490adf6dd84ea949ddc66e9d9921cc2e9ebb35c"),
+                    (225L to "e96086f3c1721fc140f4903b359c58c60dba57506479a9b268caa51387aae824"),
                 "assets/grounds/textures/font/menu/v4_map_backdrop.png" to
                     (110L to "746324d50f5fc0296d1541928a63a9fceccb67d2d5f8f621493a2e8c382950dc"),
                 "assets/grounds/textures/font/menu/v4_map_backdrop_edge.png" to
                     (77L to "f7a03a8a40a6a0c4cffea0d70338eaa0f84bf2fa319fae56cce79ebbcb7d2369"),
                 "assets/grounds/textures/font/menu/v4_mode_automatic.png" to
-                    (178L to "7b2f28e0fc5fdea9bcb1607f270b56fbb55036a0259f0e82bd37cfd60a1b0668"),
+                    (159L to "16660b61694493262ecdbd5e475bd8f6532611295330aecb282eedbaaa0f1fe9"),
                 "assets/grounds/textures/font/menu/v4_mode_check.png" to
                     (113L to "9e4860d45bdbad06a0113da2da9de06381bb330adab46c84d8459d0b47c08e0e"),
                 "assets/grounds/textures/font/menu/v4_mode_manual.png" to
-                    (177L to "43f9a5ea3ebb1925f5d10fc078ee6a5af815f1a36c812944408fff096a450749"),
+                    (159L to "834a453f615ecf0a9f0baba55d26615d51b930a59977f8569f2018a1b02944ba"),
                 "assets/grounds/textures/font/menu/v4_tab.png" to
-                    (123L to "ea2c8bafe6e4f1bbb8e56e8294a684b8421a52b79e521abdb5226151bcb2b91d"),
+                    (129L to "fb7b490ae8f0ed4f408be7e0a8a98188493ceebb7e097f4ac55656e23aa46662"),
                 "assets/grounds/textures/font/menu/v4_tab_selected.png" to
-                    (132L to "f93c0abe12edf25e6b13df7af5243bbf3e083dea8a7ea2910fca0aa4531e6d2b"),
+                    (132L to "aa85c7dbc193c5ee094ff754e7a4e1a8af916416759214e31f0b977ca633f725"),
                 "assets/grounds/textures/font/menu/v4_vanilla_toggle_off.png" to
                     (374L to "d06158b7b35b9f4d6857ed35b809ca33b843f2e49708343846c190ea84b4e2ad"),
                 "assets/grounds/textures/font/menu/v4_vanilla_toggle_on.png" to
@@ -492,7 +492,7 @@ class MenuPackTest {
                 "assets/minecraft/shaders/core/gui.vsh" to
                     (3_927L to "be1cacd587abd7e2bb3dccefc9fbdb484cc83300079958bffbd0215bd05086c8"),
                 "assets/grounds/licenses/vanilla-settings-texture-provenance.json" to
-                    (5_263L to "d7ac92bf6c27e5567b906e7f82be0e8310b75f2aa233a280b09ba60cfe6261b7"),
+                    (5_253L to "50c60d0fb3907568a0bb26014c92eb5e239e024a1f4ea56aabd933aa19e4459d"),
             )
     }
 }

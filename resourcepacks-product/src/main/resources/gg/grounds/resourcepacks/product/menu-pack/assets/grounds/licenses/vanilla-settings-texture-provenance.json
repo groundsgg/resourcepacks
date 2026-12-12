@@ -3,7 +3,7 @@
   "clientSha1": "e877b6a07acd633fb3bb475002175cec036e7b87",
   "clientUrl": "https://piston-data.mojang.com/v1/objects/e877b6a07acd633fb3bb475002175cec036e7b87/client.jar",
   "source": "Mojang Vanilla client textures; Origin Realms is visual reference only",
-  "derivation": "Native1:1 icon crops centered in18px; widgets follow exact official nine_slice metadata. Inventory body crop80,40,9,9; top80,0,9,9; side0/173,30,3,9; bottom last3rows80,163,9,3. Cards retain unmodified inventory body gray198. Opaque neutral header derives inventory body gray198 to78 using integer tint base198. Color transforms preserve source luminance. No vector or smoothed raster. Outer panel reserves four9x9 original inventory corner crops at0,0;167,0;0,157;167,157 before fills, preserving alpha and complete5px outer transitions; inner4x4 uses clean body198 to avoid unrelated inventory slot content. Decode native grayscale PNG samples directly without ImageIO CS_GRAY transfer conversion. Native beacon22x22 button and selected variant use explicit1px border slices (no mcmeta), tiled flat20x20 center. Selected gold is a Grounds center-only adaptation; pressed perimeter remains unchanged. Existing green slider tint calibrated to encoded center46 (base46 -> RGB56,130,40) after removing implicit CS_GRAY conversion; original green-state visibility retained. Header remains inventory198 -> neutral78. Close button retains original beacon perimeter and Vanilla cross pixels; only center is declared Grounds red185,70,70 (base139).",
+  "derivation": "Native1:1 icon crops centered in18px; original grayscale PNG channel values are retained without ImageIO CS_GRAY transfer. Inventory body crop80,40,9,9 remains198; header198->78. Inventory original176x166 perimeter/corners use exact outer5px transitions and alpha; corner interior4x4 uses clean body198 instead of slot content. GroundClassicButton composes original widget/button.png official border3 black outer perimeter; inset1 text_field_highlighted.png official border1 resized(w-2,h-3), white255->highlight186; beacon flat20x20 crop1,1 maps139->face148; inventory shadow85 crop80,163,9,1 maps->88,88,90 atrowh-2. Selected face only230,187,54; close face only185,70,70 with unchanged original cross pixels. Green slider tint uses rawcenter46 base46 ->56,130,40. These are declared Grounds source-piece/color adaptations, not source-pixel or OR identity. No vector, smoothing, OR pixel reuse or product world-texture override.",
   "entries": {
     "assets/minecraft/textures/gui/container/inventory.png": "c2f850076ad7ebd7a1b27d017fe5f66ac388f54de374de988cb79f86b1d59a65",
     "assets/minecraft/textures/gui/sprites/icon/checkmark.png": "06d09162aa3f2145f3c31f817a65cf4ef78eca561d4832fd17a078096afdd3db",
@@ -32,6 +32,8 @@
     "assets/minecraft/textures/item/nether_star.png": "1378e77a3ff64e219a3fa7d5812340a4b4c96c7b2066b728df1940a4f61b89f1",
     "assets/minecraft/textures/item/repeater.png": "d2a06fb81b5fff5e7164778519f79e3ce4d1001d9534a11120d4d4fe52312faf",
     "assets/minecraft/textures/gui/sprites/container/beacon/button.png": "a1233dfc02251f123dc3fe13313ff96ae6612f976642c5549b19efcb63d79389",
-    "assets/minecraft/textures/gui/sprites/container/beacon/button_selected.png": "6063c14f59a38b39f3ea4682e9dde7885daf89762f42e32f52daedd42920cd18"
+    "assets/minecraft/textures/gui/sprites/container/beacon/button_selected.png": "6063c14f59a38b39f3ea4682e9dde7885daf89762f42e32f52daedd42920cd18",
+    "assets/minecraft/textures/gui/sprites/widget/text_field_highlighted.png": "5495b8c462529aea99e953a67916026de845eeb6065cccf2b4a093d10f9151bb",
+    "assets/minecraft/textures/gui/sprites/widget/text_field_highlighted.png.mcmeta": "d7dd31a632fe41be64e07ef0676b726e50f0af053e638742ec1f6f9550a1b7e5"
   }
 }

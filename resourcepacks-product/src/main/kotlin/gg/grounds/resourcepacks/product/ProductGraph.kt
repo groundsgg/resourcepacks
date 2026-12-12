@@ -1033,8 +1033,8 @@ internal object ProductGraph {
                 ),
             "menu/v4_close.png" to
                 ArtworkExpectation(
-                    146,
-                    "c9a6f889fd77d6a73a532d2ed1f546d2d72c1232900d17f0e9b14dd5e3aa779a",
+                    159,
+                    "d4a26b4644b5961cd7d3bfd260276b46e0612bf5f00136f3454f28906ee83881",
                 ),
             "menu/v4_compact_card.png" to
                 ArtworkExpectation(
@@ -1088,18 +1088,18 @@ internal object ProductGraph {
                 ),
             "menu/v4_compact_language.png" to
                 ArtworkExpectation(
-                    134,
-                    "af4947abd423036cccef16a0de7ff67c00693c4ae4f586edb9146ea49d13c85f",
+                    138,
+                    "9e55b38bf3f44e11e01a26225a46bd0b26d5c402878591dd77b4d4555c95dc54",
                 ),
             "menu/v4_compact_tab.png" to
                 ArtworkExpectation(
-                    123,
-                    "ea2c8bafe6e4f1bbb8e56e8294a684b8421a52b79e521abdb5226151bcb2b91d",
+                    129,
+                    "fb7b490ae8f0ed4f408be7e0a8a98188493ceebb7e097f4ac55656e23aa46662",
                 ),
             "menu/v4_compact_tab_selected.png" to
                 ArtworkExpectation(
                     132,
-                    "f93c0abe12edf25e6b13df7af5243bbf3e083dea8a7ea2910fca0aa4531e6d2b",
+                    "aa85c7dbc193c5ee094ff754e7a4e1a8af916416759214e31f0b977ca633f725",
                 ),
             "menu/v4_dim.png" to
                 ArtworkExpectation(
@@ -1318,23 +1318,23 @@ internal object ProductGraph {
                 ),
             "menu/v4_language_option.png" to
                 ArtworkExpectation(
-                    134,
-                    "af4947abd423036cccef16a0de7ff67c00693c4ae4f586edb9146ea49d13c85f",
+                    138,
+                    "9e55b38bf3f44e11e01a26225a46bd0b26d5c402878591dd77b4d4555c95dc54",
                 ),
             "menu/v4_language_selected.png" to
                 ArtworkExpectation(
-                    210,
-                    "9d25745652e9f7da78093e9df84d431618e8a16ed6ce79f9f14d14f1f5e97252",
+                    216,
+                    "021122f61c6c0bfd2acd723ab3132ae9e264f60daf2e1ad2b5686f923d4bc54b",
                 ),
             "menu/v4_language_wide.png" to
                 ArtworkExpectation(
-                    140,
-                    "fe45d34e6b36e81ee62e21a3d329f8405ae9f6a282c64c849b7f310d61adcae9",
+                    145,
+                    "f2dd69268432fc8f1a3648ffe99099d4a8742905fa8fc86605eeeee788308e1f",
                 ),
             "menu/v4_language_wide_selected.png" to
                 ArtworkExpectation(
-                    219,
-                    "86d228cf32e5a2e3c18cd3a49490adf6dd84ea949ddc66e9d9921cc2e9ebb35c",
+                    225,
+                    "e96086f3c1721fc140f4903b359c58c60dba57506479a9b268caa51387aae824",
                 ),
             "menu/v4_map_backdrop.png" to
                 ArtworkExpectation(
@@ -1348,8 +1348,8 @@ internal object ProductGraph {
                 ),
             "menu/v4_mode_automatic.png" to
                 ArtworkExpectation(
-                    178,
-                    "7b2f28e0fc5fdea9bcb1607f270b56fbb55036a0259f0e82bd37cfd60a1b0668",
+                    159,
+                    "16660b61694493262ecdbd5e475bd8f6532611295330aecb282eedbaaa0f1fe9",
                 ),
             "menu/v4_mode_check.png" to
                 ArtworkExpectation(
@@ -1358,18 +1358,18 @@ internal object ProductGraph {
                 ),
             "menu/v4_mode_manual.png" to
                 ArtworkExpectation(
-                    177,
-                    "43f9a5ea3ebb1925f5d10fc078ee6a5af815f1a36c812944408fff096a450749",
+                    159,
+                    "834a453f615ecf0a9f0baba55d26615d51b930a59977f8569f2018a1b02944ba",
                 ),
             "menu/v4_tab.png" to
                 ArtworkExpectation(
-                    123,
-                    "ea2c8bafe6e4f1bbb8e56e8294a684b8421a52b79e521abdb5226151bcb2b91d",
+                    129,
+                    "fb7b490ae8f0ed4f408be7e0a8a98188493ceebb7e097f4ac55656e23aa46662",
                 ),
             "menu/v4_tab_selected.png" to
                 ArtworkExpectation(
                     132,
-                    "f93c0abe12edf25e6b13df7af5243bbf3e083dea8a7ea2910fca0aa4531e6d2b",
+                    "aa85c7dbc193c5ee094ff754e7a4e1a8af916416759214e31f0b977ca633f725",
                 ),
             "menu/v4_vanilla_toggle_off.png" to
                 ArtworkExpectation(

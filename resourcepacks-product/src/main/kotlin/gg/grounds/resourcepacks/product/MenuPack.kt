@@ -71,6 +71,6 @@ internal object MenuPack {
             "assets/minecraft/shaders/core/gui.vsh" to
                 (3_927L to "be1cacd587abd7e2bb3dccefc9fbdb484cc83300079958bffbd0215bd05086c8"),
             "assets/grounds/licenses/vanilla-settings-texture-provenance.json" to
-                (5_263L to "d7ac92bf6c27e5567b906e7f82be0e8310b75f2aa233a280b09ba60cfe6261b7"),
+                (5_253L to "50c60d0fb3907568a0bb26014c92eb5e239e024a1f4ea56aabd933aa19e4459d"),
         )
 }
