@@ -129,14 +129,104 @@ class MenuPackTest {
     private companion object {
         /** SHA-256 over sorted generator PNG paths, dimensions, and normalized RGBA pixels. */
         const val MENU_SPRITE_PIXELS_SHA256 =
-            "9a8e9822b2b8ecb4dfe4a4319e438ede6e146620de5f1989bb8bc8eb4c70d943"
+            "4a6dce5665fbeb5e9c63591d1b772f259e1c05cbb7aa2bee81bf14e4e33e22a5"
 
         /** Generator output pins plus the preserved legacy sprite and product shader baselines. */
         val MENU_EXPECTATIONS: Map<String, Pair<Long, String>> =
             mapOf(
+                "assets/grounds/font/menu/current_art.json" to
+                    (47023L to "d75886d04efff040c4b926e63ca37d4669a1d614b995af22f59f0dc8ca0d825b"),
+                "assets/grounds/font/menu/modal_base_art_49.json" to
+                    (254L to "520510a945509fc430770ef36508abcec50db4fb6cf1e733276adf73a45c4486"),
+                "assets/grounds/font/menu/modal_base_art_53.json" to
+                    (724L to "228e319a4a61913a1d27b6f34bfc70c23bdae0b33edbfde58fe589a1223f60da"),
+                "assets/grounds/font/menu/modal_current_art_120.json" to
+                    (131L to "9f847418073a2aa41cc965c23439daa90febe71a2604796fdbe9c181456f9367"),
+                "assets/grounds/font/menu/modal_current_art_53.json" to
+                    (688L to "f1dedcad8ce8c31acbaeb1434781e248325add61f27d4470d89601390d77d295"),
+                "assets/grounds/textures/font/menu/v4_current_icon_alerts.png" to
+                    (264L to "a9c80df81deffcd909f5278f7826d3f66f3a33c8488a4646d75edbe72306f1a6"),
+                "assets/grounds/textures/font/menu/v4_current_icon_auto_requeue.png" to
+                    (885L to "444fd6c1ac53d148f73b0bc59d4eb94b31026cce000f5d82be26846aac4c0208"),
+                "assets/grounds/textures/font/menu/v4_current_icon_chat.png" to
+                    (779L to "ef444903d7f4363b0cd948d22a326d2e321221ef6891bb75881c0b18ce495c38"),
+                "assets/grounds/textures/font/menu/v4_current_icon_chat_filter.png" to
+                    (250L to "0958a904153138d4008a1dfcea26ef00a0156ece8347924d4a204118b6319a66"),
+                "assets/grounds/textures/font/menu/v4_current_icon_friend_alerts.png" to
+                    (1019L to "87d798aa88d54e77a61689fd7e706193547116f254124300489447bee8c9d024"),
+                "assets/grounds/textures/font/menu/v4_current_icon_friend_requests.png" to
+                    (1014L to "d188ff8be0bbe23fd76469b6ada4fe674a2b7afff3603625cce0cce37c211494"),
+                "assets/grounds/textures/font/menu/v4_current_icon_gameplay.png" to
+                    (251L to "7161cb7442c5b552151e24a3d416554576f998ed59f453dd11c08a21b751b761"),
+                "assets/grounds/textures/font/menu/v4_current_icon_general.png" to
+                    (948L to "f08067d32ed27cf03c8cbab3ae37e3dccdbb2e1b4bc01e499db4966248bd9073"),
+                "assets/grounds/textures/font/menu/v4_current_icon_global_chat.png" to
+                    (916L to "5065db35bd317cdf6b472264cd14c7f9d8183fa070f55ffc8fd4db4dec925b65"),
+                "assets/grounds/textures/font/menu/v4_current_icon_language.png" to
+                    (1156L to "cf77e108191ac44b87d4aa84248642e8fe6e9adb051ae489e0ea4f8694fd42d0"),
+                "assets/grounds/textures/font/menu/v4_current_icon_match_sound.png" to
+                    (953L to "3adfe33446d91df1c48754cda4338c5eb7b0667e9f73a0c37a92ab531015f6aa"),
+                "assets/grounds/textures/font/menu/v4_current_icon_mention_sound.png" to
+                    (610L to "04fdad404875de4e992032da2cde10006d6f2d9c64704985a10468efe283ac76"),
+                "assets/grounds/textures/font/menu/v4_current_icon_particles.png" to
+                    (256L to "a3e6695a52ac7bf94c4e4bda91e3a8d9a6bee552f32c2a6f6326a9d9d2467a50"),
+                "assets/grounds/textures/font/menu/v4_current_icon_party_invites.png" to
+                    (1018L to "d8905e605b42cb4aebccc056fff159a0c1a0b61b82c4a593ffef76155eced203"),
+                "assets/grounds/textures/font/menu/v4_current_icon_party_voice.png" to
+                    (781L to "c6046c317071d3b5f5953b3b77f13d8e6388c6bc5a3b2ca813dcdf1fddd56af7"),
+                "assets/grounds/textures/font/menu/v4_current_icon_private_messages.png" to
+                    (974L to "ed18e5709ac734d038dfb8a16bcaeb306924eabf3f7ecb040d67b1d786e08800"),
+                "assets/grounds/textures/font/menu/v4_current_icon_region.png" to
+                    (262L to "08377a75166c15f74953f18f2e75e6c19b11658e85ba811f23b6486d8d0a856b"),
+                "assets/grounds/textures/font/menu/v4_current_icon_region_preference.png" to
+                    (262L to "08377a75166c15f74953f18f2e75e6c19b11658e85ba811f23b6486d8d0a856b"),
+                "assets/grounds/textures/font/menu/v4_current_icon_sidebar.png" to
+                    (1013L to "84f8a06b2b8f3d2351c5588a1c88017bade80095da80ead1594748d7eb1984df"),
+                "assets/grounds/textures/font/menu/v4_current_icon_social.png" to
+                    (1030L to "16a140f57d81c85da5343bd9d44d379c38a23d9f888eb74079d154f09edfda0b"),
+                "assets/grounds/textures/font/menu/v4_current_icon_voice.png" to
+                    (833L to "7ea1f4cdf6da5164b34590636df536b5b0a842525fa44eb100a751311b04084b"),
+                "assets/grounds/textures/font/menu/v4_current_icon_voice_hints.png" to
+                    (801L to "ad13db6b1e53312851f657c27f0f6a2d8cfea33230e5e0aaf07cd9e028f79fff"),
+                "assets/grounds/textures/font/menu/v4_current_nav_alerts.png" to
+                    (250L to "3b19f2d5c5d2f29b6bc656939a235183880f7222af9ec97bbd85e9a54c003dc5"),
+                "assets/grounds/textures/font/menu/v4_current_nav_chat.png" to
+                    (660L to "212221ba07a03e03189fa7cfb04c7f2e2bae57f4004504491ea83adce3319b15"),
+                "assets/grounds/textures/font/menu/v4_current_nav_gameplay.png" to
+                    (239L to "bb29921d587b034aa60cc490c357dd2dd441ed34ef9fad3e00f4f35c5193eb31"),
+                "assets/grounds/textures/font/menu/v4_current_nav_general.png" to
+                    (797L to "d6e2abf04a4583d2f989d7950aa915126ae6f91a2c6ac49092cdb4569bd7d440"),
+                "assets/grounds/textures/font/menu/v4_current_nav_region.png" to
+                    (240L to "45c1444c5cf8c3500703dc4a67bd369e03e9fedf4c3423ea2ca7b1a11f25284a"),
+                "assets/grounds/textures/font/menu/v4_current_nav_social.png" to
+                    (846L to "676f475ae63684100e20e307e34b5f0f1499c5387edaa85a58b612179e7a11f1"),
+                "assets/grounds/textures/font/menu/v4_current_popup_language.png" to
+                    (676L to "6b3efc49804deeb279b9ad2ac9a60054d22167786b7d5f99b8ca91265fea1fee"),
+                "assets/grounds/textures/font/menu/v4_material_tab_square28.png" to
+                    (574L to "344d1e9ea70a6eb3b00ae343293e864c673c417a0d0d119c321a06b0cb8010e6"),
+                "assets/grounds/textures/font/menu/v4_material_tab_square28_selected.png" to
+                    (605L to "bac5256cdfc659c6da3f9295149e4a0a402e4ce3d0b979b8854bf53b988831f5"),
+                "assets/grounds/textures/font/menu/v4_navigation28_icon_alerts.png" to
+                    (250L to "3b19f2d5c5d2f29b6bc656939a235183880f7222af9ec97bbd85e9a54c003dc5"),
+                "assets/grounds/textures/font/menu/v4_navigation28_icon_chat.png" to
+                    (172L to "21535c9aac9524b1b8dfbc831b0d49de60808f209a86340c7e7b9304a70294e2"),
+                "assets/grounds/textures/font/menu/v4_navigation28_icon_gameplay.png" to
+                    (239L to "bb29921d587b034aa60cc490c357dd2dd441ed34ef9fad3e00f4f35c5193eb31"),
+                "assets/grounds/textures/font/menu/v4_navigation28_icon_general.png" to
+                    (247L to "e9f76fb99296fad9b108eff1d2c07c7323807817f07aec7dbe888621d58ecd54"),
+                "assets/grounds/textures/font/menu/v4_navigation28_icon_region.png" to
+                    (240L to "45c1444c5cf8c3500703dc4a67bd369e03e9fedf4c3423ea2ca7b1a11f25284a"),
+                "assets/grounds/textures/font/menu/v4_navigation28_icon_social.png" to
+                    (525L to "27fde077bbeb1b5e88bbc233a680f10a000552761cd6c63ddf91e56cfb1a394b"),
+                "assets/grounds/textures/font/menu/v4_popup_surface.png" to
+                    (1095L to "f97f817eed659a416bb02a59dba4decffc5fe8408713271e101c407c9b024881"),
+                "assets/grounds/textures/font/menu/v4_region_map_backdrop.png" to
+                    (110L to "d957cdaa0d7978d31a18bd4d371438434c0b8237b5f2b4d3f23ce14023426bd9"),
+                "assets/grounds/textures/font/menu/v4_region_map_backdrop_edge.png" to
+                    (77L to "6126a0956c91ecdde6529943adab1158d9709a22d6def04b6993e61204de8377"),
                 "assets/grounds/font/menu/art.json" to
-                    (561_659L to
-                        "45bc2b9dba90039a76ffce24ff6a76c8be083eaff1e6653158ae08806e3ee59f"),
+                    (579_607L to
+                        "1dc2899ea9399dd5c9d6237b9b2086102671bf4cee784eb4ac519188400d66a9"),
                 "assets/grounds/font/menu/concept_header_0.json" to
                     (16_247L to "6ec62af7800a4beabd9a5f4725a121ad46be61e089c1cb42bc8551eaef223d07"),
                 "assets/grounds/font/menu/concept_header_1.json" to
