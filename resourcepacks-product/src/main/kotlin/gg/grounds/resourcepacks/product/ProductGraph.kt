@@ -561,6 +561,206 @@ internal object ProductGraph {
 
     private val MENU_ARTWORK =
         linkedMapOf(
+            "menu/v4_current_icon_alerts.png" to
+                ArtworkExpectation(
+                    264,
+                    "a9c80df81deffcd909f5278f7826d3f66f3a33c8488a4646d75edbe72306f1a6",
+                ),
+            "menu/v4_current_icon_auto_requeue.png" to
+                ArtworkExpectation(
+                    885,
+                    "444fd6c1ac53d148f73b0bc59d4eb94b31026cce000f5d82be26846aac4c0208",
+                ),
+            "menu/v4_current_icon_chat.png" to
+                ArtworkExpectation(
+                    779,
+                    "ef444903d7f4363b0cd948d22a326d2e321221ef6891bb75881c0b18ce495c38",
+                ),
+            "menu/v4_current_icon_chat_filter.png" to
+                ArtworkExpectation(
+                    250,
+                    "0958a904153138d4008a1dfcea26ef00a0156ece8347924d4a204118b6319a66",
+                ),
+            "menu/v4_current_icon_friend_alerts.png" to
+                ArtworkExpectation(
+                    1019,
+                    "87d798aa88d54e77a61689fd7e706193547116f254124300489447bee8c9d024",
+                ),
+            "menu/v4_current_icon_friend_requests.png" to
+                ArtworkExpectation(
+                    1014,
+                    "d188ff8be0bbe23fd76469b6ada4fe674a2b7afff3603625cce0cce37c211494",
+                ),
+            "menu/v4_current_icon_gameplay.png" to
+                ArtworkExpectation(
+                    251,
+                    "7161cb7442c5b552151e24a3d416554576f998ed59f453dd11c08a21b751b761",
+                ),
+            "menu/v4_current_icon_general.png" to
+                ArtworkExpectation(
+                    948,
+                    "f08067d32ed27cf03c8cbab3ae37e3dccdbb2e1b4bc01e499db4966248bd9073",
+                ),
+            "menu/v4_current_icon_global_chat.png" to
+                ArtworkExpectation(
+                    916,
+                    "5065db35bd317cdf6b472264cd14c7f9d8183fa070f55ffc8fd4db4dec925b65",
+                ),
+            "menu/v4_current_icon_language.png" to
+                ArtworkExpectation(
+                    1156,
+                    "cf77e108191ac44b87d4aa84248642e8fe6e9adb051ae489e0ea4f8694fd42d0",
+                ),
+            "menu/v4_current_icon_match_sound.png" to
+                ArtworkExpectation(
+                    953,
+                    "3adfe33446d91df1c48754cda4338c5eb7b0667e9f73a0c37a92ab531015f6aa",
+                ),
+            "menu/v4_current_icon_mention_sound.png" to
+                ArtworkExpectation(
+                    610,
+                    "04fdad404875de4e992032da2cde10006d6f2d9c64704985a10468efe283ac76",
+                ),
+            "menu/v4_current_icon_particles.png" to
+                ArtworkExpectation(
+                    256,
+                    "a3e6695a52ac7bf94c4e4bda91e3a8d9a6bee552f32c2a6f6326a9d9d2467a50",
+                ),
+            "menu/v4_current_icon_party_invites.png" to
+                ArtworkExpectation(
+                    1018,
+                    "d8905e605b42cb4aebccc056fff159a0c1a0b61b82c4a593ffef76155eced203",
+                ),
+            "menu/v4_current_icon_party_voice.png" to
+                ArtworkExpectation(
+                    781,
+                    "c6046c317071d3b5f5953b3b77f13d8e6388c6bc5a3b2ca813dcdf1fddd56af7",
+                ),
+            "menu/v4_current_icon_private_messages.png" to
+                ArtworkExpectation(
+                    974,
+                    "ed18e5709ac734d038dfb8a16bcaeb306924eabf3f7ecb040d67b1d786e08800",
+                ),
+            "menu/v4_current_icon_region.png" to
+                ArtworkExpectation(
+                    262,
+                    "08377a75166c15f74953f18f2e75e6c19b11658e85ba811f23b6486d8d0a856b",
+                ),
+            "menu/v4_current_icon_region_preference.png" to
+                ArtworkExpectation(
+                    262,
+                    "08377a75166c15f74953f18f2e75e6c19b11658e85ba811f23b6486d8d0a856b",
+                ),
+            "menu/v4_current_icon_sidebar.png" to
+                ArtworkExpectation(
+                    1013,
+                    "84f8a06b2b8f3d2351c5588a1c88017bade80095da80ead1594748d7eb1984df",
+                ),
+            "menu/v4_current_icon_social.png" to
+                ArtworkExpectation(
+                    1030,
+                    "16a140f57d81c85da5343bd9d44d379c38a23d9f888eb74079d154f09edfda0b",
+                ),
+            "menu/v4_current_icon_voice.png" to
+                ArtworkExpectation(
+                    833,
+                    "7ea1f4cdf6da5164b34590636df536b5b0a842525fa44eb100a751311b04084b",
+                ),
+            "menu/v4_current_icon_voice_hints.png" to
+                ArtworkExpectation(
+                    801,
+                    "ad13db6b1e53312851f657c27f0f6a2d8cfea33230e5e0aaf07cd9e028f79fff",
+                ),
+            "menu/v4_current_nav_alerts.png" to
+                ArtworkExpectation(
+                    250,
+                    "3b19f2d5c5d2f29b6bc656939a235183880f7222af9ec97bbd85e9a54c003dc5",
+                ),
+            "menu/v4_current_nav_chat.png" to
+                ArtworkExpectation(
+                    660,
+                    "212221ba07a03e03189fa7cfb04c7f2e2bae57f4004504491ea83adce3319b15",
+                ),
+            "menu/v4_current_nav_gameplay.png" to
+                ArtworkExpectation(
+                    239,
+                    "bb29921d587b034aa60cc490c357dd2dd441ed34ef9fad3e00f4f35c5193eb31",
+                ),
+            "menu/v4_current_nav_general.png" to
+                ArtworkExpectation(
+                    797,
+                    "d6e2abf04a4583d2f989d7950aa915126ae6f91a2c6ac49092cdb4569bd7d440",
+                ),
+            "menu/v4_current_nav_region.png" to
+                ArtworkExpectation(
+                    240,
+                    "45c1444c5cf8c3500703dc4a67bd369e03e9fedf4c3423ea2ca7b1a11f25284a",
+                ),
+            "menu/v4_current_nav_social.png" to
+                ArtworkExpectation(
+                    846,
+                    "676f475ae63684100e20e307e34b5f0f1499c5387edaa85a58b612179e7a11f1",
+                ),
+            "menu/v4_current_popup_language.png" to
+                ArtworkExpectation(
+                    676,
+                    "6b3efc49804deeb279b9ad2ac9a60054d22167786b7d5f99b8ca91265fea1fee",
+                ),
+            "menu/v4_material_tab_square28.png" to
+                ArtworkExpectation(
+                    574,
+                    "344d1e9ea70a6eb3b00ae343293e864c673c417a0d0d119c321a06b0cb8010e6",
+                ),
+            "menu/v4_material_tab_square28_selected.png" to
+                ArtworkExpectation(
+                    605,
+                    "bac5256cdfc659c6da3f9295149e4a0a402e4ce3d0b979b8854bf53b988831f5",
+                ),
+            "menu/v4_navigation28_icon_alerts.png" to
+                ArtworkExpectation(
+                    250,
+                    "3b19f2d5c5d2f29b6bc656939a235183880f7222af9ec97bbd85e9a54c003dc5",
+                ),
+            "menu/v4_navigation28_icon_chat.png" to
+                ArtworkExpectation(
+                    172,
+                    "21535c9aac9524b1b8dfbc831b0d49de60808f209a86340c7e7b9304a70294e2",
+                ),
+            "menu/v4_navigation28_icon_gameplay.png" to
+                ArtworkExpectation(
+                    239,
+                    "bb29921d587b034aa60cc490c357dd2dd441ed34ef9fad3e00f4f35c5193eb31",
+                ),
+            "menu/v4_navigation28_icon_general.png" to
+                ArtworkExpectation(
+                    247,
+                    "e9f76fb99296fad9b108eff1d2c07c7323807817f07aec7dbe888621d58ecd54",
+                ),
+            "menu/v4_navigation28_icon_region.png" to
+                ArtworkExpectation(
+                    240,
+                    "45c1444c5cf8c3500703dc4a67bd369e03e9fedf4c3423ea2ca7b1a11f25284a",
+                ),
+            "menu/v4_navigation28_icon_social.png" to
+                ArtworkExpectation(
+                    525,
+                    "27fde077bbeb1b5e88bbc233a680f10a000552761cd6c63ddf91e56cfb1a394b",
+                ),
+            "menu/v4_popup_surface.png" to
+                ArtworkExpectation(
+                    1095,
+                    "f97f817eed659a416bb02a59dba4decffc5fe8408713271e101c407c9b024881",
+                ),
+            "menu/v4_region_map_backdrop.png" to
+                ArtworkExpectation(
+                    110,
+                    "d957cdaa0d7978d31a18bd4d371438434c0b8237b5f2b4d3f23ce14023426bd9",
+                ),
+            "menu/v4_region_map_backdrop_edge.png" to
+                ArtworkExpectation(
+                    77,
+                    "6126a0956c91ecdde6529943adab1158d9709a22d6def04b6993e61204de8377",
+                ),
             "menu/arrow_left.png" to
                 ArtworkExpectation(
                     128,

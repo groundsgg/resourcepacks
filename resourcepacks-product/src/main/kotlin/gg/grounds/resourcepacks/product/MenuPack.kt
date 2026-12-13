@@ -42,8 +42,18 @@ internal object MenuPack {
 
     private val FILES: Map<String, Pair<Long, String>> =
         linkedMapOf(
+            "assets/grounds/font/menu/current_art.json" to
+                (47023L to "d75886d04efff040c4b926e63ca37d4669a1d614b995af22f59f0dc8ca0d825b"),
+            "assets/grounds/font/menu/modal_base_art_49.json" to
+                (254L to "520510a945509fc430770ef36508abcec50db4fb6cf1e733276adf73a45c4486"),
+            "assets/grounds/font/menu/modal_base_art_53.json" to
+                (724L to "228e319a4a61913a1d27b6f34bfc70c23bdae0b33edbfde58fe589a1223f60da"),
+            "assets/grounds/font/menu/modal_current_art_120.json" to
+                (131L to "9f847418073a2aa41cc965c23439daa90febe71a2604796fdbe9c181456f9367"),
+            "assets/grounds/font/menu/modal_current_art_53.json" to
+                (688L to "f1dedcad8ce8c31acbaeb1434781e248325add61f27d4470d89601390d77d295"),
             "assets/grounds/font/menu/art.json" to
-                (561_659L to "45bc2b9dba90039a76ffce24ff6a76c8be083eaff1e6653158ae08806e3ee59f"),
+                (579_607L to "1dc2899ea9399dd5c9d6237b9b2086102671bf4cee784eb4ac519188400d66a9"),
             "assets/grounds/font/menu/concept_header_0.json" to
                 (16_247L to "6ec62af7800a4beabd9a5f4725a121ad46be61e089c1cb42bc8551eaef223d07"),
             "assets/grounds/font/menu/concept_header_1.json" to
