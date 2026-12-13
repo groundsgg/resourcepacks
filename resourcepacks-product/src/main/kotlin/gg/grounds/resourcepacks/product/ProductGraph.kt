@@ -1011,6 +1011,41 @@ internal object ProductGraph {
                     129,
                     "00874ff90dd9484221fdf5fc739d50d76a6b7cb8eb075637d3ae644cdea0006c",
                 ),
+            "menu/v4_aligned_close.png" to
+                ArtworkExpectation(
+                    159,
+                    "d4a26b4644b5961cd7d3bfd260276b46e0612bf5f00136f3454f28906ee83881",
+                ),
+            "menu/v4_aligned_mode_automatic.png" to
+                ArtworkExpectation(
+                    193,
+                    "7cb1603cda66be62709ed9674895563349ab2b44a50acd63234a842f940b41e4",
+                ),
+            "menu/v4_aligned_mode_manual.png" to
+                ArtworkExpectation(
+                    193,
+                    "b6ee424745388c3bbff212df4a890b98e49cca7a14f6f141daffa6413bdd2779",
+                ),
+            "menu/v4_aligned_navigation.png" to
+                ArtworkExpectation(
+                    99,
+                    "392a1f275c0fb81534015a4501daa261dbd6234c109e7e323897e1acd993ee21",
+                ),
+            "menu/v4_aligned_navigation_edge.png" to
+                ArtworkExpectation(
+                    75,
+                    "2dbb9dede169c734c924888944daa6f3ae5adcca8ded0156ddb65aabb63df16d",
+                ),
+            "menu/v4_aligned_tab.png" to
+                ArtworkExpectation(
+                    139,
+                    "d8816c71df96303bcc397c83fa22ccc2a214082b51c3d8c57866aa583e4ddcb0",
+                ),
+            "menu/v4_aligned_tab_selected.png" to
+                ArtworkExpectation(
+                    141,
+                    "9d186c34f099b77a342e7355e886fb7f75f2f5fddc62943e8fd080faf866989f",
+                ),
             "menu/v4_card.png" to
                 ArtworkExpectation(
                     80,
@@ -1100,6 +1135,581 @@ internal object ProductGraph {
                 ArtworkExpectation(
                     132,
                     "aa85c7dbc193c5ee094ff754e7a4e1a8af916416759214e31f0b977ca633f725",
+                ),
+            "menu/v4_concept_card.png" to
+                ArtworkExpectation(
+                    97,
+                    "6de9a580e2a56c5931f9850e5f2ff67f0d9219a911280d61ddcbf9c16b0aaecd",
+                ),
+            "menu/v4_concept_card_edge.png" to
+                ArtworkExpectation(
+                    79,
+                    "f0e2adeee32154c93253d1ac7247e363e0aaa91153bafdaba1dcc1024abe4606",
+                ),
+            "menu/v4_concept_icon_alerts.png" to
+                ArtworkExpectation(
+                    264,
+                    "a9c80df81deffcd909f5278f7826d3f66f3a33c8488a4646d75edbe72306f1a6",
+                ),
+            "menu/v4_concept_icon_auto_requeue.png" to
+                ArtworkExpectation(
+                    245,
+                    "bcb4fbc1563991c37c375dd635bf528b8f1a531391394b78580fe49da6bd349b",
+                ),
+            "menu/v4_concept_icon_chat.png" to
+                ArtworkExpectation(
+                    183,
+                    "2787d0d1380847bb1a21aa59488ae9a14d634deeb9f8c9dd2f0d1eef047a0d53",
+                ),
+            "menu/v4_concept_icon_chat_filter.png" to
+                ArtworkExpectation(
+                    250,
+                    "0958a904153138d4008a1dfcea26ef00a0156ece8347924d4a204118b6319a66",
+                ),
+            "menu/v4_concept_icon_friend_alerts.png" to
+                ArtworkExpectation(
+                    264,
+                    "a9c80df81deffcd909f5278f7826d3f66f3a33c8488a4646d75edbe72306f1a6",
+                ),
+            "menu/v4_concept_icon_friend_requests.png" to
+                ArtworkExpectation(
+                    543,
+                    "2b49ed1882c0d280d09fd88ea73aea7acd3377da31f6810eea9dee150b487e8c",
+                ),
+            "menu/v4_concept_icon_gameplay.png" to
+                ArtworkExpectation(
+                    251,
+                    "7161cb7442c5b552151e24a3d416554576f998ed59f453dd11c08a21b751b761",
+                ),
+            "menu/v4_concept_icon_general.png" to
+                ArtworkExpectation(
+                    260,
+                    "7bb3ced26ee6fc777b58c1afa2ae002ed14e9a8f974fa61b95d23c5faba7c2af",
+                ),
+            "menu/v4_concept_icon_global_chat.png" to
+                ArtworkExpectation(
+                    183,
+                    "2787d0d1380847bb1a21aa59488ae9a14d634deeb9f8c9dd2f0d1eef047a0d53",
+                ),
+            "menu/v4_concept_icon_language.png" to
+                ArtworkExpectation(
+                    277,
+                    "1b66c9919c1eecda180977481c8244c43415ed0ba3945106c276033d6e97fb0d",
+                ),
+            "menu/v4_concept_icon_match_sound.png" to
+                ArtworkExpectation(
+                    211,
+                    "2de16dfec6ea1ada565e6add7015f2d812a2a9412f68b294a75a77d4b02f7033",
+                ),
+            "menu/v4_concept_icon_mention_sound.png" to
+                ArtworkExpectation(
+                    283,
+                    "167b29ea6c77234c128d2fb95885709b4e004dc565389d9f082d75d33f9e1380",
+                ),
+            "menu/v4_concept_icon_particles.png" to
+                ArtworkExpectation(
+                    256,
+                    "a3e6695a52ac7bf94c4e4bda91e3a8d9a6bee552f32c2a6f6326a9d9d2467a50",
+                ),
+            "menu/v4_concept_icon_party_invites.png" to
+                ArtworkExpectation(
+                    191,
+                    "aa018b97a170c43ab59cb2873abe7c7bd3e05e3cdf907d22300d7576f2468272",
+                ),
+            "menu/v4_concept_icon_party_voice.png" to
+                ArtworkExpectation(
+                    260,
+                    "4b48ef34db925e47cd36cd201f636a04f824da54af89da820f6220387eaae1ce",
+                ),
+            "menu/v4_concept_icon_private_messages.png" to
+                ArtworkExpectation(
+                    183,
+                    "2787d0d1380847bb1a21aa59488ae9a14d634deeb9f8c9dd2f0d1eef047a0d53",
+                ),
+            "menu/v4_concept_icon_region.png" to
+                ArtworkExpectation(
+                    262,
+                    "08377a75166c15f74953f18f2e75e6c19b11658e85ba811f23b6486d8d0a856b",
+                ),
+            "menu/v4_concept_icon_region_preference.png" to
+                ArtworkExpectation(
+                    262,
+                    "08377a75166c15f74953f18f2e75e6c19b11658e85ba811f23b6486d8d0a856b",
+                ),
+            "menu/v4_concept_icon_sidebar.png" to
+                ArtworkExpectation(
+                    197,
+                    "19deb7385bfc73f573e3c72dbc26b2a5845d00a6ee0d902ba46b22da6774811e",
+                ),
+            "menu/v4_concept_icon_social.png" to
+                ArtworkExpectation(
+                    543,
+                    "2b49ed1882c0d280d09fd88ea73aea7acd3377da31f6810eea9dee150b487e8c",
+                ),
+            "menu/v4_concept_icon_voice.png" to
+                ArtworkExpectation(
+                    211,
+                    "2de16dfec6ea1ada565e6add7015f2d812a2a9412f68b294a75a77d4b02f7033",
+                ),
+            "menu/v4_concept_icon_voice_hints.png" to
+                ArtworkExpectation(
+                    177,
+                    "936a7feee700c8f7e8b9829bd72215899cb6fc0cbdfcbf754c806671904e2ebf",
+                ),
+            "menu/v4_concept_language.png" to
+                ArtworkExpectation(
+                    137,
+                    "1e2aa513877e82322d430cdb8274eea77c23c2e768e44be8088a4aa7638a0f78",
+                ),
+            "menu/v4_concept_language_wide.png" to
+                ArtworkExpectation(
+                    145,
+                    "2f460fb3f5cc2427a16b8c2dee56f439b50c45b42dff809e47d2d3ac8d636404",
+                ),
+            "menu/v4_concept_language_wide_selected.png" to
+                ArtworkExpectation(
+                    227,
+                    "17f8feec7019109adc7559e2e9745c23253c86d0ae0ed3bdf42c29dad5e655b0",
+                ),
+            "menu/v4_concept_map_backdrop.png" to
+                ArtworkExpectation(
+                    111,
+                    "556f848baa284826d03d918fa09dd431322ee323856cca484324436bf902399c",
+                ),
+            "menu/v4_concept_map_backdrop_edge.png" to
+                ArtworkExpectation(
+                    78,
+                    "5b1e58e04fcb4c646aad50953f21c34179e36a939a12a0f95f56b6fb46d6e0a2",
+                ),
+            "menu/v4_concept_map_de_af_0.png" to
+                ArtworkExpectation(
+                    2_285,
+                    "67046cca239e0a61ec9459cd2f031f26e4333204140ced1919b14d0cbf131b87",
+                ),
+            "menu/v4_concept_map_de_af_1.png" to
+                ArtworkExpectation(
+                    2_889,
+                    "2c5c3ad3cf06a516ba9546b58325538643edb564f0ec145462bcda1e80f9d720",
+                ),
+            "menu/v4_concept_map_de_af_2.png" to
+                ArtworkExpectation(
+                    2_659,
+                    "2a2efe55969263acd563303292f577e839d9fe04ab5e9fa6cb2c2ac4c061f3ba",
+                ),
+            "menu/v4_concept_map_de_as_0.png" to
+                ArtworkExpectation(
+                    2_285,
+                    "67046cca239e0a61ec9459cd2f031f26e4333204140ced1919b14d0cbf131b87",
+                ),
+            "menu/v4_concept_map_de_as_1.png" to
+                ArtworkExpectation(
+                    2_855,
+                    "c8d1ab7977bd5211b492e4fd7be98b757b356a5593da32636c2651b38f7fb0b5",
+                ),
+            "menu/v4_concept_map_de_as_2.png" to
+                ArtworkExpectation(
+                    2_721,
+                    "d25ecb8009a960086afdd159591c46210f5a5e504641193732582596cd669c44",
+                ),
+            "menu/v4_concept_map_de_auto_0.png" to
+                ArtworkExpectation(
+                    2_285,
+                    "67046cca239e0a61ec9459cd2f031f26e4333204140ced1919b14d0cbf131b87",
+                ),
+            "menu/v4_concept_map_de_auto_1.png" to
+                ArtworkExpectation(
+                    2_865,
+                    "3a801ffc8e6ccdcd3fccf90294e4e164e8e5b8c6c72c5e39f9e8611705ca48ea",
+                ),
+            "menu/v4_concept_map_de_auto_2.png" to
+                ArtworkExpectation(
+                    2_659,
+                    "2a2efe55969263acd563303292f577e839d9fe04ab5e9fa6cb2c2ac4c061f3ba",
+                ),
+            "menu/v4_concept_map_de_eu_0.png" to
+                ArtworkExpectation(
+                    2_285,
+                    "67046cca239e0a61ec9459cd2f031f26e4333204140ced1919b14d0cbf131b87",
+                ),
+            "menu/v4_concept_map_de_eu_1.png" to
+                ArtworkExpectation(
+                    2_900,
+                    "3bf751a7e2cfebe712850b66a6764b662a102b40431174e41f0053b240c6a76d",
+                ),
+            "menu/v4_concept_map_de_eu_2.png" to
+                ArtworkExpectation(
+                    2_655,
+                    "ec0114459c4b11d680b9327e90c8ee89de5c7ce75b81b2d7bac1edb5de1ab698",
+                ),
+            "menu/v4_concept_map_de_na_0.png" to
+                ArtworkExpectation(
+                    2_262,
+                    "20384b190d0402be79c6e3018737ef22759ec1466d6b6d7f77b84b1150b5acae",
+                ),
+            "menu/v4_concept_map_de_na_1.png" to
+                ArtworkExpectation(
+                    2_883,
+                    "11dee050e4a5339c015482fbeb29fcac4072761250c17b3255b1c531c33ec573",
+                ),
+            "menu/v4_concept_map_de_na_2.png" to
+                ArtworkExpectation(
+                    2_659,
+                    "2a2efe55969263acd563303292f577e839d9fe04ab5e9fa6cb2c2ac4c061f3ba",
+                ),
+            "menu/v4_concept_map_de_oc_0.png" to
+                ArtworkExpectation(
+                    2_285,
+                    "67046cca239e0a61ec9459cd2f031f26e4333204140ced1919b14d0cbf131b87",
+                ),
+            "menu/v4_concept_map_de_oc_1.png" to
+                ArtworkExpectation(
+                    2_865,
+                    "3a801ffc8e6ccdcd3fccf90294e4e164e8e5b8c6c72c5e39f9e8611705ca48ea",
+                ),
+            "menu/v4_concept_map_de_oc_2.png" to
+                ArtworkExpectation(
+                    2_714,
+                    "54a61848c56a25a4a62b7121db887416ffd5c65719fb06383b553327fc55f021",
+                ),
+            "menu/v4_concept_map_de_sa_0.png" to
+                ArtworkExpectation(
+                    2_313,
+                    "7482ca1c33d92746af8bb469829f4fa69bee28f2b5ad0421a678094bbc4aa5be",
+                ),
+            "menu/v4_concept_map_de_sa_1.png" to
+                ArtworkExpectation(
+                    2_876,
+                    "0e9a381a7bf9f0d95eb8b6e89bca839e02641ff9112fc66860a52c43eb3b53ca",
+                ),
+            "menu/v4_concept_map_de_sa_2.png" to
+                ArtworkExpectation(
+                    2_659,
+                    "2a2efe55969263acd563303292f577e839d9fe04ab5e9fa6cb2c2ac4c061f3ba",
+                ),
+            "menu/v4_concept_map_en_af_0.png" to
+                ArtworkExpectation(
+                    2_279,
+                    "f512e1b9be6b408884d33099fa831d8ba2d09605971f544e6751d8a861258056",
+                ),
+            "menu/v4_concept_map_en_af_1.png" to
+                ArtworkExpectation(
+                    2_889,
+                    "aac6240fc5af201fe34c77e4bd0fdc6ccddb11b129e1711a9bf32602f44bce77",
+                ),
+            "menu/v4_concept_map_en_af_2.png" to
+                ArtworkExpectation(
+                    2_638,
+                    "ab32a30fd1abd774bf8e79c8050e0a88963902cadc2679b20a2c32647b3e6eb1",
+                ),
+            "menu/v4_concept_map_en_as_0.png" to
+                ArtworkExpectation(
+                    2_279,
+                    "f512e1b9be6b408884d33099fa831d8ba2d09605971f544e6751d8a861258056",
+                ),
+            "menu/v4_concept_map_en_as_1.png" to
+                ArtworkExpectation(
+                    2_856,
+                    "c0115928272001f359aee5d57f38b599fc69345abbcb2d26fb2b201af4027540",
+                ),
+            "menu/v4_concept_map_en_as_2.png" to
+                ArtworkExpectation(
+                    2_702,
+                    "81e520a7ca7dedcdf11d6f759df44d1191012b258a36e9fd2c5e8bd8f8ef8829",
+                ),
+            "menu/v4_concept_map_en_auto_0.png" to
+                ArtworkExpectation(
+                    2_279,
+                    "f512e1b9be6b408884d33099fa831d8ba2d09605971f544e6751d8a861258056",
+                ),
+            "menu/v4_concept_map_en_auto_1.png" to
+                ArtworkExpectation(
+                    2_860,
+                    "7ab7444e7f8278e6f62accd431c0c4c27f18ec8149452173b0d971ebdb9224cd",
+                ),
+            "menu/v4_concept_map_en_auto_2.png" to
+                ArtworkExpectation(
+                    2_638,
+                    "ab32a30fd1abd774bf8e79c8050e0a88963902cadc2679b20a2c32647b3e6eb1",
+                ),
+            "menu/v4_concept_map_en_eu_0.png" to
+                ArtworkExpectation(
+                    2_279,
+                    "f512e1b9be6b408884d33099fa831d8ba2d09605971f544e6751d8a861258056",
+                ),
+            "menu/v4_concept_map_en_eu_1.png" to
+                ArtworkExpectation(
+                    2_900,
+                    "81103d46f1c14bf272481e6e27896d1ad36aaf21c710d70a081dd2a6a8bf2364",
+                ),
+            "menu/v4_concept_map_en_eu_2.png" to
+                ArtworkExpectation(
+                    2_642,
+                    "afa7df3de0f0f2fab2b5b312ce87e3a5c35f1c13ad41a3f75d64845671f62d9d",
+                ),
+            "menu/v4_concept_map_en_na_0.png" to
+                ArtworkExpectation(
+                    2_256,
+                    "644e75cb7d7d722de2c3b8a4b58e422bcb5eb8a7f42f7fa9bdea09dcaea3a05c",
+                ),
+            "menu/v4_concept_map_en_na_1.png" to
+                ArtworkExpectation(
+                    2_882,
+                    "b90c1a0cc245f40fb112ec6124bf844a3c37156d8db57e8f0eaf358a8be9fd49",
+                ),
+            "menu/v4_concept_map_en_na_2.png" to
+                ArtworkExpectation(
+                    2_638,
+                    "ab32a30fd1abd774bf8e79c8050e0a88963902cadc2679b20a2c32647b3e6eb1",
+                ),
+            "menu/v4_concept_map_en_oc_0.png" to
+                ArtworkExpectation(
+                    2_279,
+                    "f512e1b9be6b408884d33099fa831d8ba2d09605971f544e6751d8a861258056",
+                ),
+            "menu/v4_concept_map_en_oc_1.png" to
+                ArtworkExpectation(
+                    2_860,
+                    "7ab7444e7f8278e6f62accd431c0c4c27f18ec8149452173b0d971ebdb9224cd",
+                ),
+            "menu/v4_concept_map_en_oc_2.png" to
+                ArtworkExpectation(
+                    2_694,
+                    "a3b4b4a3b72caaff0cf4dc19bfc5d1a830f64551adb487d3ff704adb6f5b9f02",
+                ),
+            "menu/v4_concept_map_en_sa_0.png" to
+                ArtworkExpectation(
+                    2_296,
+                    "477f6561a3fa9ef480b95b746632353d0f7445ef9592916dc7c6ed2a67748fce",
+                ),
+            "menu/v4_concept_map_en_sa_1.png" to
+                ArtworkExpectation(
+                    2_879,
+                    "6c81fe461ad2b20c2f0cb3eda91a55edc4154c1569ae410f70cb00cc31e6ec91",
+                ),
+            "menu/v4_concept_map_en_sa_2.png" to
+                ArtworkExpectation(
+                    2_638,
+                    "ab32a30fd1abd774bf8e79c8050e0a88963902cadc2679b20a2c32647b3e6eb1",
+                ),
+            "menu/v4_concept_map_es_af_0.png" to
+                ArtworkExpectation(
+                    2_280,
+                    "ce2d175affcedc0b96acdb9ade99b5ce4d9782b2a087829fc34b8c7c96914ecd",
+                ),
+            "menu/v4_concept_map_es_af_1.png" to
+                ArtworkExpectation(
+                    2_891,
+                    "013ff55b8054069d56a1167b8ae712a815ebed4a72d6ae8cf131882ce54793f9",
+                ),
+            "menu/v4_concept_map_es_af_2.png" to
+                ArtworkExpectation(
+                    2_644,
+                    "0d2f7b6924f7175a9f64399a6836a013e8502c5fe8ab007232869b8b4c3d6067",
+                ),
+            "menu/v4_concept_map_es_as_0.png" to
+                ArtworkExpectation(
+                    2_280,
+                    "ce2d175affcedc0b96acdb9ade99b5ce4d9782b2a087829fc34b8c7c96914ecd",
+                ),
+            "menu/v4_concept_map_es_as_1.png" to
+                ArtworkExpectation(
+                    2_867,
+                    "5b2b6617d1c4b403d6f55abf24de58d41c278f0b313b6696cfc543b29040f779",
+                ),
+            "menu/v4_concept_map_es_as_2.png" to
+                ArtworkExpectation(
+                    2_711,
+                    "d4fc15fdff5a332d27810ceebab1198a3b0c6fe168fc0fc4e48cb3f172651b3a",
+                ),
+            "menu/v4_concept_map_es_auto_0.png" to
+                ArtworkExpectation(
+                    2_280,
+                    "ce2d175affcedc0b96acdb9ade99b5ce4d9782b2a087829fc34b8c7c96914ecd",
+                ),
+            "menu/v4_concept_map_es_auto_1.png" to
+                ArtworkExpectation(
+                    2_867,
+                    "998c3a1c2ad5d4d181b749d74de063bc442f5bfe60bc62c3c35372d555be582d",
+                ),
+            "menu/v4_concept_map_es_auto_2.png" to
+                ArtworkExpectation(
+                    2_644,
+                    "0d2f7b6924f7175a9f64399a6836a013e8502c5fe8ab007232869b8b4c3d6067",
+                ),
+            "menu/v4_concept_map_es_eu_0.png" to
+                ArtworkExpectation(
+                    2_280,
+                    "ce2d175affcedc0b96acdb9ade99b5ce4d9782b2a087829fc34b8c7c96914ecd",
+                ),
+            "menu/v4_concept_map_es_eu_1.png" to
+                ArtworkExpectation(
+                    2_905,
+                    "d35c93790e06ff4c1c27323e73ea59a688ae567f30f96ae398c92fe0e0895990",
+                ),
+            "menu/v4_concept_map_es_eu_2.png" to
+                ArtworkExpectation(
+                    2_648,
+                    "336d54a87f148bf8fede9062c90a832e9d3ffff0945a11c0c7489fc8e0a408c2",
+                ),
+            "menu/v4_concept_map_es_na_0.png" to
+                ArtworkExpectation(
+                    2_256,
+                    "fbb572d766fd60e5ae17bb1a03543d3ee2327e05c120607657e263779815f8f3",
+                ),
+            "menu/v4_concept_map_es_na_1.png" to
+                ArtworkExpectation(
+                    2_890,
+                    "5759fb601305a94ecdfb33c5c918e42ac1f9aba45b7b4b9d10e6e3dd3bdf10f6",
+                ),
+            "menu/v4_concept_map_es_na_2.png" to
+                ArtworkExpectation(
+                    2_644,
+                    "0d2f7b6924f7175a9f64399a6836a013e8502c5fe8ab007232869b8b4c3d6067",
+                ),
+            "menu/v4_concept_map_es_oc_0.png" to
+                ArtworkExpectation(
+                    2_280,
+                    "ce2d175affcedc0b96acdb9ade99b5ce4d9782b2a087829fc34b8c7c96914ecd",
+                ),
+            "menu/v4_concept_map_es_oc_1.png" to
+                ArtworkExpectation(
+                    2_867,
+                    "998c3a1c2ad5d4d181b749d74de063bc442f5bfe60bc62c3c35372d555be582d",
+                ),
+            "menu/v4_concept_map_es_oc_2.png" to
+                ArtworkExpectation(
+                    2_698,
+                    "ae217510c398cfb7287f0be7d083adaa7313575fb2af8048c3dfdc7cf72f8c7e",
+                ),
+            "menu/v4_concept_map_es_sa_0.png" to
+                ArtworkExpectation(
+                    2_306,
+                    "afa0012937fbae1048eebc4aeb176d7ea827a367801078e34b8d9f88ef59e0be",
+                ),
+            "menu/v4_concept_map_es_sa_1.png" to
+                ArtworkExpectation(
+                    2_879,
+                    "9623c77907866ef017ef75f9e6a2b2797b566c23fafd9deac0fe54d9bf12969b",
+                ),
+            "menu/v4_concept_map_es_sa_2.png" to
+                ArtworkExpectation(
+                    2_644,
+                    "0d2f7b6924f7175a9f64399a6836a013e8502c5fe8ab007232869b8b4c3d6067",
+                ),
+            "menu/v4_concept_map_fr_af_0.png" to
+                ArtworkExpectation(
+                    2_283,
+                    "30f725033ac5729e7943ec832c658e608cd93c85a926f746173529ecf8862150",
+                ),
+            "menu/v4_concept_map_fr_af_1.png" to
+                ArtworkExpectation(
+                    2_900,
+                    "bb5dec9f4521132e1ed5377538a95fdd94ba970323ea6e25c9ebfb82a2f85798",
+                ),
+            "menu/v4_concept_map_fr_af_2.png" to
+                ArtworkExpectation(
+                    2_646,
+                    "b953aa4356bb0ae8a63ff7222d708a8968d4e393436a5bafee900fc898b3decd",
+                ),
+            "menu/v4_concept_map_fr_as_0.png" to
+                ArtworkExpectation(
+                    2_283,
+                    "30f725033ac5729e7943ec832c658e608cd93c85a926f746173529ecf8862150",
+                ),
+            "menu/v4_concept_map_fr_as_1.png" to
+                ArtworkExpectation(
+                    2_873,
+                    "395145b8078a41a01cf5fdbfa0e99f57a50c9a4e5f384e3e91d2079b0e2e925b",
+                ),
+            "menu/v4_concept_map_fr_as_2.png" to
+                ArtworkExpectation(
+                    2_706,
+                    "0773f3df2108601867d7f117fe24663dc9bf7f8535dd6ccde82cbddabb85ad75",
+                ),
+            "menu/v4_concept_map_fr_auto_0.png" to
+                ArtworkExpectation(
+                    2_283,
+                    "30f725033ac5729e7943ec832c658e608cd93c85a926f746173529ecf8862150",
+                ),
+            "menu/v4_concept_map_fr_auto_1.png" to
+                ArtworkExpectation(
+                    2_877,
+                    "ff14db42574c7a28444f12a419b274d536216ab22814ae19f2ba9d1840a1e265",
+                ),
+            "menu/v4_concept_map_fr_auto_2.png" to
+                ArtworkExpectation(
+                    2_646,
+                    "b953aa4356bb0ae8a63ff7222d708a8968d4e393436a5bafee900fc898b3decd",
+                ),
+            "menu/v4_concept_map_fr_eu_0.png" to
+                ArtworkExpectation(
+                    2_283,
+                    "30f725033ac5729e7943ec832c658e608cd93c85a926f746173529ecf8862150",
+                ),
+            "menu/v4_concept_map_fr_eu_1.png" to
+                ArtworkExpectation(
+                    2_913,
+                    "51613a4bfa592a092c580f40d76dfba392e8e8e38a65e168054a81de36521bac",
+                ),
+            "menu/v4_concept_map_fr_eu_2.png" to
+                ArtworkExpectation(
+                    2_649,
+                    "de81d59af0e60882bf367cdf2d6fe467a6dbe0941cc7a95a69a60ff46cda1ae1",
+                ),
+            "menu/v4_concept_map_fr_na_0.png" to
+                ArtworkExpectation(
+                    2_253,
+                    "6261429d8d2952467e82a01fb4d6836822e843363d3b49c151834cf11cb51418",
+                ),
+            "menu/v4_concept_map_fr_na_1.png" to
+                ArtworkExpectation(
+                    2_895,
+                    "8d5536247a1e98de97e86385565c35d9a0a58d6dd5060056b8921a0736dc59b1",
+                ),
+            "menu/v4_concept_map_fr_na_2.png" to
+                ArtworkExpectation(
+                    2_646,
+                    "b953aa4356bb0ae8a63ff7222d708a8968d4e393436a5bafee900fc898b3decd",
+                ),
+            "menu/v4_concept_map_fr_oc_0.png" to
+                ArtworkExpectation(
+                    2_283,
+                    "30f725033ac5729e7943ec832c658e608cd93c85a926f746173529ecf8862150",
+                ),
+            "menu/v4_concept_map_fr_oc_1.png" to
+                ArtworkExpectation(
+                    2_877,
+                    "ff14db42574c7a28444f12a419b274d536216ab22814ae19f2ba9d1840a1e265",
+                ),
+            "menu/v4_concept_map_fr_oc_2.png" to
+                ArtworkExpectation(
+                    2_702,
+                    "ebaf5be4a076e7e26c81d64202007545bfd35c35fe957c75a341e27b2b211d86",
+                ),
+            "menu/v4_concept_map_fr_sa_0.png" to
+                ArtworkExpectation(
+                    2_308,
+                    "8364b457288cb8d370c46b21672cfbd7d7f523f36d4afbe2e2b20ecb3fa75ed5",
+                ),
+            "menu/v4_concept_map_fr_sa_1.png" to
+                ArtworkExpectation(
+                    2_885,
+                    "ecda933e793eba33a1c5791bda3bea86bc79dba64ad64efdf4bad674109f412d",
+                ),
+            "menu/v4_concept_map_fr_sa_2.png" to
+                ArtworkExpectation(
+                    2_646,
+                    "b953aa4356bb0ae8a63ff7222d708a8968d4e393436a5bafee900fc898b3decd",
+                ),
+            "menu/v4_concept_popup_body.png" to
+                ArtworkExpectation(
+                    113,
+                    "8b38ce758845c5ed53924a36901f07f26ea9f8db829b5b73ee2c394c3796f471",
+                ),
+            "menu/v4_concept_popup_body_edge.png" to
+                ArtworkExpectation(
+                    79,
+                    "e73750ac09d60bca27de9deb6398b5b6ca73fdf77e19632d229e9ee64537fdcd",
                 ),
             "menu/v4_dim.png" to
                 ArtworkExpectation(
@@ -1346,6 +1956,116 @@ internal object ProductGraph {
                     77,
                     "f7a03a8a40a6a0c4cffea0d70338eaa0f84bf2fa319fae56cce79ebbcb7d2369",
                 ),
+            "menu/v4_material_close.png" to
+                ArtworkExpectation(
+                    400,
+                    "5fcbd142ebb2a36d25f9511ceb39d93822a1f41a695fdde20df21d568ba3c21e",
+                ),
+            "menu/v4_material_header.png" to
+                ArtworkExpectation(
+                    185,
+                    "8b7563d6a258f9be2df77da9ea9391c8664f7e4d30ae9b5718095cb85b9dee4e",
+                ),
+            "menu/v4_material_header_edge.png" to
+                ArtworkExpectation(
+                    103,
+                    "15e2bc15d36536377a837ecb2371722954c4afb9ad5555630091fdd174df3c6d",
+                ),
+            "menu/v4_material_language.png" to
+                ArtworkExpectation(
+                    1_258,
+                    "6c0ea981c7000725a654dacdc3c178a22e795e9d1a1dd2fe22d91f41b547ebb8",
+                ),
+            "menu/v4_material_language_medium.png" to
+                ArtworkExpectation(
+                    1_577,
+                    "0de9a6271f73d56ff7001928e91d442dda9b622ca2e3d5003cb8dcc1dc05dad8",
+                ),
+            "menu/v4_material_language_wide.png" to
+                ArtworkExpectation(
+                    1_778,
+                    "de08e25c06d0d91078c20c5c19c972d5623f6a117fd5a013a77a25428e4213be",
+                ),
+            "menu/v4_material_mode_automatic.png" to
+                ArtworkExpectation(
+                    2_206,
+                    "9517b0b8ecf8976f4d97b7fe90bcfc06c97075da8da0486e6a0de4182a3f43a6",
+                ),
+            "menu/v4_material_mode_manual.png" to
+                ArtworkExpectation(
+                    2_214,
+                    "92aed76e45fb328cd12e0886e86a3392f545bc0d5892e239057e7aabfcc622c2",
+                ),
+            "menu/v4_material_popup_header.png" to
+                ArtworkExpectation(
+                    185,
+                    "7fb8e0f2ba8f4584f1c691c4b69b9af7e78434367a7ac1b00e6fd85797344f35",
+                ),
+            "menu/v4_material_popup_header_edge.png" to
+                ArtworkExpectation(
+                    103,
+                    "5263325daf0b71f891b31dc6284b8c1ce35d3cd3e7947cf7bea7fc5d2390d6d1",
+                ),
+            "menu/v4_material_popup_option.png" to
+                ArtworkExpectation(
+                    2_249,
+                    "f9f6939e09a794d21f5b98b3b05f12e1689bd73c9819a767bdc985e9f09a51e2",
+                ),
+            "menu/v4_material_popup_selected.png" to
+                ArtworkExpectation(
+                    2_301,
+                    "ba010df45f7d66d6ddd1a7cebc06095a394e69e08b2d3c6dd936503f1eaf5db6",
+                ),
+            "menu/v4_material_tab.png" to
+                ArtworkExpectation(
+                    740,
+                    "cf78ee39253fa5035e43c14cb37e154799beea43a3fb3044c84310e8dea9ea54",
+                ),
+            "menu/v4_material_tab_selected.png" to
+                ArtworkExpectation(
+                    767,
+                    "e80a1700f4bd01716275ffdc6054cbc5379cf5f010f4ee0f58454f1dc25e3f0c",
+                ),
+            "menu/v4_material_tab_short.png" to
+                ArtworkExpectation(
+                    689,
+                    "95283d8fe04156d582906b6002cc29e46cbefc85253013cd1d7703af24485244",
+                ),
+            "menu/v4_material_tab_short_selected.png" to
+                ArtworkExpectation(
+                    718,
+                    "e8a0186f79ee0c6b878dce7209d56568768a71d4c162504ba899de9479ed9a74",
+                ),
+            "menu/v4_material_tab_square32.png" to
+                ArtworkExpectation(
+                    640,
+                    "6c3f5af268f3b26966ef65243648fe90406d0df0a2d6db9fd621901121a886c9",
+                ),
+            "menu/v4_material_tab_square32_selected.png" to
+                ArtworkExpectation(
+                    651,
+                    "5c4df17da89579d9865d82d167906f39d7ca0880462172fd621f5e792ca0a4d0",
+                ),
+            "menu/v4_material_top.png" to
+                ArtworkExpectation(
+                    144,
+                    "c7a19e07c4d70da18a3693ec8eac564c0ce284eafe3e97afefebe38639a97aea",
+                ),
+            "menu/v4_material_top_edge.png" to
+                ArtworkExpectation(
+                    91,
+                    "3edf9b6fb8117c3d2ffc8667eab7f128deab3f4d881ee2eca58ee37bbd55f512",
+                ),
+            "menu/v4_material_top_left.png" to
+                ArtworkExpectation(
+                    138,
+                    "2ce5b7921966473e94f59f5d8546cd7607cc98532020b7b4aac9559e04c7b4b0",
+                ),
+            "menu/v4_material_top_right.png" to
+                ArtworkExpectation(
+                    146,
+                    "87656903ec14fa9782eb3c501cb8e0bf9becf075c868f4909761ea0f701e5edd",
+                ),
             "menu/v4_mode_automatic.png" to
                 ArtworkExpectation(
                     159,
@@ -1360,6 +2080,266 @@ internal object ProductGraph {
                 ArtworkExpectation(
                     159,
                     "834a453f615ecf0a9f0baba55d26615d51b930a59977f8569f2018a1b02944ba",
+                ),
+            "menu/v4_padded_card_108.png" to
+                ArtworkExpectation(
+                    111,
+                    "4aa92d49d0fc6c607f3f01559a6c2c2d32d19f53b702f0310b2ca338666e0439",
+                ),
+            "menu/v4_padded_card_108_edge.png" to
+                ArtworkExpectation(
+                    81,
+                    "36dc0ea315bfdd0ac22d46072330370afeb8444e4193862ab66f909ac9c0b0c1",
+                ),
+            "menu/v4_padded_card_117.png" to
+                ArtworkExpectation(
+                    112,
+                    "86c0dcd9f206b2d09fbb0cb5fa9ab9ceec00342f12fb60d410222a782c2896a0",
+                ),
+            "menu/v4_padded_card_117_edge.png" to
+                ArtworkExpectation(
+                    82,
+                    "3ca4e50b5ac8d69c3eb7ae76febd5ac57a231d1ef19df1f1b57f4be217763527",
+                ),
+            "menu/v4_padded_card_126.png" to
+                ArtworkExpectation(
+                    113,
+                    "652fdd07cfce7513c26b5e2ba25697b9daa36fb98b4699727fd64bbf8b33d707",
+                ),
+            "menu/v4_padded_card_126_edge.png" to
+                ArtworkExpectation(
+                    82,
+                    "d0d10852125b8ac451b5dc4b7cdc968e5d2715dc162b57b1d1716b744c0a31f1",
+                ),
+            "menu/v4_padded_card_135.png" to
+                ArtworkExpectation(
+                    116,
+                    "fd56b48339048f5cef1732c3c4035d4df392ebddbe448a35628054573b5b8404",
+                ),
+            "menu/v4_padded_card_135_edge.png" to
+                ArtworkExpectation(
+                    82,
+                    "8b10be74cb35d576b46e82932fad6662077914215ef7cca55bda8e00ccdeee3f",
+                ),
+            "menu/v4_padded_card_144.png" to
+                ArtworkExpectation(
+                    115,
+                    "7ac2534994761f579bdaddf7b82c193c8a6c103884be3b46a729491c799028bf",
+                ),
+            "menu/v4_padded_card_144_edge.png" to
+                ArtworkExpectation(
+                    82,
+                    "d32af94ed44f4ac35b80da90af2d666a8d36420bdd9cea3d8aa09b2aab5afc32",
+                ),
+            "menu/v4_padded_card_153.png" to
+                ArtworkExpectation(
+                    116,
+                    "8519ff79c2e8053ef71132186361a1da316f4788410a10895140dcfde1c4009f",
+                ),
+            "menu/v4_padded_card_153_edge.png" to
+                ArtworkExpectation(
+                    82,
+                    "56117fbe115bc83263d1aca3ba3e98ae26c976a4453fc85ea0f4943b6084029d",
+                ),
+            "menu/v4_padded_card_162.png" to
+                ArtworkExpectation(
+                    118,
+                    "025c523656fb7d732e29e0da903da2050fa9752e833c3ae16980923b37f5bcc3",
+                ),
+            "menu/v4_padded_card_162_edge.png" to
+                ArtworkExpectation(
+                    83,
+                    "a36fb44dc5f75362ebd7e75ba246f556fb847d0f5c2c6ffa52f8bc77b4ae1752",
+                ),
+            "menu/v4_padded_card_171.png" to
+                ArtworkExpectation(
+                    119,
+                    "59d94a92d7c0063d4d559978b357256420886bbf4091abc5b6eb055debc4ff87",
+                ),
+            "menu/v4_padded_card_171_edge.png" to
+                ArtworkExpectation(
+                    84,
+                    "c1cc5e8f5b2aba69702b466b2b27a0b8b1edefb447970be6db2e07eb911f3942",
+                ),
+            "menu/v4_padded_card_180.png" to
+                ArtworkExpectation(
+                    119,
+                    "ac4a78485f0e72f4b41d5d5d23a4e783a6ecb75a5ce5fef66f632156376ba3f9",
+                ),
+            "menu/v4_padded_card_180_edge.png" to
+                ArtworkExpectation(
+                    84,
+                    "b05584e1736a91bb2611dec492b562e7f348ac106de498f41f965c55cf51a2a9",
+                ),
+            "menu/v4_padded_card_189.png" to
+                ArtworkExpectation(
+                    121,
+                    "4e5067c10da8ac9c93d0dd277c8f4c74796f20f72b02ec3a1ffd5fc393db85ea",
+                ),
+            "menu/v4_padded_card_189_edge.png" to
+                ArtworkExpectation(
+                    84,
+                    "3a2b615bd1d396a6672c4db4dde2169f615afd0be6ab2058677db03af3f2ab5f",
+                ),
+            "menu/v4_padded_card_198.png" to
+                ArtworkExpectation(
+                    122,
+                    "8b8a5a02c13e91d4ad7cd0e69ff957fe75b247cc29f932d54fb4ce497ed5c962",
+                ),
+            "menu/v4_padded_card_198_edge.png" to
+                ArtworkExpectation(
+                    84,
+                    "e5b9db7396026f39d6d44039a5af8d5c4a3589cf3e0690ab3c68cb99f57b457b",
+                ),
+            "menu/v4_padded_card_207.png" to
+                ArtworkExpectation(
+                    122,
+                    "ec4ea162a7c6538b885309f44fa5ab528b0631d2c86fb52aeed73fcfb17176a5",
+                ),
+            "menu/v4_padded_card_207_edge.png" to
+                ArtworkExpectation(
+                    84,
+                    "d04b0e1d43f0190c026df36a4a912595980f7f7a2fed725b62ce7c887c229974",
+                ),
+            "menu/v4_padded_card_216.png" to
+                ArtworkExpectation(
+                    123,
+                    "96b55d1e298d7beb48f5f3a070d95ae03cc1d32da66938b672a2c65d6a9050bd",
+                ),
+            "menu/v4_padded_card_216_edge.png" to
+                ArtworkExpectation(
+                    85,
+                    "346a0085bf6f24f68ed9dc2644c106a9aba5f37c1dace48255a527381ed15d9f",
+                ),
+            "menu/v4_padded_card_225.png" to
+                ArtworkExpectation(
+                    125,
+                    "e34aeac11e102301ab47889f83fc01600dddd1217e935d2b844d039c20e7a12b",
+                ),
+            "menu/v4_padded_card_225_edge.png" to
+                ArtworkExpectation(
+                    85,
+                    "403ee6ed0e5a45812a599033f0911ddea373606aafd1b52f77ef61ca636ec92b",
+                ),
+            "menu/v4_padded_card_234.png" to
+                ArtworkExpectation(
+                    127,
+                    "85daf8e7d69e668cac502a70e9b06f9487775fd5e547cb99f508190cdbb30160",
+                ),
+            "menu/v4_padded_card_234_edge.png" to
+                ArtworkExpectation(
+                    86,
+                    "ba91c1fc6172abb2b518bf45668ae5db7a5378a1e9fce0040703b2e5cc3ad52e",
+                ),
+            "menu/v4_padded_card_243.png" to
+                ArtworkExpectation(
+                    127,
+                    "8d2b31829b2e17d5df36fca2189d0b4c5c5e69d01138b4cd65603a63eece5106",
+                ),
+            "menu/v4_padded_card_243_edge.png" to
+                ArtworkExpectation(
+                    86,
+                    "1ac806ad58d559d1f36d11afcd5718498cb86834d2c6de9b7b5d246d8c9a2358",
+                ),
+            "menu/v4_padded_card_252.png" to
+                ArtworkExpectation(
+                    128,
+                    "da7949ed53ad2b1df8401446ef957c5b79cb2a955894e2836581eec1668b9be5",
+                ),
+            "menu/v4_padded_card_252_edge.png" to
+                ArtworkExpectation(
+                    86,
+                    "eeb368d978c1f271bfc5fea2ac8256474d8e6e05fe97c25d653dd16967a37bde",
+                ),
+            "menu/v4_padded_card_36.png" to
+                ArtworkExpectation(
+                    97,
+                    "6de9a580e2a56c5931f9850e5f2ff67f0d9219a911280d61ddcbf9c16b0aaecd",
+                ),
+            "menu/v4_padded_card_36_edge.png" to
+                ArtworkExpectation(
+                    79,
+                    "f0e2adeee32154c93253d1ac7247e363e0aaa91153bafdaba1dcc1024abe4606",
+                ),
+            "menu/v4_padded_card_45.png" to
+                ArtworkExpectation(
+                    99,
+                    "3f95ce3436050600a93b077ca329a168b4389abbcf8f64d22777958522973885",
+                ),
+            "menu/v4_padded_card_45_edge.png" to
+                ArtworkExpectation(
+                    79,
+                    "77309ff1cc71531dbe9f655d35cda2a67215bc9339144069282da9b050eaabcf",
+                ),
+            "menu/v4_padded_card_54.png" to
+                ArtworkExpectation(
+                    101,
+                    "85b7087e1312ad2596090ca9c616a19ec9b55554b8648f98eaab0104fe7719ad",
+                ),
+            "menu/v4_padded_card_54_edge.png" to
+                ArtworkExpectation(
+                    79,
+                    "dd48670e7f64b74dd7f924c2c7b1d3775528da617520ba7b95520ac50f9ef7b5",
+                ),
+            "menu/v4_padded_card_63.png" to
+                ArtworkExpectation(
+                    105,
+                    "9c98f9550d2959c7d8155f64fb4fa638a4dc836ae3e6d80512eaaf13604d68c4",
+                ),
+            "menu/v4_padded_card_63_edge.png" to
+                ArtworkExpectation(
+                    80,
+                    "c85ed439cd1166a2de9df61fcc0f2950b7c063046d275e2ccbbefa3ad262e7d0",
+                ),
+            "menu/v4_padded_card_72.png" to
+                ArtworkExpectation(
+                    107,
+                    "30b9c0a65ff24086cc5c47b382b092ce4c676a1a7de264e120301ccec9b442ac",
+                ),
+            "menu/v4_padded_card_72_edge.png" to
+                ArtworkExpectation(
+                    80,
+                    "ffb4bc94beeb9ec805eb66cfa9bf7e90822919d05554c31b07394e3c2a1b4831",
+                ),
+            "menu/v4_padded_card_81.png" to
+                ArtworkExpectation(
+                    108,
+                    "d7554d5e0bde70c2d145cd931ca5e3381a757e7f34b05bfd2c29ada010b6dbe3",
+                ),
+            "menu/v4_padded_card_81_edge.png" to
+                ArtworkExpectation(
+                    80,
+                    "11f2124ff26b0cac584cbdaaf5b8ad7a73a9de547943bc2a505923a8aed96c27",
+                ),
+            "menu/v4_padded_card_90.png" to
+                ArtworkExpectation(
+                    109,
+                    "f9e7c709f13f6178809fe0739603b3ad1f6202495f917ca5353f35b25921bae3",
+                ),
+            "menu/v4_padded_card_90_edge.png" to
+                ArtworkExpectation(
+                    81,
+                    "efa35bd4496a420122d675512a3762722bd806aeeba459c6925998756de58c1a",
+                ),
+            "menu/v4_padded_card_99.png" to
+                ArtworkExpectation(
+                    111,
+                    "1d050828911501232479f23ebb2b9bed2057833bcb54359329e292760b838489",
+                ),
+            "menu/v4_padded_card_99_edge.png" to
+                ArtworkExpectation(
+                    81,
+                    "341adf6a0fb7d7449e1fb59565fbe83dc6e1042524881d1054c7bc9272478b4c",
+                ),
+            "menu/v4_padded_card_band.png" to
+                ArtworkExpectation(
+                    80,
+                    "117fae28ead7f9c57a71c4dec44eaccf7416f553f0640bbc3bde6530ed2e9e07",
+                ),
+            "menu/v4_padded_card_band_edge.png" to
+                ArtworkExpectation(
+                    73,
+                    "c1e17eeb97ad3c84c8bf4ae28784588a6a6baafde8bf674fb4b226328e984562",
                 ),
             "menu/v4_tab.png" to
                 ArtworkExpectation(
