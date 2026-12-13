@@ -1,7 +1,9 @@
+import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.Copy
+import org.gradle.api.tasks.PathSensitivity
 
 plugins {
     `java-library`
@@ -78,6 +80,77 @@ tasks.withType<org.gradle.language.jvm.tasks.ProcessResources>().configureEach {
 }
 
 tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    val repositoryImages =
+        rootProject.fileTree(rootProject.projectDir) {
+            include(
+                "**/*.png",
+                "**/*.jpg",
+                "**/*.jpeg",
+                "**/*.gif",
+                "**/*.webp",
+                "**/*.tga",
+                "**/*.bmp",
+            )
+            exclude(
+                ".git/**",
+                ".gradle/**",
+                ".idea/**",
+                ".worktrees/**",
+                ".superpowers/**",
+                ".cursor/**",
+                "node_modules/**",
+                "**/build/**",
+            )
+        }
+    inputs
+        .files(repositoryImages)
+        .withPropertyName("repositoryArtworkInventory")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs
+        .dir(rootProject.file("art/platform"))
+        .withPropertyName("platformArtworkContracts")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs
+        .dir(rootProject.file("art/content"))
+        .withPropertyName("contentArtworkContracts")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs
+        .dir(
+            rootProject.file(
+                "resourcepacks-product/src/main/resources/gg/grounds/resourcepacks/product/queue-source"
+            )
+        )
+        .withPropertyName("queueFontSourceContracts")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs
+        .dir(
+            rootProject.file(
+                "resourcepacks-dialogue-runtime/src/main/resources/grounds-dialogue/theme"
+            )
+        )
+        .withPropertyName("dialogueThemeArtwork")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file(rootProject.file("README.md")).withPropertyName("repositoryLicenseNotice")
+    inputs
+        .file(rootProject.file("resourcepacks-product/LICENSE"))
+        .withPropertyName("productLicenseNotice")
+    inputs
+        .file(
+            rootProject.file(
+                "resourcepacks-product/src/main/resources/gg/grounds/resourcepacks/product/menu-pack/assets/grounds/licenses/vanilla-settings-texture-provenance.json"
+            )
+        )
+        .withPropertyName("nativeTextureProvenance")
+    val approvedExampleArtwork = rootProject.file("../library-gui/examples/theme-demo/art")
+    inputs
+        .files(
+            provider {
+                if (approvedExampleArtwork.isDirectory) approvedExampleArtwork
+                else emptyList<File>()
+            }
+        )
+        .withPropertyName("approvedExampleArtworkSources")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
     dependsOn(tasks.named("jar"))
     systemProperty("catalog.version", rootProject.version.toString())
     doFirst {

@@ -2,6 +2,7 @@ package gg.grounds.resourcepacks.catalog
 
 import java.nio.file.Files
 import java.nio.file.Path
+import java.security.MessageDigest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -27,6 +28,7 @@ class PackArtworkLicenseContractTest {
         )
         assertTrue(license.contains("first-party", ignoreCase = true))
         assertTrue(license.contains("commercial marketplace", ignoreCase = true))
+        assertTrue(license.contains("does not claim Grounds ownership", ignoreCase = true))
         assertTrue(license.contains("MCModels"))
         assertTrue(license.contains("art/content"))
         assertFalse(license.contains("CC-BY-NC-SA"))
@@ -41,6 +43,8 @@ class PackArtworkLicenseContractTest {
         assertTrue(licensing.contains("AGPL-3.0-only"))
         assertTrue(licensing.contains("art/platform"))
         assertTrue(licensing.contains("art/content"))
+        assertTrue(licensing.contains("adaptations", ignoreCase = true))
+        assertTrue(licensing.contains("does not claim Grounds ownership", ignoreCase = true))
         assertTrue(
             licensing.contains("all rights reserved", ignoreCase = true) ||
                 licensing.contains("proprietary", ignoreCase = true)
@@ -76,7 +80,7 @@ class PackArtworkLicenseContractTest {
     }
 
     @Test
-    fun `repository images are approved first-party art or attributed native font sources`() {
+    fun `repository images have exact approved or native source classifications`() {
         val actual = linkedSetOf<String>()
         Files.walk(root).use { paths ->
             paths
@@ -87,7 +91,37 @@ class PackArtworkLicenseContractTest {
                 }
                 .forEach { path -> actual += root.relativize(path).joinToString("/") }
         }
-        assertEquals(APPROVED_PLATFORM_IMAGES + NATIVE_QUEUE_IMAGES + DIALOGUE_THEME_IMAGES, actual)
+        assertEquals(
+            APPROVED_PLATFORM_IMAGES +
+                NATIVE_SETTINGS_MENU_IMAGES +
+                NATIVE_QUEUE_IMAGES +
+                DIALOGUE_THEME_IMAGES,
+            actual,
+        )
+        val origins = Files.readString(root.resolve("art/platform/ASSET_ORIGINS.json"))
+        val nativeSection = origins.substringAfter("\"nativeMinecraftAdaptations\": {")
+        assertTrue(
+            nativeSection.isNotBlank(),
+            "ASSET_ORIGINS.json must classify native Minecraft adaptations",
+        )
+        assertTrue(nativeSection.contains("Mojang Vanilla client textures"))
+        assertTrue(nativeSection.contains("vanilla-settings-texture-provenance.json"))
+        val provenance = root.resolve(PROVENANCE_PATH)
+        assertTrue(Files.isRegularFile(provenance), "Missing packaged native texture provenance")
+        assertTrue(
+            nativeSection.contains(sha256(provenance)),
+            "Native provenance pin does not match packaged provenance",
+        )
+        val declaredOutputs =
+            Regex("""\"(v4_[^\"]+\.png)\"\s*:""")
+                .findAll(nativeSection)
+                .map { "art/platform/menu/${it.groupValues[1]}" }
+                .toSet()
+        assertEquals(
+            NATIVE_SETTINGS_MENU_IMAGES,
+            declaredOutputs,
+            "Native adaptation inventory must be exact",
+        )
         val notice = Files.readString(root.resolve(QUEUE_SOURCE + "NOTICE.txt"))
         assertTrue(notice.contains("not first-party Grounds artwork"))
         assertTrue(Files.isRegularFile(root.resolve(QUEUE_SOURCE + "provenance.json")))
@@ -138,6 +172,11 @@ class PackArtworkLicenseContractTest {
         )
     }
 
+    private fun sha256(path: Path): String =
+        MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path)).joinToString("") {
+            "%02x".format(it)
+        }
+
     private fun isSkipped(relative: Path): Boolean {
         val first = relative.firstOrNull()?.toString() ?: return false
         return first in SKIP_ROOTS || relative.any { it.toString() == "build" }
@@ -158,7 +197,282 @@ class PackArtworkLicenseContractTest {
             )
         const val QUEUE_SOURCE =
             "resourcepacks-product/src/main/resources/gg/grounds/resourcepacks/product/queue-source/"
+        const val PROVENANCE_PATH =
+            "resourcepacks-product/src/main/resources/gg/grounds/resourcepacks/product/menu-pack/assets/grounds/licenses/vanilla-settings-texture-provenance.json"
         val NATIVE_QUEUE_IMAGES = (0..2).map { QUEUE_SOURCE + "latin_$it.png" }.toSet()
+        val NATIVE_SETTINGS_MENU_IMAGES =
+            setOf(
+                "art/platform/menu/v4_aligned_close.png",
+                "art/platform/menu/v4_aligned_mode_automatic.png",
+                "art/platform/menu/v4_aligned_mode_manual.png",
+                "art/platform/menu/v4_aligned_navigation.png",
+                "art/platform/menu/v4_aligned_navigation_edge.png",
+                "art/platform/menu/v4_aligned_tab.png",
+                "art/platform/menu/v4_aligned_tab_selected.png",
+                "art/platform/menu/v4_card.png",
+                "art/platform/menu/v4_card_edge.png",
+                "art/platform/menu/v4_card_tall.png",
+                "art/platform/menu/v4_card_tall_edge.png",
+                "art/platform/menu/v4_close.png",
+                "art/platform/menu/v4_compact_card.png",
+                "art/platform/menu/v4_compact_card_edge.png",
+                "art/platform/menu/v4_compact_card_long.png",
+                "art/platform/menu/v4_compact_card_long_edge.png",
+                "art/platform/menu/v4_compact_frame_bottom.png",
+                "art/platform/menu/v4_compact_frame_fill.png",
+                "art/platform/menu/v4_compact_frame_fill_edge.png",
+                "art/platform/menu/v4_compact_frame_left.png",
+                "art/platform/menu/v4_compact_frame_right.png",
+                "art/platform/menu/v4_compact_frame_top.png",
+                "art/platform/menu/v4_compact_language.png",
+                "art/platform/menu/v4_compact_tab.png",
+                "art/platform/menu/v4_compact_tab_selected.png",
+                "art/platform/menu/v4_concept_card.png",
+                "art/platform/menu/v4_concept_card_edge.png",
+                "art/platform/menu/v4_concept_icon_alerts.png",
+                "art/platform/menu/v4_concept_icon_auto_requeue.png",
+                "art/platform/menu/v4_concept_icon_chat.png",
+                "art/platform/menu/v4_concept_icon_chat_filter.png",
+                "art/platform/menu/v4_concept_icon_friend_alerts.png",
+                "art/platform/menu/v4_concept_icon_friend_requests.png",
+                "art/platform/menu/v4_concept_icon_gameplay.png",
+                "art/platform/menu/v4_concept_icon_general.png",
+                "art/platform/menu/v4_concept_icon_global_chat.png",
+                "art/platform/menu/v4_concept_icon_language.png",
+                "art/platform/menu/v4_concept_icon_match_sound.png",
+                "art/platform/menu/v4_concept_icon_mention_sound.png",
+                "art/platform/menu/v4_concept_icon_particles.png",
+                "art/platform/menu/v4_concept_icon_party_invites.png",
+                "art/platform/menu/v4_concept_icon_party_voice.png",
+                "art/platform/menu/v4_concept_icon_private_messages.png",
+                "art/platform/menu/v4_concept_icon_region.png",
+                "art/platform/menu/v4_concept_icon_region_preference.png",
+                "art/platform/menu/v4_concept_icon_sidebar.png",
+                "art/platform/menu/v4_concept_icon_social.png",
+                "art/platform/menu/v4_concept_icon_voice.png",
+                "art/platform/menu/v4_concept_icon_voice_hints.png",
+                "art/platform/menu/v4_concept_language.png",
+                "art/platform/menu/v4_concept_language_wide.png",
+                "art/platform/menu/v4_concept_language_wide_selected.png",
+                "art/platform/menu/v4_concept_map_backdrop.png",
+                "art/platform/menu/v4_concept_map_backdrop_edge.png",
+                "art/platform/menu/v4_concept_map_de_af_0.png",
+                "art/platform/menu/v4_concept_map_de_af_1.png",
+                "art/platform/menu/v4_concept_map_de_af_2.png",
+                "art/platform/menu/v4_concept_map_de_as_0.png",
+                "art/platform/menu/v4_concept_map_de_as_1.png",
+                "art/platform/menu/v4_concept_map_de_as_2.png",
+                "art/platform/menu/v4_concept_map_de_auto_0.png",
+                "art/platform/menu/v4_concept_map_de_auto_1.png",
+                "art/platform/menu/v4_concept_map_de_auto_2.png",
+                "art/platform/menu/v4_concept_map_de_eu_0.png",
+                "art/platform/menu/v4_concept_map_de_eu_1.png",
+                "art/platform/menu/v4_concept_map_de_eu_2.png",
+                "art/platform/menu/v4_concept_map_de_na_0.png",
+                "art/platform/menu/v4_concept_map_de_na_1.png",
+                "art/platform/menu/v4_concept_map_de_na_2.png",
+                "art/platform/menu/v4_concept_map_de_oc_0.png",
+                "art/platform/menu/v4_concept_map_de_oc_1.png",
+                "art/platform/menu/v4_concept_map_de_oc_2.png",
+                "art/platform/menu/v4_concept_map_de_sa_0.png",
+                "art/platform/menu/v4_concept_map_de_sa_1.png",
+                "art/platform/menu/v4_concept_map_de_sa_2.png",
+                "art/platform/menu/v4_concept_map_en_af_0.png",
+                "art/platform/menu/v4_concept_map_en_af_1.png",
+                "art/platform/menu/v4_concept_map_en_af_2.png",
+                "art/platform/menu/v4_concept_map_en_as_0.png",
+                "art/platform/menu/v4_concept_map_en_as_1.png",
+                "art/platform/menu/v4_concept_map_en_as_2.png",
+                "art/platform/menu/v4_concept_map_en_auto_0.png",
+                "art/platform/menu/v4_concept_map_en_auto_1.png",
+                "art/platform/menu/v4_concept_map_en_auto_2.png",
+                "art/platform/menu/v4_concept_map_en_eu_0.png",
+                "art/platform/menu/v4_concept_map_en_eu_1.png",
+                "art/platform/menu/v4_concept_map_en_eu_2.png",
+                "art/platform/menu/v4_concept_map_en_na_0.png",
+                "art/platform/menu/v4_concept_map_en_na_1.png",
+                "art/platform/menu/v4_concept_map_en_na_2.png",
+                "art/platform/menu/v4_concept_map_en_oc_0.png",
+                "art/platform/menu/v4_concept_map_en_oc_1.png",
+                "art/platform/menu/v4_concept_map_en_oc_2.png",
+                "art/platform/menu/v4_concept_map_en_sa_0.png",
+                "art/platform/menu/v4_concept_map_en_sa_1.png",
+                "art/platform/menu/v4_concept_map_en_sa_2.png",
+                "art/platform/menu/v4_concept_map_es_af_0.png",
+                "art/platform/menu/v4_concept_map_es_af_1.png",
+                "art/platform/menu/v4_concept_map_es_af_2.png",
+                "art/platform/menu/v4_concept_map_es_as_0.png",
+                "art/platform/menu/v4_concept_map_es_as_1.png",
+                "art/platform/menu/v4_concept_map_es_as_2.png",
+                "art/platform/menu/v4_concept_map_es_auto_0.png",
+                "art/platform/menu/v4_concept_map_es_auto_1.png",
+                "art/platform/menu/v4_concept_map_es_auto_2.png",
+                "art/platform/menu/v4_concept_map_es_eu_0.png",
+                "art/platform/menu/v4_concept_map_es_eu_1.png",
+                "art/platform/menu/v4_concept_map_es_eu_2.png",
+                "art/platform/menu/v4_concept_map_es_na_0.png",
+                "art/platform/menu/v4_concept_map_es_na_1.png",
+                "art/platform/menu/v4_concept_map_es_na_2.png",
+                "art/platform/menu/v4_concept_map_es_oc_0.png",
+                "art/platform/menu/v4_concept_map_es_oc_1.png",
+                "art/platform/menu/v4_concept_map_es_oc_2.png",
+                "art/platform/menu/v4_concept_map_es_sa_0.png",
+                "art/platform/menu/v4_concept_map_es_sa_1.png",
+                "art/platform/menu/v4_concept_map_es_sa_2.png",
+                "art/platform/menu/v4_concept_map_fr_af_0.png",
+                "art/platform/menu/v4_concept_map_fr_af_1.png",
+                "art/platform/menu/v4_concept_map_fr_af_2.png",
+                "art/platform/menu/v4_concept_map_fr_as_0.png",
+                "art/platform/menu/v4_concept_map_fr_as_1.png",
+                "art/platform/menu/v4_concept_map_fr_as_2.png",
+                "art/platform/menu/v4_concept_map_fr_auto_0.png",
+                "art/platform/menu/v4_concept_map_fr_auto_1.png",
+                "art/platform/menu/v4_concept_map_fr_auto_2.png",
+                "art/platform/menu/v4_concept_map_fr_eu_0.png",
+                "art/platform/menu/v4_concept_map_fr_eu_1.png",
+                "art/platform/menu/v4_concept_map_fr_eu_2.png",
+                "art/platform/menu/v4_concept_map_fr_na_0.png",
+                "art/platform/menu/v4_concept_map_fr_na_1.png",
+                "art/platform/menu/v4_concept_map_fr_na_2.png",
+                "art/platform/menu/v4_concept_map_fr_oc_0.png",
+                "art/platform/menu/v4_concept_map_fr_oc_1.png",
+                "art/platform/menu/v4_concept_map_fr_oc_2.png",
+                "art/platform/menu/v4_concept_map_fr_sa_0.png",
+                "art/platform/menu/v4_concept_map_fr_sa_1.png",
+                "art/platform/menu/v4_concept_map_fr_sa_2.png",
+                "art/platform/menu/v4_concept_popup_body.png",
+                "art/platform/menu/v4_concept_popup_body_edge.png",
+                "art/platform/menu/v4_dim.png",
+                "art/platform/menu/v4_dim_edge.png",
+                "art/platform/menu/v4_frame_bottom.png",
+                "art/platform/menu/v4_frame_bottom_edge.png",
+                "art/platform/menu/v4_frame_fill.png",
+                "art/platform/menu/v4_frame_fill_edge.png",
+                "art/platform/menu/v4_frame_fill_tall.png",
+                "art/platform/menu/v4_frame_fill_tall_edge.png",
+                "art/platform/menu/v4_frame_left.png",
+                "art/platform/menu/v4_frame_right.png",
+                "art/platform/menu/v4_frame_top.png",
+                "art/platform/menu/v4_frame_top_edge.png",
+                "art/platform/menu/v4_header.png",
+                "art/platform/menu/v4_header_edge.png",
+                "art/platform/menu/v4_header_tall.png",
+                "art/platform/menu/v4_header_tall_edge.png",
+                "art/platform/menu/v4_icon_alerts.png",
+                "art/platform/menu/v4_icon_auto_requeue.png",
+                "art/platform/menu/v4_icon_chat.png",
+                "art/platform/menu/v4_icon_chat_filter.png",
+                "art/platform/menu/v4_icon_friend_alerts.png",
+                "art/platform/menu/v4_icon_friend_requests.png",
+                "art/platform/menu/v4_icon_gameplay.png",
+                "art/platform/menu/v4_icon_general.png",
+                "art/platform/menu/v4_icon_global_chat.png",
+                "art/platform/menu/v4_icon_language.png",
+                "art/platform/menu/v4_icon_match_sound.png",
+                "art/platform/menu/v4_icon_mention_sound.png",
+                "art/platform/menu/v4_icon_particles.png",
+                "art/platform/menu/v4_icon_party_invites.png",
+                "art/platform/menu/v4_icon_party_voice.png",
+                "art/platform/menu/v4_icon_private_messages.png",
+                "art/platform/menu/v4_icon_region.png",
+                "art/platform/menu/v4_icon_region_preference.png",
+                "art/platform/menu/v4_icon_sidebar.png",
+                "art/platform/menu/v4_icon_social.png",
+                "art/platform/menu/v4_icon_voice.png",
+                "art/platform/menu/v4_icon_voice_hints.png",
+                "art/platform/menu/v4_inventory_bottom_left.png",
+                "art/platform/menu/v4_inventory_bottom_right.png",
+                "art/platform/menu/v4_inventory_top_left.png",
+                "art/platform/menu/v4_inventory_top_right.png",
+                "art/platform/menu/v4_language_chevron.png",
+                "art/platform/menu/v4_language_option.png",
+                "art/platform/menu/v4_language_selected.png",
+                "art/platform/menu/v4_language_wide.png",
+                "art/platform/menu/v4_language_wide_selected.png",
+                "art/platform/menu/v4_map_backdrop.png",
+                "art/platform/menu/v4_map_backdrop_edge.png",
+                "art/platform/menu/v4_material_close.png",
+                "art/platform/menu/v4_material_header.png",
+                "art/platform/menu/v4_material_header_edge.png",
+                "art/platform/menu/v4_material_language.png",
+                "art/platform/menu/v4_material_language_medium.png",
+                "art/platform/menu/v4_material_language_wide.png",
+                "art/platform/menu/v4_material_mode_automatic.png",
+                "art/platform/menu/v4_material_mode_manual.png",
+                "art/platform/menu/v4_material_popup_header.png",
+                "art/platform/menu/v4_material_popup_header_edge.png",
+                "art/platform/menu/v4_material_popup_option.png",
+                "art/platform/menu/v4_material_popup_selected.png",
+                "art/platform/menu/v4_material_tab.png",
+                "art/platform/menu/v4_material_tab_selected.png",
+                "art/platform/menu/v4_material_tab_short.png",
+                "art/platform/menu/v4_material_tab_short_selected.png",
+                "art/platform/menu/v4_material_tab_square32.png",
+                "art/platform/menu/v4_material_tab_square32_selected.png",
+                "art/platform/menu/v4_material_top.png",
+                "art/platform/menu/v4_material_top_edge.png",
+                "art/platform/menu/v4_material_top_left.png",
+                "art/platform/menu/v4_material_top_right.png",
+                "art/platform/menu/v4_mode_automatic.png",
+                "art/platform/menu/v4_mode_check.png",
+                "art/platform/menu/v4_mode_manual.png",
+                "art/platform/menu/v4_padded_card_108.png",
+                "art/platform/menu/v4_padded_card_108_edge.png",
+                "art/platform/menu/v4_padded_card_117.png",
+                "art/platform/menu/v4_padded_card_117_edge.png",
+                "art/platform/menu/v4_padded_card_126.png",
+                "art/platform/menu/v4_padded_card_126_edge.png",
+                "art/platform/menu/v4_padded_card_135.png",
+                "art/platform/menu/v4_padded_card_135_edge.png",
+                "art/platform/menu/v4_padded_card_144.png",
+                "art/platform/menu/v4_padded_card_144_edge.png",
+                "art/platform/menu/v4_padded_card_153.png",
+                "art/platform/menu/v4_padded_card_153_edge.png",
+                "art/platform/menu/v4_padded_card_162.png",
+                "art/platform/menu/v4_padded_card_162_edge.png",
+                "art/platform/menu/v4_padded_card_171.png",
+                "art/platform/menu/v4_padded_card_171_edge.png",
+                "art/platform/menu/v4_padded_card_180.png",
+                "art/platform/menu/v4_padded_card_180_edge.png",
+                "art/platform/menu/v4_padded_card_189.png",
+                "art/platform/menu/v4_padded_card_189_edge.png",
+                "art/platform/menu/v4_padded_card_198.png",
+                "art/platform/menu/v4_padded_card_198_edge.png",
+                "art/platform/menu/v4_padded_card_207.png",
+                "art/platform/menu/v4_padded_card_207_edge.png",
+                "art/platform/menu/v4_padded_card_216.png",
+                "art/platform/menu/v4_padded_card_216_edge.png",
+                "art/platform/menu/v4_padded_card_225.png",
+                "art/platform/menu/v4_padded_card_225_edge.png",
+                "art/platform/menu/v4_padded_card_234.png",
+                "art/platform/menu/v4_padded_card_234_edge.png",
+                "art/platform/menu/v4_padded_card_243.png",
+                "art/platform/menu/v4_padded_card_243_edge.png",
+                "art/platform/menu/v4_padded_card_252.png",
+                "art/platform/menu/v4_padded_card_252_edge.png",
+                "art/platform/menu/v4_padded_card_36.png",
+                "art/platform/menu/v4_padded_card_36_edge.png",
+                "art/platform/menu/v4_padded_card_45.png",
+                "art/platform/menu/v4_padded_card_45_edge.png",
+                "art/platform/menu/v4_padded_card_54.png",
+                "art/platform/menu/v4_padded_card_54_edge.png",
+                "art/platform/menu/v4_padded_card_63.png",
+                "art/platform/menu/v4_padded_card_63_edge.png",
+                "art/platform/menu/v4_padded_card_72.png",
+                "art/platform/menu/v4_padded_card_72_edge.png",
+                "art/platform/menu/v4_padded_card_81.png",
+                "art/platform/menu/v4_padded_card_81_edge.png",
+                "art/platform/menu/v4_padded_card_90.png",
+                "art/platform/menu/v4_padded_card_90_edge.png",
+                "art/platform/menu/v4_padded_card_99.png",
+                "art/platform/menu/v4_padded_card_99_edge.png",
+                "art/platform/menu/v4_padded_card_band.png",
+                "art/platform/menu/v4_padded_card_band_edge.png",
+                "art/platform/menu/v4_tab.png",
+                "art/platform/menu/v4_tab_selected.png",
+                "art/platform/menu/v4_vanilla_toggle_off.png",
+                "art/platform/menu/v4_vanilla_toggle_on.png",
+            )
         val APPROVED_PLATFORM_IMAGES =
             setOf(
                 "art/platform/pack.png",

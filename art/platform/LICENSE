@@ -7,9 +7,13 @@ Grounds may use it in-game on Grounds-operated servers, including CDN delivery t
 Grounds players. Recipients do not receive a right to copy, modify, or
 redistribute these files.
 
-This directory may contain only first-party Grounds artwork. Commercial marketplace
-assets, including MCModels products, must not be copied here. They belong under
-art/content/ with the vendor licence.
+First-party Grounds artwork remains all rights reserved. This directory also
+contains a specifically declared set of Minecraft texture adaptations. Those
+files are identified separately in ASSET_ORIGINS.json and the packaged source
+provenance record; this notice does not claim Grounds ownership of Mojang source
+material or grant rights beyond the terms applicable to that material.
 
-Attribution and source-copy records are in ASSET_ORIGINS.json. The records name
-the approved first-party source path and SHA-256 for every copied image.
+Commercial marketplace assets, including MCModels products, must not be copied
+here. They belong under art/content/ with the vendor licence. ASSET_ORIGINS.json
+records first-party originals, approved example copies, and the separately
+classified native Minecraft adaptations.

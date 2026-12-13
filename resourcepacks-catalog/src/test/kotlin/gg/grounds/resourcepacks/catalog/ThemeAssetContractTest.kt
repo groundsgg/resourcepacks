@@ -46,6 +46,45 @@ class ThemeAssetContractTest {
     }
 
     @Test
+    fun `native settings adaptations match their exact source and image pins`() {
+        val originsPath = platformArt.resolve("ASSET_ORIGINS.json")
+        val origins = Files.readString(originsPath)
+        assertEquals(EXPECTED_ORIGINS_SHA256, sha256(originsPath))
+        val nativeSection = origins.substringAfter("\"nativeMinecraftAdaptations\": {")
+        val provenancePath =
+            projectRoot()
+                .resolve(
+                    "resourcepacks-product/src/main/resources/gg/grounds/resourcepacks/product/menu-pack/assets/grounds/licenses/vanilla-settings-texture-provenance.json"
+                )
+        assertEquals(EXPECTED_PROVENANCE_SHA256, sha256(provenancePath))
+        assertTrue(nativeSection.contains(sha256(provenancePath)))
+
+        val outputPattern =
+            Regex(
+                """\"(v4_[^\"]+\.png)\"\s*:\s*\{\s*\"sha256\"\s*:\s*\"([a-f0-9]{64})\"\s*,\s*\"width\"\s*:\s*(\d+)\s*,\s*\"height\"\s*:\s*(\d+)\s*,\s*\"paletteSha256\"\s*:\s*\"([a-f0-9]{64})\""""
+            )
+        val outputs =
+            outputPattern.findAll(nativeSection).associate { match ->
+                match.groupValues[1] to
+                    NativeOutput(
+                        match.groupValues[2],
+                        match.groupValues[3].toInt(),
+                        match.groupValues[4].toInt(),
+                        match.groupValues[5],
+                    )
+            }
+        assertEquals(NATIVE_SETTINGS_OUTPUTS, outputs.keys)
+        outputs.forEach { (name, expected) ->
+            val path = "menu/$name"
+            val image = readImage(path)
+            assertEquals(expected.width, image.width, "$path width")
+            assertEquals(expected.height, image.height, "$path height")
+            assertEquals(expected.sha256, sha256(platformArt.resolve(path)), "$path PNG hash")
+            assertEquals(expected.paletteSha256, paletteSha256(image), "$path RGBA palette")
+        }
+    }
+
+    @Test
     fun `nonblank art has no hidden transparent RGB payload`() {
         // Approved original brand sources are copied byte-for-byte, including transparent RGB.
         // The generated font atlas sanitizes transparent texels; source hashes stay pinned.
@@ -105,8 +144,7 @@ class ThemeAssetContractTest {
 
     @Test
     fun `approved example files match their pinned origins when checkout is available`() {
-        val manifest = Files.readString(platformArt.resolve("ASSET_ORIGINS.json"))
-        assertEquals(EXPECTED_ORIGINS, manifest.trim())
+        assertEquals(EXPECTED_ORIGINS_SHA256, sha256(platformArt.resolve("ASSET_ORIGINS.json")))
 
         APPROVED_ORIGINS.forEach { (destination, origin) ->
             val destinationFile = platformArt.resolve(destination)
@@ -278,6 +316,30 @@ class ThemeAssetContractTest {
         generateSequence(Path.of(System.getProperty("user.dir")).toAbsolutePath()) { it.parent }
             .first { Files.isRegularFile(it.resolve("settings.gradle.kts")) }
 
+    private fun paletteSha256(image: BufferedImage): String {
+        val rgbaPalette =
+            image
+                .pixels()
+                .map { pixel ->
+                    ((pixel ushr 16 and 0xff) shl 24) or
+                        ((pixel ushr 8 and 0xff) shl 16) or
+                        ((pixel and 0xff) shl 8) or
+                        (pixel ushr 24 and 0xff)
+                }
+                .toSet()
+                .sortedBy { it.toLong() and 0xffff_ffffL }
+        val bytes =
+            rgbaPalette
+                .flatMap { rgba ->
+                    listOf(rgba ushr 24, rgba ushr 16 and 0xff, rgba ushr 8 and 0xff, rgba and 0xff)
+                }
+                .map { it.toByte() }
+                .toByteArray()
+        return MessageDigest.getInstance("SHA-256").digest(bytes).toHex()
+    }
+
+    private fun ByteArray.toHex(): String = joinToString("") { "%02x".format(it) }
+
     private fun exampleArtRootOrNull(): Path? {
         val checkout =
             projectRoot().resolveSibling("library-gui").resolve("examples/theme-demo/art")
@@ -399,6 +461,276 @@ class ThemeAssetContractTest {
                 "menu/toggle_off.png",
                 "menu/arrow_left.png",
                 "menu/arrow_right.png",
+                "menu/v4_aligned_close.png",
+                "menu/v4_aligned_mode_automatic.png",
+                "menu/v4_aligned_mode_manual.png",
+                "menu/v4_aligned_navigation.png",
+                "menu/v4_aligned_navigation_edge.png",
+                "menu/v4_aligned_tab.png",
+                "menu/v4_aligned_tab_selected.png",
+                "menu/v4_card.png",
+                "menu/v4_card_edge.png",
+                "menu/v4_card_tall.png",
+                "menu/v4_card_tall_edge.png",
+                "menu/v4_close.png",
+                "menu/v4_compact_card.png",
+                "menu/v4_compact_card_edge.png",
+                "menu/v4_compact_card_long.png",
+                "menu/v4_compact_card_long_edge.png",
+                "menu/v4_compact_frame_bottom.png",
+                "menu/v4_compact_frame_fill.png",
+                "menu/v4_compact_frame_fill_edge.png",
+                "menu/v4_compact_frame_left.png",
+                "menu/v4_compact_frame_right.png",
+                "menu/v4_compact_frame_top.png",
+                "menu/v4_compact_language.png",
+                "menu/v4_compact_tab.png",
+                "menu/v4_compact_tab_selected.png",
+                "menu/v4_concept_card.png",
+                "menu/v4_concept_card_edge.png",
+                "menu/v4_concept_icon_alerts.png",
+                "menu/v4_concept_icon_auto_requeue.png",
+                "menu/v4_concept_icon_chat.png",
+                "menu/v4_concept_icon_chat_filter.png",
+                "menu/v4_concept_icon_friend_alerts.png",
+                "menu/v4_concept_icon_friend_requests.png",
+                "menu/v4_concept_icon_gameplay.png",
+                "menu/v4_concept_icon_general.png",
+                "menu/v4_concept_icon_global_chat.png",
+                "menu/v4_concept_icon_language.png",
+                "menu/v4_concept_icon_match_sound.png",
+                "menu/v4_concept_icon_mention_sound.png",
+                "menu/v4_concept_icon_particles.png",
+                "menu/v4_concept_icon_party_invites.png",
+                "menu/v4_concept_icon_party_voice.png",
+                "menu/v4_concept_icon_private_messages.png",
+                "menu/v4_concept_icon_region.png",
+                "menu/v4_concept_icon_region_preference.png",
+                "menu/v4_concept_icon_sidebar.png",
+                "menu/v4_concept_icon_social.png",
+                "menu/v4_concept_icon_voice.png",
+                "menu/v4_concept_icon_voice_hints.png",
+                "menu/v4_concept_language.png",
+                "menu/v4_concept_language_wide.png",
+                "menu/v4_concept_language_wide_selected.png",
+                "menu/v4_concept_map_backdrop.png",
+                "menu/v4_concept_map_backdrop_edge.png",
+                "menu/v4_concept_map_de_af_0.png",
+                "menu/v4_concept_map_de_af_1.png",
+                "menu/v4_concept_map_de_af_2.png",
+                "menu/v4_concept_map_de_as_0.png",
+                "menu/v4_concept_map_de_as_1.png",
+                "menu/v4_concept_map_de_as_2.png",
+                "menu/v4_concept_map_de_auto_0.png",
+                "menu/v4_concept_map_de_auto_1.png",
+                "menu/v4_concept_map_de_auto_2.png",
+                "menu/v4_concept_map_de_eu_0.png",
+                "menu/v4_concept_map_de_eu_1.png",
+                "menu/v4_concept_map_de_eu_2.png",
+                "menu/v4_concept_map_de_na_0.png",
+                "menu/v4_concept_map_de_na_1.png",
+                "menu/v4_concept_map_de_na_2.png",
+                "menu/v4_concept_map_de_oc_0.png",
+                "menu/v4_concept_map_de_oc_1.png",
+                "menu/v4_concept_map_de_oc_2.png",
+                "menu/v4_concept_map_de_sa_0.png",
+                "menu/v4_concept_map_de_sa_1.png",
+                "menu/v4_concept_map_de_sa_2.png",
+                "menu/v4_concept_map_en_af_0.png",
+                "menu/v4_concept_map_en_af_1.png",
+                "menu/v4_concept_map_en_af_2.png",
+                "menu/v4_concept_map_en_as_0.png",
+                "menu/v4_concept_map_en_as_1.png",
+                "menu/v4_concept_map_en_as_2.png",
+                "menu/v4_concept_map_en_auto_0.png",
+                "menu/v4_concept_map_en_auto_1.png",
+                "menu/v4_concept_map_en_auto_2.png",
+                "menu/v4_concept_map_en_eu_0.png",
+                "menu/v4_concept_map_en_eu_1.png",
+                "menu/v4_concept_map_en_eu_2.png",
+                "menu/v4_concept_map_en_na_0.png",
+                "menu/v4_concept_map_en_na_1.png",
+                "menu/v4_concept_map_en_na_2.png",
+                "menu/v4_concept_map_en_oc_0.png",
+                "menu/v4_concept_map_en_oc_1.png",
+                "menu/v4_concept_map_en_oc_2.png",
+                "menu/v4_concept_map_en_sa_0.png",
+                "menu/v4_concept_map_en_sa_1.png",
+                "menu/v4_concept_map_en_sa_2.png",
+                "menu/v4_concept_map_es_af_0.png",
+                "menu/v4_concept_map_es_af_1.png",
+                "menu/v4_concept_map_es_af_2.png",
+                "menu/v4_concept_map_es_as_0.png",
+                "menu/v4_concept_map_es_as_1.png",
+                "menu/v4_concept_map_es_as_2.png",
+                "menu/v4_concept_map_es_auto_0.png",
+                "menu/v4_concept_map_es_auto_1.png",
+                "menu/v4_concept_map_es_auto_2.png",
+                "menu/v4_concept_map_es_eu_0.png",
+                "menu/v4_concept_map_es_eu_1.png",
+                "menu/v4_concept_map_es_eu_2.png",
+                "menu/v4_concept_map_es_na_0.png",
+                "menu/v4_concept_map_es_na_1.png",
+                "menu/v4_concept_map_es_na_2.png",
+                "menu/v4_concept_map_es_oc_0.png",
+                "menu/v4_concept_map_es_oc_1.png",
+                "menu/v4_concept_map_es_oc_2.png",
+                "menu/v4_concept_map_es_sa_0.png",
+                "menu/v4_concept_map_es_sa_1.png",
+                "menu/v4_concept_map_es_sa_2.png",
+                "menu/v4_concept_map_fr_af_0.png",
+                "menu/v4_concept_map_fr_af_1.png",
+                "menu/v4_concept_map_fr_af_2.png",
+                "menu/v4_concept_map_fr_as_0.png",
+                "menu/v4_concept_map_fr_as_1.png",
+                "menu/v4_concept_map_fr_as_2.png",
+                "menu/v4_concept_map_fr_auto_0.png",
+                "menu/v4_concept_map_fr_auto_1.png",
+                "menu/v4_concept_map_fr_auto_2.png",
+                "menu/v4_concept_map_fr_eu_0.png",
+                "menu/v4_concept_map_fr_eu_1.png",
+                "menu/v4_concept_map_fr_eu_2.png",
+                "menu/v4_concept_map_fr_na_0.png",
+                "menu/v4_concept_map_fr_na_1.png",
+                "menu/v4_concept_map_fr_na_2.png",
+                "menu/v4_concept_map_fr_oc_0.png",
+                "menu/v4_concept_map_fr_oc_1.png",
+                "menu/v4_concept_map_fr_oc_2.png",
+                "menu/v4_concept_map_fr_sa_0.png",
+                "menu/v4_concept_map_fr_sa_1.png",
+                "menu/v4_concept_map_fr_sa_2.png",
+                "menu/v4_concept_popup_body.png",
+                "menu/v4_concept_popup_body_edge.png",
+                "menu/v4_dim.png",
+                "menu/v4_dim_edge.png",
+                "menu/v4_frame_bottom.png",
+                "menu/v4_frame_bottom_edge.png",
+                "menu/v4_frame_fill.png",
+                "menu/v4_frame_fill_edge.png",
+                "menu/v4_frame_fill_tall.png",
+                "menu/v4_frame_fill_tall_edge.png",
+                "menu/v4_frame_left.png",
+                "menu/v4_frame_right.png",
+                "menu/v4_frame_top.png",
+                "menu/v4_frame_top_edge.png",
+                "menu/v4_header.png",
+                "menu/v4_header_edge.png",
+                "menu/v4_header_tall.png",
+                "menu/v4_header_tall_edge.png",
+                "menu/v4_icon_alerts.png",
+                "menu/v4_icon_auto_requeue.png",
+                "menu/v4_icon_chat.png",
+                "menu/v4_icon_chat_filter.png",
+                "menu/v4_icon_friend_alerts.png",
+                "menu/v4_icon_friend_requests.png",
+                "menu/v4_icon_gameplay.png",
+                "menu/v4_icon_general.png",
+                "menu/v4_icon_global_chat.png",
+                "menu/v4_icon_language.png",
+                "menu/v4_icon_match_sound.png",
+                "menu/v4_icon_mention_sound.png",
+                "menu/v4_icon_particles.png",
+                "menu/v4_icon_party_invites.png",
+                "menu/v4_icon_party_voice.png",
+                "menu/v4_icon_private_messages.png",
+                "menu/v4_icon_region.png",
+                "menu/v4_icon_region_preference.png",
+                "menu/v4_icon_sidebar.png",
+                "menu/v4_icon_social.png",
+                "menu/v4_icon_voice.png",
+                "menu/v4_icon_voice_hints.png",
+                "menu/v4_inventory_bottom_left.png",
+                "menu/v4_inventory_bottom_right.png",
+                "menu/v4_inventory_top_left.png",
+                "menu/v4_inventory_top_right.png",
+                "menu/v4_language_chevron.png",
+                "menu/v4_language_option.png",
+                "menu/v4_language_selected.png",
+                "menu/v4_language_wide.png",
+                "menu/v4_language_wide_selected.png",
+                "menu/v4_map_backdrop.png",
+                "menu/v4_map_backdrop_edge.png",
+                "menu/v4_material_close.png",
+                "menu/v4_material_header.png",
+                "menu/v4_material_header_edge.png",
+                "menu/v4_material_language.png",
+                "menu/v4_material_language_medium.png",
+                "menu/v4_material_language_wide.png",
+                "menu/v4_material_mode_automatic.png",
+                "menu/v4_material_mode_manual.png",
+                "menu/v4_material_popup_header.png",
+                "menu/v4_material_popup_header_edge.png",
+                "menu/v4_material_popup_option.png",
+                "menu/v4_material_popup_selected.png",
+                "menu/v4_material_tab.png",
+                "menu/v4_material_tab_selected.png",
+                "menu/v4_material_tab_short.png",
+                "menu/v4_material_tab_short_selected.png",
+                "menu/v4_material_tab_square32.png",
+                "menu/v4_material_tab_square32_selected.png",
+                "menu/v4_material_top.png",
+                "menu/v4_material_top_edge.png",
+                "menu/v4_material_top_left.png",
+                "menu/v4_material_top_right.png",
+                "menu/v4_mode_automatic.png",
+                "menu/v4_mode_check.png",
+                "menu/v4_mode_manual.png",
+                "menu/v4_padded_card_108.png",
+                "menu/v4_padded_card_108_edge.png",
+                "menu/v4_padded_card_117.png",
+                "menu/v4_padded_card_117_edge.png",
+                "menu/v4_padded_card_126.png",
+                "menu/v4_padded_card_126_edge.png",
+                "menu/v4_padded_card_135.png",
+                "menu/v4_padded_card_135_edge.png",
+                "menu/v4_padded_card_144.png",
+                "menu/v4_padded_card_144_edge.png",
+                "menu/v4_padded_card_153.png",
+                "menu/v4_padded_card_153_edge.png",
+                "menu/v4_padded_card_162.png",
+                "menu/v4_padded_card_162_edge.png",
+                "menu/v4_padded_card_171.png",
+                "menu/v4_padded_card_171_edge.png",
+                "menu/v4_padded_card_180.png",
+                "menu/v4_padded_card_180_edge.png",
+                "menu/v4_padded_card_189.png",
+                "menu/v4_padded_card_189_edge.png",
+                "menu/v4_padded_card_198.png",
+                "menu/v4_padded_card_198_edge.png",
+                "menu/v4_padded_card_207.png",
+                "menu/v4_padded_card_207_edge.png",
+                "menu/v4_padded_card_216.png",
+                "menu/v4_padded_card_216_edge.png",
+                "menu/v4_padded_card_225.png",
+                "menu/v4_padded_card_225_edge.png",
+                "menu/v4_padded_card_234.png",
+                "menu/v4_padded_card_234_edge.png",
+                "menu/v4_padded_card_243.png",
+                "menu/v4_padded_card_243_edge.png",
+                "menu/v4_padded_card_252.png",
+                "menu/v4_padded_card_252_edge.png",
+                "menu/v4_padded_card_36.png",
+                "menu/v4_padded_card_36_edge.png",
+                "menu/v4_padded_card_45.png",
+                "menu/v4_padded_card_45_edge.png",
+                "menu/v4_padded_card_54.png",
+                "menu/v4_padded_card_54_edge.png",
+                "menu/v4_padded_card_63.png",
+                "menu/v4_padded_card_63_edge.png",
+                "menu/v4_padded_card_72.png",
+                "menu/v4_padded_card_72_edge.png",
+                "menu/v4_padded_card_81.png",
+                "menu/v4_padded_card_81_edge.png",
+                "menu/v4_padded_card_90.png",
+                "menu/v4_padded_card_90_edge.png",
+                "menu/v4_padded_card_99.png",
+                "menu/v4_padded_card_99_edge.png",
+                "menu/v4_padded_card_band.png",
+                "menu/v4_padded_card_band_edge.png",
+                "menu/v4_tab.png",
+                "menu/v4_tab_selected.png",
+                "menu/v4_vanilla_toggle_off.png",
+                "menu/v4_vanilla_toggle_on.png",
             )
         val EXPECTED_PLATFORM_FILES =
             ART_FILES.toSet() + setOf("pack.png", "ASSET_ORIGINS.json", "LICENSE")
@@ -443,362 +775,289 @@ class ThemeAssetContractTest {
                         "73460b5b00c8d5f984dd274c8852c44dd05f8819679691f92e624f8ada3e9a31",
                     ),
             )
-        val EXPECTED_ORIGINS =
-            """
-{
-  "approvedExampleCopies": {
-    "frames/hover.png": {
-      "source": "library-gui/examples/theme-demo/art/frame/square.png",
-      "sha256": "73460b5b00c8d5f984dd274c8852c44dd05f8819679691f92e624f8ada3e9a31"
-    },
-    "icons/blank.png": {
-      "source": "library-gui/examples/theme-demo/art/icons/blank.png",
-      "sha256": "a901afae7bdb66678f08a39b32f8a46da9864c8a64fabc0e77a7f12b93df12ba"
-    },
-    "panels/menu.png": {
-      "source": "library-gui/examples/theme-demo/art/panels/shop.png",
-      "sha256": "9e9e6760d0ce3562000b11c6a6e9eb84d20bdd59f9d7dc9c5a72dc51c856fd64"
-    },
-    "tooltips/default_bg.png": {
-      "source": "library-gui/examples/theme-demo/art/tooltips/steel_bg.png",
-      "sha256": "364059a08c651259e009cdd0aeb98f36379f6db113917a23674469ff27de3f48"
-    },
-    "tooltips/default_frame.png": {
-      "source": "library-gui/examples/theme-demo/art/tooltips/steel_frame.png",
-      "sha256": "a1c5355ab5945428d821a62a0eab7948f04443c7622e1fbd96ea67776e6da966"
-    }
-  },
-  "firstPartyOriginals": {
-    "chat/logo.png": {
-      "source": "Grounds brand artwork: icon-128x.png",
-      "sha256": "319a3bacb127ab5047b0373f86dff54934140b97192fb9d5552209be3fea210a"
-    },
-    "chat/system-badges/friends.png": {
-      "source": "Original Grounds system chat badge artwork",
-      "sha256": "8556ef2a333f8f167af3a6bc85662e910045359caee619e9b6348fb3660487e8"
-    },
-    "chat/system-badges/party.png": {
-      "source": "Original Grounds system chat badge artwork",
-      "sha256": "33de01cc58b334844a633a1898076704c3dc30d9c7165e45705dd67842a08c3d"
-    },
-    "chat/system-badges/match.png": {
-      "source": "Original Grounds system chat badge artwork",
-      "sha256": "025e06e4274387d5825b8ba6109e50c78576e87874e6c296b5eb9c85beec16a5"
-    },
-    "chat/system-badges/story.png": {
-      "source": "Original Grounds system chat badge artwork",
-      "sha256": "235b7dda4fb9ebc094d9d51e33319b1102e4fc2d4de0042dd9a55b78da910734"
-    },
-    "tab/logo.png": {
-      "source": "brand/logo-text-noglow.png"
-    },
-    "tab/badge_left.png": {
-      "source": "original"
-    },
-    "tab/badge_middle.png": {
-      "source": "original"
-    },
-    "tab/badge_right.png": {
-      "source": "original"
-    },
-    "menu/panel.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/settings_panel.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/divider.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/hit_1.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/hit_128.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/hit_16.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/hit_2.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/hit_256.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/hit_32.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/hit_4.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/hit_64.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/hit_8.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/settings_panel_2.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/nav_panel_3.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/tabs_content_3_l.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/tabs_content_3_r.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_sea3_l.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_sea3_r.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map3_na.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map3_sa.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map3_eu.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map3_af.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map3_as.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map3_oc.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map3_na_picked.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map3_eu_picked.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map3_as_picked.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map3_oc_picked.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map3_sa_picked.png": {
-      "source": "plugin-player MenuPack (generated)"
-    },
-    "menu/map3_af_picked.png": {
-      "source": "plugin-player MenuPack (generated)"
-    },
-    "menu/row_tall_l.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/row_tall_r.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/icon_globe.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/icon_signal.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/icon_hand.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/pill_l.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/pill_r.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/pill_1.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/pill_2.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/pill_4.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/pill_8.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/pill_16.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/pill_32.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/pill_64.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/pill_128.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/card_na.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/card_sa.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/card_eu.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/card_af.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/card_as.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/card_oc.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/nav_panel_2.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/row_wide_l.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/row_wide_r.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/nav_panel.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/tabs_content_panel.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/nav_button.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/nav_selected.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/region_panel_l.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/region_panel_r.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_sea_l.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_sea_r.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map2_na.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map2_sa.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map2_eu.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map2_af.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map2_as.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map2_oc.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map2_na_picked.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map2_eu_picked.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map2_as_picked.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map2_oc_picked.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/region_panel.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_sea.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_na.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_sa.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_eu.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_af.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_as.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_oc.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_na_picked.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_eu_picked.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_as_picked.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_oc_picked.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/map_zone.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/row.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/toggle_on.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/toggle_off.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/arrow_left.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "menu/arrow_right.png": {
-      "source": "plugin-lobby MenuPack (generated)"
-    },
-    "sidebar/wordmark-source.png": {
-      "source": "Grounds original brand artwork: logo/logo-text-noglow.png",
-      "sha256": "8c355d4adf2295259242b22264f8b47ccb01e14972b5892fa01f31219ca3fafb",
-      "crop": [
-        156,
-        721,
-        3555,
-        702
-      ]
-    },
-    "welcome/logo.png": {
-      "source": "Grounds original brand artwork: logo/logo-png-noglow.png",
-      "sha256": "62df814fd15d788e94eb2ab7f83a9ff27d1de0d19737801a22e5eab2155ffd21",
-      "sourceSha256": "197979c54f2277d7c6d641c18ad3b71551a3f117fb3c5ef6a7bf2a20e78ab93c",
-      "crop": [
-        70,
-        29,
-        3686,
-        1738
-      ],
-      "normalizedSize": [
-        512,
-        241
-      ]
-    }
-  }
-}
-"""
-                .trim()
+        const val EXPECTED_ORIGINS_SHA256 =
+            "bfc62201b8abd4f581b262b7f68e0e3be8bf07885e52d1c8f858f5175cca62f1"
+        const val EXPECTED_PROVENANCE_SHA256 =
+            "445a79423d26b218a71628f6cb29288d3e0b855a7c9982295eeac6f6bdd7b2ea"
+        val NATIVE_SETTINGS_OUTPUTS =
+            setOf(
+                "v4_aligned_close.png",
+                "v4_aligned_mode_automatic.png",
+                "v4_aligned_mode_manual.png",
+                "v4_aligned_navigation.png",
+                "v4_aligned_navigation_edge.png",
+                "v4_aligned_tab.png",
+                "v4_aligned_tab_selected.png",
+                "v4_card.png",
+                "v4_card_edge.png",
+                "v4_card_tall.png",
+                "v4_card_tall_edge.png",
+                "v4_close.png",
+                "v4_compact_card.png",
+                "v4_compact_card_edge.png",
+                "v4_compact_card_long.png",
+                "v4_compact_card_long_edge.png",
+                "v4_compact_frame_bottom.png",
+                "v4_compact_frame_fill.png",
+                "v4_compact_frame_fill_edge.png",
+                "v4_compact_frame_left.png",
+                "v4_compact_frame_right.png",
+                "v4_compact_frame_top.png",
+                "v4_compact_language.png",
+                "v4_compact_tab.png",
+                "v4_compact_tab_selected.png",
+                "v4_concept_card.png",
+                "v4_concept_card_edge.png",
+                "v4_concept_icon_alerts.png",
+                "v4_concept_icon_auto_requeue.png",
+                "v4_concept_icon_chat.png",
+                "v4_concept_icon_chat_filter.png",
+                "v4_concept_icon_friend_alerts.png",
+                "v4_concept_icon_friend_requests.png",
+                "v4_concept_icon_gameplay.png",
+                "v4_concept_icon_general.png",
+                "v4_concept_icon_global_chat.png",
+                "v4_concept_icon_language.png",
+                "v4_concept_icon_match_sound.png",
+                "v4_concept_icon_mention_sound.png",
+                "v4_concept_icon_particles.png",
+                "v4_concept_icon_party_invites.png",
+                "v4_concept_icon_party_voice.png",
+                "v4_concept_icon_private_messages.png",
+                "v4_concept_icon_region.png",
+                "v4_concept_icon_region_preference.png",
+                "v4_concept_icon_sidebar.png",
+                "v4_concept_icon_social.png",
+                "v4_concept_icon_voice.png",
+                "v4_concept_icon_voice_hints.png",
+                "v4_concept_language.png",
+                "v4_concept_language_wide.png",
+                "v4_concept_language_wide_selected.png",
+                "v4_concept_map_backdrop.png",
+                "v4_concept_map_backdrop_edge.png",
+                "v4_concept_map_de_af_0.png",
+                "v4_concept_map_de_af_1.png",
+                "v4_concept_map_de_af_2.png",
+                "v4_concept_map_de_as_0.png",
+                "v4_concept_map_de_as_1.png",
+                "v4_concept_map_de_as_2.png",
+                "v4_concept_map_de_auto_0.png",
+                "v4_concept_map_de_auto_1.png",
+                "v4_concept_map_de_auto_2.png",
+                "v4_concept_map_de_eu_0.png",
+                "v4_concept_map_de_eu_1.png",
+                "v4_concept_map_de_eu_2.png",
+                "v4_concept_map_de_na_0.png",
+                "v4_concept_map_de_na_1.png",
+                "v4_concept_map_de_na_2.png",
+                "v4_concept_map_de_oc_0.png",
+                "v4_concept_map_de_oc_1.png",
+                "v4_concept_map_de_oc_2.png",
+                "v4_concept_map_de_sa_0.png",
+                "v4_concept_map_de_sa_1.png",
+                "v4_concept_map_de_sa_2.png",
+                "v4_concept_map_en_af_0.png",
+                "v4_concept_map_en_af_1.png",
+                "v4_concept_map_en_af_2.png",
+                "v4_concept_map_en_as_0.png",
+                "v4_concept_map_en_as_1.png",
+                "v4_concept_map_en_as_2.png",
+                "v4_concept_map_en_auto_0.png",
+                "v4_concept_map_en_auto_1.png",
+                "v4_concept_map_en_auto_2.png",
+                "v4_concept_map_en_eu_0.png",
+                "v4_concept_map_en_eu_1.png",
+                "v4_concept_map_en_eu_2.png",
+                "v4_concept_map_en_na_0.png",
+                "v4_concept_map_en_na_1.png",
+                "v4_concept_map_en_na_2.png",
+                "v4_concept_map_en_oc_0.png",
+                "v4_concept_map_en_oc_1.png",
+                "v4_concept_map_en_oc_2.png",
+                "v4_concept_map_en_sa_0.png",
+                "v4_concept_map_en_sa_1.png",
+                "v4_concept_map_en_sa_2.png",
+                "v4_concept_map_es_af_0.png",
+                "v4_concept_map_es_af_1.png",
+                "v4_concept_map_es_af_2.png",
+                "v4_concept_map_es_as_0.png",
+                "v4_concept_map_es_as_1.png",
+                "v4_concept_map_es_as_2.png",
+                "v4_concept_map_es_auto_0.png",
+                "v4_concept_map_es_auto_1.png",
+                "v4_concept_map_es_auto_2.png",
+                "v4_concept_map_es_eu_0.png",
+                "v4_concept_map_es_eu_1.png",
+                "v4_concept_map_es_eu_2.png",
+                "v4_concept_map_es_na_0.png",
+                "v4_concept_map_es_na_1.png",
+                "v4_concept_map_es_na_2.png",
+                "v4_concept_map_es_oc_0.png",
+                "v4_concept_map_es_oc_1.png",
+                "v4_concept_map_es_oc_2.png",
+                "v4_concept_map_es_sa_0.png",
+                "v4_concept_map_es_sa_1.png",
+                "v4_concept_map_es_sa_2.png",
+                "v4_concept_map_fr_af_0.png",
+                "v4_concept_map_fr_af_1.png",
+                "v4_concept_map_fr_af_2.png",
+                "v4_concept_map_fr_as_0.png",
+                "v4_concept_map_fr_as_1.png",
+                "v4_concept_map_fr_as_2.png",
+                "v4_concept_map_fr_auto_0.png",
+                "v4_concept_map_fr_auto_1.png",
+                "v4_concept_map_fr_auto_2.png",
+                "v4_concept_map_fr_eu_0.png",
+                "v4_concept_map_fr_eu_1.png",
+                "v4_concept_map_fr_eu_2.png",
+                "v4_concept_map_fr_na_0.png",
+                "v4_concept_map_fr_na_1.png",
+                "v4_concept_map_fr_na_2.png",
+                "v4_concept_map_fr_oc_0.png",
+                "v4_concept_map_fr_oc_1.png",
+                "v4_concept_map_fr_oc_2.png",
+                "v4_concept_map_fr_sa_0.png",
+                "v4_concept_map_fr_sa_1.png",
+                "v4_concept_map_fr_sa_2.png",
+                "v4_concept_popup_body.png",
+                "v4_concept_popup_body_edge.png",
+                "v4_dim.png",
+                "v4_dim_edge.png",
+                "v4_frame_bottom.png",
+                "v4_frame_bottom_edge.png",
+                "v4_frame_fill.png",
+                "v4_frame_fill_edge.png",
+                "v4_frame_fill_tall.png",
+                "v4_frame_fill_tall_edge.png",
+                "v4_frame_left.png",
+                "v4_frame_right.png",
+                "v4_frame_top.png",
+                "v4_frame_top_edge.png",
+                "v4_header.png",
+                "v4_header_edge.png",
+                "v4_header_tall.png",
+                "v4_header_tall_edge.png",
+                "v4_icon_alerts.png",
+                "v4_icon_auto_requeue.png",
+                "v4_icon_chat.png",
+                "v4_icon_chat_filter.png",
+                "v4_icon_friend_alerts.png",
+                "v4_icon_friend_requests.png",
+                "v4_icon_gameplay.png",
+                "v4_icon_general.png",
+                "v4_icon_global_chat.png",
+                "v4_icon_language.png",
+                "v4_icon_match_sound.png",
+                "v4_icon_mention_sound.png",
+                "v4_icon_particles.png",
+                "v4_icon_party_invites.png",
+                "v4_icon_party_voice.png",
+                "v4_icon_private_messages.png",
+                "v4_icon_region.png",
+                "v4_icon_region_preference.png",
+                "v4_icon_sidebar.png",
+                "v4_icon_social.png",
+                "v4_icon_voice.png",
+                "v4_icon_voice_hints.png",
+                "v4_inventory_bottom_left.png",
+                "v4_inventory_bottom_right.png",
+                "v4_inventory_top_left.png",
+                "v4_inventory_top_right.png",
+                "v4_language_chevron.png",
+                "v4_language_option.png",
+                "v4_language_selected.png",
+                "v4_language_wide.png",
+                "v4_language_wide_selected.png",
+                "v4_map_backdrop.png",
+                "v4_map_backdrop_edge.png",
+                "v4_material_close.png",
+                "v4_material_header.png",
+                "v4_material_header_edge.png",
+                "v4_material_language.png",
+                "v4_material_language_medium.png",
+                "v4_material_language_wide.png",
+                "v4_material_mode_automatic.png",
+                "v4_material_mode_manual.png",
+                "v4_material_popup_header.png",
+                "v4_material_popup_header_edge.png",
+                "v4_material_popup_option.png",
+                "v4_material_popup_selected.png",
+                "v4_material_tab.png",
+                "v4_material_tab_selected.png",
+                "v4_material_tab_short.png",
+                "v4_material_tab_short_selected.png",
+                "v4_material_tab_square32.png",
+                "v4_material_tab_square32_selected.png",
+                "v4_material_top.png",
+                "v4_material_top_edge.png",
+                "v4_material_top_left.png",
+                "v4_material_top_right.png",
+                "v4_mode_automatic.png",
+                "v4_mode_check.png",
+                "v4_mode_manual.png",
+                "v4_padded_card_108.png",
+                "v4_padded_card_108_edge.png",
+                "v4_padded_card_117.png",
+                "v4_padded_card_117_edge.png",
+                "v4_padded_card_126.png",
+                "v4_padded_card_126_edge.png",
+                "v4_padded_card_135.png",
+                "v4_padded_card_135_edge.png",
+                "v4_padded_card_144.png",
+                "v4_padded_card_144_edge.png",
+                "v4_padded_card_153.png",
+                "v4_padded_card_153_edge.png",
+                "v4_padded_card_162.png",
+                "v4_padded_card_162_edge.png",
+                "v4_padded_card_171.png",
+                "v4_padded_card_171_edge.png",
+                "v4_padded_card_180.png",
+                "v4_padded_card_180_edge.png",
+                "v4_padded_card_189.png",
+                "v4_padded_card_189_edge.png",
+                "v4_padded_card_198.png",
+                "v4_padded_card_198_edge.png",
+                "v4_padded_card_207.png",
+                "v4_padded_card_207_edge.png",
+                "v4_padded_card_216.png",
+                "v4_padded_card_216_edge.png",
+                "v4_padded_card_225.png",
+                "v4_padded_card_225_edge.png",
+                "v4_padded_card_234.png",
+                "v4_padded_card_234_edge.png",
+                "v4_padded_card_243.png",
+                "v4_padded_card_243_edge.png",
+                "v4_padded_card_252.png",
+                "v4_padded_card_252_edge.png",
+                "v4_padded_card_36.png",
+                "v4_padded_card_36_edge.png",
+                "v4_padded_card_45.png",
+                "v4_padded_card_45_edge.png",
+                "v4_padded_card_54.png",
+                "v4_padded_card_54_edge.png",
+                "v4_padded_card_63.png",
+                "v4_padded_card_63_edge.png",
+                "v4_padded_card_72.png",
+                "v4_padded_card_72_edge.png",
+                "v4_padded_card_81.png",
+                "v4_padded_card_81_edge.png",
+                "v4_padded_card_90.png",
+                "v4_padded_card_90_edge.png",
+                "v4_padded_card_99.png",
+                "v4_padded_card_99_edge.png",
+                "v4_padded_card_band.png",
+                "v4_padded_card_band_edge.png",
+                "v4_tab.png",
+                "v4_tab_selected.png",
+                "v4_vanilla_toggle_off.png",
+                "v4_vanilla_toggle_on.png",
+            )
+
+        data class NativeOutput(
+            val sha256: String,
+            val width: Int,
+            val height: Int,
+            val paletteSha256: String,
+        )
     }
 }
