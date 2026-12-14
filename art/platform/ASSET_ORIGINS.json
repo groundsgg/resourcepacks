@@ -2214,6 +2214,30 @@
         "width": 1,
         "height": 153,
         "paletteSha256": "1ae2a3b021fc43984b7049b70c9a5030b08862c8cdb2cca349ae36b17e5aea1c"
+      },
+      "v4_material_mode_check_dark.png": {
+        "sha256": "972600e357939cc1f01bfb1667579cc995c163bae11493843c7bf94217507887",
+        "width": 6,
+        "height": 7,
+        "paletteSha256": "a8917be73bdea42cebb3f6558a0baf265800bee5ef21db0cdd7436d2b03a7eea"
+      },
+      "v4_material_mode_wide_automatic.png": {
+        "sha256": "8213dde2402d752cf8cb2c5aa65f12be57adae8e1e2f3d19e87c0aea10f1681f",
+        "width": 198,
+        "height": 18,
+        "paletteSha256": "2464b770d3f87d3b54c37e30ac9ed283a251f5b425fe6836189e0a09cd66187c"
+      },
+      "v4_material_mode_wide_manual.png": {
+        "sha256": "7eba15ca5d7ef2f8952a160833d7d9afb7c417b3ebab7144192692167b5adfa2",
+        "width": 198,
+        "height": 18,
+        "paletteSha256": "2464b770d3f87d3b54c37e30ac9ed283a251f5b425fe6836189e0a09cd66187c"
+      },
+      "v4_material_popup_selected_gold.png": {
+        "sha256": "57d365ca6df293afb6678d7240afe783418edd22904a51705681ab3d2fac604e",
+        "width": 190,
+        "height": 18,
+        "paletteSha256": "19e733aae5bed876f8c66a292670050c1ac406dc779881f7a40e92d073e6237b"
       }
     }
   }

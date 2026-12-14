@@ -561,6 +561,26 @@ internal object ProductGraph {
 
     private val MENU_ARTWORK =
         linkedMapOf(
+            "menu/v4_material_mode_check_dark.png" to
+                ArtworkExpectation(
+                    106,
+                    "972600e357939cc1f01bfb1667579cc995c163bae11493843c7bf94217507887",
+                ),
+            "menu/v4_material_mode_wide_automatic.png" to
+                ArtworkExpectation(
+                    2620,
+                    "8213dde2402d752cf8cb2c5aa65f12be57adae8e1e2f3d19e87c0aea10f1681f",
+                ),
+            "menu/v4_material_mode_wide_manual.png" to
+                ArtworkExpectation(
+                    2626,
+                    "7eba15ca5d7ef2f8952a160833d7d9afb7c417b3ebab7144192692167b5adfa2",
+                ),
+            "menu/v4_material_popup_selected_gold.png" to
+                ArtworkExpectation(
+                    2268,
+                    "57d365ca6df293afb6678d7240afe783418edd22904a51705681ab3d2fac604e",
+                ),
             "menu/v4_current_icon_alerts.png" to
                 ArtworkExpectation(
                     264,

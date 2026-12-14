@@ -697,6 +697,10 @@ class ThemeAssetContractTest {
                 "menu/v4_material_language_medium.png",
                 "menu/v4_material_language_wide.png",
                 "menu/v4_material_mode_automatic.png",
+                "menu/v4_material_mode_check_dark.png",
+                "menu/v4_material_mode_wide_automatic.png",
+                "menu/v4_material_mode_wide_manual.png",
+                "menu/v4_material_popup_selected_gold.png",
                 "menu/v4_material_mode_manual.png",
                 "menu/v4_material_popup_header.png",
                 "menu/v4_material_popup_header_edge.png",
@@ -816,7 +820,7 @@ class ThemeAssetContractTest {
                     ),
             )
         const val EXPECTED_ORIGINS_SHA256 =
-            "3d6db1cf61ef196655f2b331b8da22b16c53910e1aeddbccfc24ccfccc17dc37"
+            "a7ac5411632dd74eddc58814758ae9431278355b7b349ea9de066c09c96e81e9"
         const val EXPECTED_PROVENANCE_SHA256 =
             "445a79423d26b218a71628f6cb29288d3e0b855a7c9982295eeac6f6bdd7b2ea"
         val NATIVE_SETTINGS_OUTPUTS =
@@ -1057,6 +1061,10 @@ class ThemeAssetContractTest {
                 "v4_material_language_medium.png",
                 "v4_material_language_wide.png",
                 "v4_material_mode_automatic.png",
+                "v4_material_mode_check_dark.png",
+                "v4_material_mode_wide_automatic.png",
+                "v4_material_mode_wide_manual.png",
+                "v4_material_popup_selected_gold.png",
                 "v4_material_mode_manual.png",
                 "v4_material_popup_header.png",
                 "v4_material_popup_header_edge.png",
