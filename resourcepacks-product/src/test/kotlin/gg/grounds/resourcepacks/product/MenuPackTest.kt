@@ -129,13 +129,21 @@ class MenuPackTest {
     private companion object {
         /** SHA-256 over sorted generator PNG paths, dimensions, and normalized RGBA pixels. */
         const val MENU_SPRITE_PIXELS_SHA256 =
-            "4a6dce5665fbeb5e9c63591d1b772f259e1c05cbb7aa2bee81bf14e4e33e22a5"
+            "98bf354ba8bfa5449acbce9fa20e2e54dc2e996279ca17f9051cbd2e2ea57564"
 
         /** Generator output pins plus the preserved legacy sprite and product shader baselines. */
         val MENU_EXPECTATIONS: Map<String, Pair<Long, String>> =
             mapOf(
+                "assets/grounds/textures/font/menu/v4_material_mode_check_dark.png" to
+                    (106L to "972600e357939cc1f01bfb1667579cc995c163bae11493843c7bf94217507887"),
+                "assets/grounds/textures/font/menu/v4_material_mode_wide_automatic.png" to
+                    (2620L to "8213dde2402d752cf8cb2c5aa65f12be57adae8e1e2f3d19e87c0aea10f1681f"),
+                "assets/grounds/textures/font/menu/v4_material_mode_wide_manual.png" to
+                    (2626L to "7eba15ca5d7ef2f8952a160833d7d9afb7c417b3ebab7144192692167b5adfa2"),
+                "assets/grounds/textures/font/menu/v4_material_popup_selected_gold.png" to
+                    (2268L to "57d365ca6df293afb6678d7240afe783418edd22904a51705681ab3d2fac604e"),
                 "assets/grounds/font/menu/current_art.json" to
-                    (47023L to "d75886d04efff040c4b926e63ca37d4669a1d614b995af22f59f0dc8ca0d825b"),
+                    (53651L to "9120263b24159c3295bf19f2c87932cc5fea6d8c090ece2d96d58a95842d963d"),
                 "assets/grounds/font/menu/modal_base_art_49.json" to
                     (254L to "520510a945509fc430770ef36508abcec50db4fb6cf1e733276adf73a45c4486"),
                 "assets/grounds/font/menu/modal_base_art_53.json" to
