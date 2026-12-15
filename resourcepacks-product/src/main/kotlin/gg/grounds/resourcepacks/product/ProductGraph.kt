@@ -1111,20 +1111,25 @@ internal object ProductGraph {
                     288,
                     "266e90b466dd5848c88bf1b649076efdbf7c6311e7f1653af9743252c50bcb70",
                 ),
+            "menu/selector_seal.png" to
+                ArtworkExpectation(
+                    215,
+                    "81feb1d7139b14ce64d4cb8549b856315814613f89ef16bedc397b4a9a06ee37",
+                ),
             "menu/selector_ticket.png" to
                 ArtworkExpectation(
-                    282,
-                    "9588b5f1bdcafbc0564b1839581ff29a3e2948fb5831b15ab892d963e11ba337",
+                    823,
+                    "02c8cf8270a14af83e7470f0541514ca1e75a1f7b4711a82dd73958ace8014df",
                 ),
             "menu/selector_ticket_current.png" to
                 ArtworkExpectation(
-                    289,
-                    "fafb2cc9bd02622e9b4659741290fd37705a8db31375d4fda6ad37ec021154fc",
+                    821,
+                    "92200c2f8fd75205383f62f33ab2c5cc7bc22300c9ffc69848ab78a39dd3ec2b",
                 ),
             "menu/selector_ticket_here.png" to
                 ArtworkExpectation(
-                    289,
-                    "743d2e8b8210ee90f099a3e9c74f18a0f06e0e470aba0e65716e7eb151808c2b",
+                    859,
+                    "1bda3eb02271be9accf73913c2ac5aeb998b33763fb8284284844e77aec623a3",
                 ),
             "menu/panel.png" to
                 ArtworkExpectation(

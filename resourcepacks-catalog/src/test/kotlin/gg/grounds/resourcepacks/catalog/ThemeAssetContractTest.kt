@@ -373,6 +373,7 @@ class ThemeAssetContractTest {
                 "sidebar/wordmark-source.png",
                 "menu/selector_clock.png",
                 "menu/selector_globe.png",
+                "menu/selector_seal.png",
                 "menu/selector_ticket.png",
                 "menu/selector_ticket_current.png",
                 "menu/selector_ticket_here.png",
@@ -825,7 +826,7 @@ class ThemeAssetContractTest {
                     ),
             )
         const val EXPECTED_ORIGINS_SHA256 =
-            "e2379185ba83a15fadf044960f33c1783feaa5340a5eb2828e98e4e97502b38f"
+            "b18916c243cb04bc8be6cce901e838c8731693f7b98fab68b01b9d55da251b3d"
         const val EXPECTED_PROVENANCE_SHA256 =
             "445a79423d26b218a71628f6cb29288d3e0b855a7c9982295eeac6f6bdd7b2ea"
         val NATIVE_SETTINGS_OUTPUTS =

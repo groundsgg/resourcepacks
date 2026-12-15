@@ -242,6 +242,15 @@
       "chars": [
         "\ue0a5"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_seal.png",
+      "ascent": 0,
+      "height": 16,
+      "chars": [
+        "\ue0b7"
+      ]
     }
   ]
 }

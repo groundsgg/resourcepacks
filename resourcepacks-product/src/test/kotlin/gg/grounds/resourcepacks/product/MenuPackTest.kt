@@ -31,6 +31,7 @@ class MenuPackTest {
                             "assets/grounds/licenses/vanilla-settings-texture-provenance.json",
                             "assets/grounds/font/menu/selector.json",
                             "assets/grounds/textures/font/menu/selector_clock.png",
+                            "assets/grounds/textures/font/menu/selector_seal.png",
                             "assets/grounds/textures/font/menu/selector_ticket.png",
                             "assets/grounds/textures/font/menu/selector_ticket_current.png",
                             "assets/grounds/textures/font/menu/selector_ticket_here.png",

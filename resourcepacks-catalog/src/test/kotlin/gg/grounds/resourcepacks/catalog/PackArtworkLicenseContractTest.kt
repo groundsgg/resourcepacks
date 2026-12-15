@@ -592,6 +592,7 @@ class PackArtworkLicenseContractTest {
                 "art/platform/menu/nav_selected.png",
                 "art/platform/menu/selector_clock.png",
                 "art/platform/menu/selector_globe.png",
+                "art/platform/menu/selector_seal.png",
                 "art/platform/menu/selector_ticket.png",
                 "art/platform/menu/selector_ticket_current.png",
                 "art/platform/menu/selector_ticket_here.png",
