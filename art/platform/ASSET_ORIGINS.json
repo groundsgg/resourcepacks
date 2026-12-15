@@ -60,6 +60,15 @@
     "menu/selector_globe.png": {
       "source": "original"
     },
+    "menu/selector_tower.png": {
+      "source": "original"
+    },
+    "menu/selector_bridge.png": {
+      "source": "original"
+    },
+    "menu/selector_sunrise.png": {
+      "source": "original"
+    },
     "menu/panel.png": {
       "source": "plugin-lobby MenuPack (generated)"
     },

@@ -1111,6 +1111,21 @@ internal object ProductGraph {
                     288,
                     "266e90b466dd5848c88bf1b649076efdbf7c6311e7f1653af9743252c50bcb70",
                 ),
+            "menu/selector_tower.png" to
+                ArtworkExpectation(
+                    4088,
+                    "e609f7dd0cad4fc3d949771a4458b4f190714d9fd087fe8c41f84c1d373799de",
+                ),
+            "menu/selector_bridge.png" to
+                ArtworkExpectation(
+                    3710,
+                    "f28a25b613be51075d48000f826f1efdc1e8106b1aa2780faeb3784f7a80e106",
+                ),
+            "menu/selector_sunrise.png" to
+                ArtworkExpectation(
+                    1719,
+                    "4072e0ba9dde1eb6755874a9422340c73ffca1fe60c1ebce501c4e1feeccd5be",
+                ),
             "menu/panel.png" to
                 ArtworkExpectation(
                     407,

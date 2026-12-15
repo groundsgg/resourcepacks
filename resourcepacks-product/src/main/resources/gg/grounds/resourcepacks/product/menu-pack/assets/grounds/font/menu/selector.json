@@ -161,6 +161,33 @@
       "chars": [
         "\ue018"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_tower.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue020"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_bridge.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue030"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_sunrise.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue040"
+      ]
     }
   ]
 }
