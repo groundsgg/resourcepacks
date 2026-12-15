@@ -54,6 +54,234 @@
     "tab/badge_right.png": {
       "source": "original"
     },
+    "menu/compass_badge_0.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "369163d2b39917b48ef0127de3e0dcb61273189b4081cccdbe8c8114661970f0"
+    },
+    "menu/compass_badge_1.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "c8bbab613122b7b2cd6e7a6de44f36860efbc4c3afd5b3d27c188bbdcd2a99e3"
+    },
+    "menu/compass_battlegrounds_detail_left.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/battlegrounds.webp and mode-emblems/battlegrounds.webp",
+      "sha256": "754ed4f942b8fb9468b429137f9ad4ed80d2d065d58af0b2c9ef2fd1eca76bf5"
+    },
+    "menu/compass_battlegrounds_detail_right.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/battlegrounds.webp and mode-emblems/battlegrounds.webp",
+      "sha256": "202def18a88e8af9929ff80f1f01cf8d6690d14870c220e4eaf8ef4c36c1944e"
+    },
+    "menu/compass_battlegrounds_featured.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/battlegrounds.webp and mode-emblems/battlegrounds.webp",
+      "sha256": "d60f6f40c7d91cefd260a95e1a6fbc685377b3a15c0805604128e2a9820f22be"
+    },
+    "menu/compass_battlegrounds_small.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/battlegrounds.webp and mode-emblems/battlegrounds.webp",
+      "sha256": "999e37abc41d946d5c7e261c8947a9bda08b3a878ded99dd5fde9e61ee9a5569"
+    },
+    "menu/compass_battlegrounds_wide_left.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/battlegrounds.webp and mode-emblems/battlegrounds.webp",
+      "sha256": "c7e4a1541d45c99629e38985c72c989adc6281ca0356dfb44c8f545bb6db78ed"
+    },
+    "menu/compass_battlegrounds_wide_right.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/battlegrounds.webp and mode-emblems/battlegrounds.webp",
+      "sha256": "2480e0598d4da1c17accf9c2e367fb131542d754bf94063fe598d960f2de4828"
+    },
+    "menu/compass_bedwars_detail_left.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/bedwars.webp and mode-emblems/bedwars.webp",
+      "sha256": "191f373e2768abd4ddd6e8352121d37969104eb17a6cb568968663972e13b3ad"
+    },
+    "menu/compass_bedwars_detail_right.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/bedwars.webp and mode-emblems/bedwars.webp",
+      "sha256": "091f2e3ac01c720e8ed77e82c4b65161acff7a1ed11501631925e82428383017"
+    },
+    "menu/compass_bedwars_featured.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/bedwars.webp and mode-emblems/bedwars.webp",
+      "sha256": "9284cad1a22340f24b8cecabb485c49f75c6f56f49f299fe0d239c0ab10d9077"
+    },
+    "menu/compass_bedwars_small.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/bedwars.webp and mode-emblems/bedwars.webp",
+      "sha256": "5d374af92c41854e1a8ab2927282d47351bc36fcece67d23232e0688a8acd0fc"
+    },
+    "menu/compass_bedwars_wide_left.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/bedwars.webp and mode-emblems/bedwars.webp",
+      "sha256": "b5d4e937763b468cfa9f582d9eb7d95333fbb74fa560792306c80de742d1a263"
+    },
+    "menu/compass_bedwars_wide_right.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/bedwars.webp and mode-emblems/bedwars.webp",
+      "sha256": "dbc0839edbd7655b03000a8c656a5f92391d58879340e3120ce3b4f1ea6e5545"
+    },
+    "menu/compass_duel_detail_left.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/duel.webp and mode-emblems/duel.webp",
+      "sha256": "a4f45b845e5fe067e25253179fa8b16d686d2f847a74a64c27d8154cef6b6eaa"
+    },
+    "menu/compass_duel_detail_right.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/duel.webp and mode-emblems/duel.webp",
+      "sha256": "161fca80f921c05a2ec81392655748d0c124783bebd363506c04ffe4ee13eae1"
+    },
+    "menu/compass_duel_featured.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/duel.webp and mode-emblems/duel.webp",
+      "sha256": "4ca969fd0f91a9c816139984ecfd92e4eb561e5f1c44fdd1c0933ea91faaa464"
+    },
+    "menu/compass_duel_small.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/duel.webp and mode-emblems/duel.webp",
+      "sha256": "5f70d0fbdb44fcd380884a7a9230ee51b45d6459d025f3f4fefa9e84fe36439c"
+    },
+    "menu/compass_duel_wide_left.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/duel.webp and mode-emblems/duel.webp",
+      "sha256": "3919b9fc6568021dcc2a20a504845b3b226830771d767df8b1a6ffdbdac66ab1"
+    },
+    "menu/compass_duel_wide_right.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/duel.webp and mode-emblems/duel.webp",
+      "sha256": "954e58c5c62fb97721c13beef1594ec8acfab19fe209bfd703838b959d5bd16b"
+    },
+    "menu/compass_fallback_detail_left.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "ef20ee5efc705f17859921b250612c898808440f91542b7cbb6516e05f554c3c"
+    },
+    "menu/compass_fallback_detail_right.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "63dea06c687b5127f3834d66220fc6b44f9dd041102202ac5bc9e4d295380576"
+    },
+    "menu/compass_fallback_featured.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "44bc73f4bc694dee901f22748b58ef6d5cf72444397ff8a8d0771229f015f691"
+    },
+    "menu/compass_fallback_small.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "cf1ba4f6746dbfbb485932217105e86106996ebd7e7a42556dbf773b3ea95322"
+    },
+    "menu/compass_fallback_wide_left.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "8ecb6d80f9836761018aac27d63ce3b3712aca3444244a4b4321b82a0ee476fe"
+    },
+    "menu/compass_fallback_wide_right.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "26df248f48d9dbb217c20e8eb8bbb30c84b3cbb8a3829e41db8b45eac4bda184"
+    },
+    "menu/compass_fill.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "d5e98156479f6557e2cb4f21f7f3784220cbb8c5d1c9177dedb376938ac8a1b1"
+    },
+    "menu/compass_getdown_detail_left.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/getdown.webp and mode-emblems/getdown.webp",
+      "sha256": "16ba5a70c01f45c4a23abc84b364bc380e346b947c7d0be0c1eb5bc10b984173"
+    },
+    "menu/compass_getdown_detail_right.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/getdown.webp and mode-emblems/getdown.webp",
+      "sha256": "7e63913df217f957b7efb85d74abc5664f29765269f2b63b86aabe8ad3ef423c"
+    },
+    "menu/compass_getdown_featured.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/getdown.webp and mode-emblems/getdown.webp",
+      "sha256": "7cff99c254f111c2fdfc65bfb4973ec14b27ed9f5cbd2353d7f6429717898de4"
+    },
+    "menu/compass_getdown_small.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/getdown.webp and mode-emblems/getdown.webp",
+      "sha256": "08410cbaa4a2b0314db796df5b330a3e77d2011b98fbe69b81b4dc7ada1ecaa7"
+    },
+    "menu/compass_getdown_wide_left.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/getdown.webp and mode-emblems/getdown.webp",
+      "sha256": "a42ed2b7565e076e1d3ebacc803b18a552c5ca48f23c2aeba8e8139baa4852de"
+    },
+    "menu/compass_getdown_wide_right.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/getdown.webp and mode-emblems/getdown.webp",
+      "sha256": "ebc80eea70f2ac189072c0b297054db7136ee4bdd20ca6a81ead9b4a9a87690b"
+    },
+    "menu/compass_goal_183.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "c2e27e1ea8002b5161606f2810cf7deeb9bda5171c480c3e52237fab7f864ed7"
+    },
+    "menu/compass_goal_186.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "198ab4d2fa494214b70f37cea0273f4a1af59a384d0bb3d7d3eda99a95cbc071"
+    },
+    "menu/compass_icon_axe.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "4615206207fc0837121876bee0211624d2844bf90c7492f1c285505c7672aaa6"
+    },
+    "menu/compass_icon_bed.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "034df6a3e2e7fcdc83b356f19562f93019aad91771e310cb3c8446efaefa4db2"
+    },
+    "menu/compass_icon_bow.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "fc7934a6c332f4227e648833cfa971b94fe7d5bc1ace84a2877d0f549da68ae5"
+    },
+    "menu/compass_icon_compass.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "74f74532a58b10ab18f0a29a9d0370305c441e115ed3d62e19dca0ad58ab937a"
+    },
+    "menu/compass_icon_cup.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "850c67ff0fc871ec3e91b2148f2f2fa859470d3ee5edead9fe1689b9e83c287c"
+    },
+    "menu/compass_icon_gem.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "f787cefc79bb75fd3055531299076941db6696aa7330ea77ab4b07e58af0888f"
+    },
+    "menu/compass_icon_grass.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "8f3d6b1ff0974ee52fe952ca6b047768743e29ac8dac187d6ad72c204687da67"
+    },
+    "menu/compass_icon_pot.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "b36548ce72b333e3666c9c22deaf4f89c41a7302e50d61f311d59eae654ba21e"
+    },
+    "menu/compass_icon_smp.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "8f3d6b1ff0974ee52fe952ca6b047768743e29ac8dac187d6ad72c204687da67"
+    },
+    "menu/compass_icon_sword.png": {
+      "source": "Original Grounds compass graphics from tools/compile_compass.py",
+      "sha256": "dc049d446cc8842e3baef6c121984154fdaf22cb1e848efe676167ec74f9d571"
+    },
+    "menu/compass_keystone_detail_left.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/keystone.webp and mode-emblems/keystone.webp",
+      "sha256": "b30a23b1b7942ac46a687ff85ad41183e518c61a57d9ca0ae5106df1aa1569d8"
+    },
+    "menu/compass_keystone_detail_right.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/keystone.webp and mode-emblems/keystone.webp",
+      "sha256": "b01dc2bada128baf6d4df15a684453b36d95a7ffe3a9a3d958b93ce53d1c4e71"
+    },
+    "menu/compass_keystone_featured.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/keystone.webp and mode-emblems/keystone.webp",
+      "sha256": "0f8aabddbb98c1b2bfd655f6eca77c50b9c4f9e9486b1c78f8d427588e0c0230"
+    },
+    "menu/compass_keystone_small.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/keystone.webp and mode-emblems/keystone.webp",
+      "sha256": "f2642dcf02feab9e241d422548fe328edb0e7115f74c334795ce9b1471265758"
+    },
+    "menu/compass_keystone_wide_left.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/keystone.webp and mode-emblems/keystone.webp",
+      "sha256": "aed23f2929dc723e1b749764ead5499847a579fb9111194cc8ea5949894d03fd"
+    },
+    "menu/compass_keystone_wide_right.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/keystone.webp and mode-emblems/keystone.webp",
+      "sha256": "39b8daeb771c082987ee7d8766ecc17899fa99127bdc758a3d9bcb7a3e86222b"
+    },
+    "menu/compass_survivalgames_detail_left.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/survivalgames-detail.webp and mode-emblems/survivalgames.webp",
+      "sha256": "754c4bb98b2bdec65e8ede4d0581e99e4d99b07acac9b213f372c2b1ab7e4ff4"
+    },
+    "menu/compass_survivalgames_detail_right.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/survivalgames-detail.webp and mode-emblems/survivalgames.webp",
+      "sha256": "c6b0dacd5448045b66fc9943d2c107137724ac2a46ebb2f7d966d41f3b3a538c"
+    },
+    "menu/compass_survivalgames_featured.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/survivalgames.webp and mode-emblems/survivalgames.webp",
+      "sha256": "eb760cbb8ecdb7a928977cddc6b92405addcd56919ecb102496869660c3fc460"
+    },
+    "menu/compass_survivalgames_small.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/survivalgames.webp and mode-emblems/survivalgames.webp",
+      "sha256": "b5c8b48d8f42afebeeb8daefe790f43f5af9df4cb632c1a4ed1006e38db13413"
+    },
+    "menu/compass_survivalgames_wide_left.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/survivalgames.webp and mode-emblems/survivalgames.webp",
+      "sha256": "db76200eb5f4e870f165433f47b9dacd0954bfcfef2efd01a3c870caefb92318"
+    },
+    "menu/compass_survivalgames_wide_right.png": {
+      "source": "grounds-hub@879cbba215e9a5ec46d6f2b576098a69ffb8b1eb public/art/city/modes/survivalgames.webp and mode-emblems/survivalgames.webp",
+      "sha256": "9d1d90294ef31ef24245625c91304b938b9db6f0097ed06a8bb57e2f18badd76"
+    },
     "menu/selector_clock.png": {
       "source": "original"
     },

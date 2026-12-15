@@ -21,6 +21,50 @@ class MenuPackTest {
                         built.single { it.pack.role == PackRole.PLATFORM }.scratchFile
                     )
                 ZipFile(zipPath.toFile()).use { zip ->
+                    val font =
+                        zip.getInputStream(
+                                assertNotNull(zip.getEntry("assets/grounds/font/menu/compass.json"))
+                            )
+                            .use { tools.jackson.databind.ObjectMapper().readTree(it) }
+                    val codes = mutableSetOf<Int>()
+                    for (provider in font["providers"]) {
+                        val code = provider["chars"][0].asString().single().code
+                        check(codes.add(code))
+                        val file = provider["file"].asString().substringAfter(":")
+                        val entry = assertNotNull(zip.getEntry("assets/grounds/textures/$file"))
+                        val image = zip.getInputStream(entry).use { ImageIO.read(it) }
+                        assertEquals(provider["height"].asInt(), image.height)
+                        check(image.width in 1..255)
+                    }
+                    for ((index, mode) in
+                        listOf(
+                                "fallback",
+                                "bedwars",
+                                "duel",
+                                "getdown",
+                                "keystone",
+                                "survivalgames",
+                                "battlegrounds",
+                            )
+                            .withIndex()) {
+                        for ((offset, part) in
+                            listOf(
+                                    "small",
+                                    "featured",
+                                    "wide_left",
+                                    "wide_right",
+                                    "detail_left",
+                                    "detail_right",
+                                )
+                                .withIndex()) {
+                            assertNotNull(
+                                zip.getEntry(
+                                    "assets/grounds/textures/font/menu/compass_${mode}_$part.png"
+                                )
+                            )
+                            check(0xE000 + index * 16 + offset in codes)
+                        }
+                    }
                     listOf(
                             "assets/grounds/textures/font/menu/v4_inventory_bottom_left.png",
                             "assets/grounds/textures/font/menu/v4_inventory_bottom_right.png",
