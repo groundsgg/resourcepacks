@@ -4,7 +4,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_fallback_small.png",
       "ascent": 7,
-      "height": 45,
+      "height": 54,
       "chars": [
         "\ue000"
       ]
@@ -13,7 +13,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_fallback_featured.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue001"
       ]
@@ -22,7 +22,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_fallback_wide_left.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue002"
       ]
@@ -31,7 +31,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_fallback_wide_right.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue003"
       ]
@@ -58,7 +58,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_bedwars_small.png",
       "ascent": 7,
-      "height": 45,
+      "height": 54,
       "chars": [
         "\ue010"
       ]
@@ -67,7 +67,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_bedwars_featured.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue011"
       ]
@@ -76,7 +76,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_bedwars_wide_left.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue012"
       ]
@@ -85,7 +85,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_bedwars_wide_right.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue013"
       ]
@@ -112,7 +112,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_duel_small.png",
       "ascent": 7,
-      "height": 45,
+      "height": 54,
       "chars": [
         "\ue020"
       ]
@@ -121,7 +121,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_duel_featured.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue021"
       ]
@@ -130,7 +130,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_duel_wide_left.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue022"
       ]
@@ -139,7 +139,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_duel_wide_right.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue023"
       ]
@@ -166,7 +166,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_getdown_small.png",
       "ascent": 7,
-      "height": 45,
+      "height": 54,
       "chars": [
         "\ue030"
       ]
@@ -175,7 +175,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_getdown_featured.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue031"
       ]
@@ -184,7 +184,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_getdown_wide_left.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue032"
       ]
@@ -193,7 +193,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_getdown_wide_right.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue033"
       ]
@@ -220,7 +220,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_keystone_small.png",
       "ascent": 7,
-      "height": 45,
+      "height": 54,
       "chars": [
         "\ue040"
       ]
@@ -229,7 +229,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_keystone_featured.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue041"
       ]
@@ -238,7 +238,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_keystone_wide_left.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue042"
       ]
@@ -247,7 +247,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_keystone_wide_right.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue043"
       ]
@@ -274,7 +274,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_survivalgames_small.png",
       "ascent": 7,
-      "height": 45,
+      "height": 54,
       "chars": [
         "\ue050"
       ]
@@ -283,7 +283,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_survivalgames_featured.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue051"
       ]
@@ -292,7 +292,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_survivalgames_wide_left.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue052"
       ]
@@ -301,7 +301,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_survivalgames_wide_right.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue053"
       ]
@@ -328,7 +328,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_battlegrounds_small.png",
       "ascent": 7,
-      "height": 45,
+      "height": 54,
       "chars": [
         "\ue060"
       ]
@@ -337,7 +337,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_battlegrounds_featured.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue061"
       ]
@@ -346,7 +346,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_battlegrounds_wide_left.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue062"
       ]
@@ -355,7 +355,7 @@
       "type": "bitmap",
       "file": "grounds:font/menu/compass_battlegrounds_wide_right.png",
       "ascent": 7,
-      "height": 81,
+      "height": 117,
       "chars": [
         "\ue063"
       ]

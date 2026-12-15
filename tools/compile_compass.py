@@ -40,20 +40,22 @@ def panorama(mode, size, detail=False):
 # The glyph index and strip widths are consumed by library-gui's GameDialog.
 for index, mode in enumerate(("fallback", "bedwars", "duel", "getdown", "keystone",
                               "survivalgames", "battlegrounds")):
-    for variant, offset, width, height in (("small", 0, 183, 45), ("featured", 1, 183, 81),
-                                           ("wide", 2, 372, 81), ("detail", 4, 372, 72)):
+    for variant, offset, width, height in (("small", 0, 183, 54), ("featured", 1, 183, 117),
+                                           ("wide", 2, 372, 117), ("detail", 4, 372, 72)):
         image = panorama(mode, (width, height), variant == "detail")
         draw = ImageDraw.Draw(image, "RGBA")
         for y in range(height):
-            alpha = min(222, int(250*(y/height)**1.5))
+            # Keep the skyline clear, then provide contrast across both lines of copy.
+            caption_end = height - (18 if variant in ("featured", "wide") else 0)
+            alpha = int(235 * min(1, max(0, (y - caption_end + 56) / 52)) ** .65)
             draw.line((0, y, width, y), (13, 9, 20, alpha))
         draw.rectangle((0, 0, width-1, height-1), outline="#211b20")
-        size = 28 if variant == "small" else 36
-        top = height - size - (15 if height == 81 else 2)
+        size = 29 if variant == "small" else 38
+        top = height - size - (24 if height == 117 else 6)
         if mode != "fallback":
             logo = Image.open(city / f"mode-emblems/{mode}.webp").convert("RGBA")
             logo = logo.crop(logo.getbbox()).resize((size, size), Image.Resampling.LANCZOS)
-            image.paste(logo, (4, top), logo)
+            image.paste(logo, (6, top), logo)
         else:
             draw.regular_polygon((size//2+4, top+size//2, size//2-2), 4, 45, "#cfaa58")
             draw.regular_polygon((size//2+4, top+size//2, size//2-5), 4, 45, "#243147")
@@ -68,6 +70,18 @@ for index, mode in enumerate(("fallback", "bedwars", "duel", "getdown", "keyston
 for i, color in enumerate(("#ffce39", "#753e98")):
     badge = Image.new("RGB", (122, 15), color)
     ImageDraw.Draw(badge).rectangle((0, 0, 121, 14), outline="#30232b")
+    icon = Image.new("RGBA", (13, 13))
+    pen = ImageDraw.Draw(icon)
+    if i == 0:
+        pen.polygon([(6,0),(8,4),(12,4),(9,8),(10,12),(6,10),(2,12),(3,8),(0,4),(4,4)],
+                    "#ffed78", "#453213")
+    else:
+        pen.rectangle((0,2,12,6), "#ffba1b", "#452030")
+        pen.rectangle((2,1,10,7), "#ffda37", "#452030")
+        pen.rectangle((5,7,7,10), "#d9982a")
+        pen.rectangle((3,10,9,11), "#ffda37")
+        pen.line((4,2,4,5), "#fff5db")
+    badge.paste(icon, (4,1), icon)
     register(f"badge_{i}", 0xE081+i, badge)
 for i, width in enumerate((183, 186)):
     register(f"goal_{width}", 0xE083+i, Image.new("RGB", (width, 18), "#372f34"))
@@ -122,6 +136,11 @@ for index, name in enumerate(("compass", "grass", "cup", "bed", "sword", "gem",
 for row in range(40):
     register("fill", 0xE100+row, Image.new("RGB", (189, 9), "#c6c6c6"), row*9)
 
+# Keep the featured name in Vanilla's native shapes at double pixel size.
+ascii_font = json.loads(font.with_name("concept_header_0.json").read_text())
+title = next(provider for provider in ascii_font["providers"] if provider.get("file") == "minecraft:font/ascii.png")
+title["height"] = 16
+font.with_name("compass_title.json").write_text(json.dumps({"providers":[title]}, indent=2) + "\n")
 font.write_text(json.dumps(dict(providers=providers), indent=2) + "\n")
 for path in [font] + files:
     data = path.read_bytes()

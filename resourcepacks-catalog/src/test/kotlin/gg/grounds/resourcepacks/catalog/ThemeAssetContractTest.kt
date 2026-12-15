@@ -883,7 +883,7 @@ class ThemeAssetContractTest {
                     ),
             )
         const val EXPECTED_ORIGINS_SHA256 =
-            "3d5b9a7b965e3ed30052dcdfba41dc7c489fa6fb51e7e290dbaa6eb5bce20e39"
+            "46f038b28c91cc7fe5bf8a80037bba1510ae001a1a7ea5226edf80510d8fbe4b"
         const val EXPECTED_PROVENANCE_SHA256 =
             "445a79423d26b218a71628f6cb29288d3e0b855a7c9982295eeac6f6bdd7b2ea"
         val NATIVE_SETTINGS_OUTPUTS =

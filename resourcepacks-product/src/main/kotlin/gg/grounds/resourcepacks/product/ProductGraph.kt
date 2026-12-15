@@ -563,223 +563,223 @@ internal object ProductGraph {
         linkedMapOf(
             "menu/compass_fallback_small.png" to
                 ArtworkExpectation(
-                    1053,
-                    "cf1ba4f6746dbfbb485932217105e86106996ebd7e7a42556dbf773b3ea95322",
+                    1043,
+                    "82fddffb2ca013ad21ba3a0d5a4e439c340e885e3791d543ab724472c97696aa",
                 ),
             "menu/compass_fallback_featured.png" to
                 ArtworkExpectation(
-                    1306,
-                    "44bc73f4bc694dee901f22748b58ef6d5cf72444397ff8a8d0771229f015f691",
+                    1415,
+                    "b32d37548f1030affc9258cd14b3f359e7d304b8a3b26323014f7752b6737a4d",
                 ),
             "menu/compass_fallback_wide_left.png" to
                 ArtworkExpectation(
-                    1164,
-                    "8ecb6d80f9836761018aac27d63ce3b3712aca3444244a4b4321b82a0ee476fe",
+                    1278,
+                    "2dbacbdbe822d1141b249807975f463224deef11d5e5a35ef0151c9805fde464",
                 ),
             "menu/compass_fallback_wide_right.png" to
                 ArtworkExpectation(
-                    642,
-                    "26df248f48d9dbb217c20e8eb8bbb30c84b3cbb8a3829e41db8b45eac4bda184",
+                    701,
+                    "de2337686ab395fe005c07780b12f8bd225975816ded139b3af41c873fa2228d",
                 ),
             "menu/compass_fallback_detail_left.png" to
                 ArtworkExpectation(
-                    1197,
-                    "ef20ee5efc705f17859921b250612c898808440f91542b7cbb6516e05f554c3c",
+                    1154,
+                    "7cc37927300acd5b9280f44f4528df3e17bbc2fbbb5548647c57adffae4180e1",
                 ),
             "menu/compass_fallback_detail_right.png" to
                 ArtworkExpectation(
-                    632,
-                    "63dea06c687b5127f3834d66220fc6b44f9dd041102202ac5bc9e4d295380576",
+                    602,
+                    "dfe1e1d5e766b887f58fc0bc801a77a5286cf77051f63bb55e798ffcdd8af66e",
                 ),
             "menu/compass_bedwars_small.png" to
                 ArtworkExpectation(
-                    16624,
-                    "5d374af92c41854e1a8ab2927282d47351bc36fcece67d23232e0688a8acd0fc",
+                    17980,
+                    "e53e336dced2e7d692bd29179b7715f77bdd50f68a315100c82e4330d53a1083",
                 ),
             "menu/compass_bedwars_featured.png" to
                 ArtworkExpectation(
-                    29780,
-                    "9284cad1a22340f24b8cecabb485c49f75c6f56f49f299fe0d239c0ab10d9077",
+                    40511,
+                    "ea7bd7d9e09cceb2c48501be0e60a88cc327f0a523e1050b87c9b2d0a7fd781d",
                 ),
             "menu/compass_bedwars_wide_left.png" to
                 ArtworkExpectation(
-                    29977,
-                    "b5d4e937763b468cfa9f582d9eb7d95333fbb74fa560792306c80de742d1a263",
+                    40330,
+                    "bf51d5748f65f937376b4a277166e7691fb8126c3799a01868c44b55d9d0405e",
                 ),
             "menu/compass_bedwars_wide_right.png" to
                 ArtworkExpectation(
-                    25507,
-                    "dbc0839edbd7655b03000a8c656a5f92391d58879340e3120ce3b4f1ea6e5545",
+                    35587,
+                    "0a0c1d130c9aad36f064749cdaacc73fc75024566b26a593a0b32d8aaf466522",
                 ),
             "menu/compass_bedwars_detail_left.png" to
                 ArtworkExpectation(
-                    27086,
-                    "191f373e2768abd4ddd6e8352121d37969104eb17a6cb568968663972e13b3ad",
+                    26051,
+                    "945135ae9964d88fc8b2531475cb65be43309db83ee7756c1a462a19d24f256d",
                 ),
             "menu/compass_bedwars_detail_right.png" to
                 ArtworkExpectation(
-                    22813,
-                    "091f2e3ac01c720e8ed77e82c4b65161acff7a1ed11501631925e82428383017",
+                    21860,
+                    "75ab5ff147669b7ff9dbd4eab26ee0fdb23b4454140eb619eb05b971538f8369",
                 ),
             "menu/compass_duel_small.png" to
                 ArtworkExpectation(
-                    15883,
-                    "5f70d0fbdb44fcd380884a7a9230ee51b45d6459d025f3f4fefa9e84fe36439c",
+                    17307,
+                    "532ab4814eac0905bbed8415cd49d5cd35ae8aed40939ba17127e447011a4987",
                 ),
             "menu/compass_duel_featured.png" to
                 ArtworkExpectation(
-                    29633,
-                    "4ca969fd0f91a9c816139984ecfd92e4eb561e5f1c44fdd1c0933ea91faaa464",
+                    41057,
+                    "e417889e8288bdb5399a805f41c646af66ea552a58dc49de1309a53e8e794640",
                 ),
             "menu/compass_duel_wide_left.png" to
                 ArtworkExpectation(
-                    27180,
-                    "3919b9fc6568021dcc2a20a504845b3b226830771d767df8b1a6ffdbdac66ab1",
+                    37623,
+                    "08a064997193f27dda1fbb158a111e7b6ab75077b8c0fdacba1ffec2e12332b9",
                 ),
             "menu/compass_duel_wide_right.png" to
                 ArtworkExpectation(
-                    26671,
-                    "954e58c5c62fb97721c13beef1594ec8acfab19fe209bfd703838b959d5bd16b",
+                    36902,
+                    "bf30a05c218e3091822f7bee9e5d06a99758baf87c430a90d6535532b6fa85c6",
                 ),
             "menu/compass_duel_detail_left.png" to
                 ArtworkExpectation(
-                    24297,
-                    "a4f45b845e5fe067e25253179fa8b16d686d2f847a74a64c27d8154cef6b6eaa",
+                    23487,
+                    "5eae5c9e97b0c87298e98bff52916e98e68f08f1ae0d0f83146bc391b8bfda86",
                 ),
             "menu/compass_duel_detail_right.png" to
                 ArtworkExpectation(
-                    23630,
-                    "161fca80f921c05a2ec81392655748d0c124783bebd363506c04ffe4ee13eae1",
+                    22619,
+                    "a36745814080df20f268878a944bd9d4b4992b4e0d0e81cc78d37e8629943f27",
                 ),
             "menu/compass_getdown_small.png" to
                 ArtworkExpectation(
-                    17195,
-                    "08410cbaa4a2b0314db796df5b330a3e77d2011b98fbe69b81b4dc7ada1ecaa7",
+                    18593,
+                    "a7b22eec26454737b86aabd45f932b370631a93f20183c52a939c6d4ac83d412",
                 ),
             "menu/compass_getdown_featured.png" to
                 ArtworkExpectation(
-                    30619,
-                    "7cff99c254f111c2fdfc65bfb4973ec14b27ed9f5cbd2353d7f6429717898de4",
+                    42474,
+                    "fa88c7bd388778f49af72f7cab5e8f14f290c13d9946649271d9dda4f94d7d93",
                 ),
             "menu/compass_getdown_wide_left.png" to
                 ArtworkExpectation(
-                    29436,
-                    "a42ed2b7565e076e1d3ebacc803b18a552c5ca48f23c2aeba8e8139baa4852de",
+                    40524,
+                    "95addeccc962f04b5ec80c58d56e6beae1a482a3fc15f8302f84aacccbe26aab",
                 ),
             "menu/compass_getdown_wide_right.png" to
                 ArtworkExpectation(
-                    27472,
-                    "ebc80eea70f2ac189072c0b297054db7136ee4bdd20ca6a81ead9b4a9a87690b",
+                    37664,
+                    "38fc28d38c9fc6dae6fcb614f88d9b4a7f12487b341de882e35a26e24e115e32",
                 ),
             "menu/compass_getdown_detail_left.png" to
                 ArtworkExpectation(
-                    26579,
-                    "16ba5a70c01f45c4a23abc84b364bc380e346b947c7d0be0c1eb5bc10b984173",
+                    25647,
+                    "389f8261518e5d510fd6506b6e0967a95e135892ca5fd14e6fa1ec30373f0d80",
                 ),
             "menu/compass_getdown_detail_right.png" to
                 ArtworkExpectation(
-                    24611,
-                    "7e63913df217f957b7efb85d74abc5664f29765269f2b63b86aabe8ad3ef423c",
+                    23639,
+                    "3fbeb4b54efe2f9900a072117c77009169385c8c8a1cee19a53e1656f75f3bf2",
                 ),
             "menu/compass_keystone_small.png" to
                 ArtworkExpectation(
-                    17173,
-                    "f2642dcf02feab9e241d422548fe328edb0e7115f74c334795ce9b1471265758",
+                    18337,
+                    "971b67d6a2d038effeaeb072ff35c2a74fe7ad128b563982fe3543a44a529e67",
                 ),
             "menu/compass_keystone_featured.png" to
                 ArtworkExpectation(
-                    29949,
-                    "0f8aabddbb98c1b2bfd655f6eca77c50b9c4f9e9486b1c78f8d427588e0c0230",
+                    40851,
+                    "58c3537aa2d2ca3d2328ca238275a34c4b84fbc7368ced1c6f6f8da6c84466c8",
                 ),
             "menu/compass_keystone_wide_left.png" to
                 ArtworkExpectation(
-                    28991,
-                    "aed23f2929dc723e1b749764ead5499847a579fb9111194cc8ea5949894d03fd",
+                    38998,
+                    "b40c13cb46c7f7d361d0c6e8ea3b42abbe9a21b1ce8181755d55c65e9e7428ad",
                 ),
             "menu/compass_keystone_wide_right.png" to
                 ArtworkExpectation(
-                    28577,
-                    "39b8daeb771c082987ee7d8766ecc17899fa99127bdc758a3d9bcb7a3e86222b",
+                    38893,
+                    "a86cef1355b510221efa0c4f3ec1e0ef4b56eac5279bf1063ba21b8c2f5b5074",
                 ),
             "menu/compass_keystone_detail_left.png" to
                 ArtworkExpectation(
-                    25897,
-                    "b30a23b1b7942ac46a687ff85ad41183e518c61a57d9ca0ae5106df1aa1569d8",
+                    25042,
+                    "79679e879df321d403bf038ee6d8ca920ad9ed2331ae0ed5aceec9c088a1d64c",
                 ),
             "menu/compass_keystone_detail_right.png" to
                 ArtworkExpectation(
-                    25515,
-                    "b01dc2bada128baf6d4df15a684453b36d95a7ffe3a9a3d958b93ce53d1c4e71",
+                    24614,
+                    "b8938ee6a9c6dc597104e80f3c9e3a8f0e98878f2583d9f9614a847acb12f2d8",
                 ),
             "menu/compass_survivalgames_small.png" to
                 ArtworkExpectation(
-                    18089,
-                    "b5c8b48d8f42afebeeb8daefe790f43f5af9df4cb632c1a4ed1006e38db13413",
+                    19632,
+                    "7011f96fe63d8e012e2f33f23a07f103b23c6aaecdf7a3e713f1ac9db8d7e092",
                 ),
             "menu/compass_survivalgames_featured.png" to
                 ArtworkExpectation(
-                    32080,
-                    "eb760cbb8ecdb7a928977cddc6b92405addcd56919ecb102496869660c3fc460",
+                    44447,
+                    "c53889b39b712f64b1195f8fe479007430c4fb07abdf562d0721ff3ee4862b72",
                 ),
             "menu/compass_survivalgames_wide_left.png" to
                 ArtworkExpectation(
-                    31667,
-                    "db76200eb5f4e870f165433f47b9dacd0954bfcfef2efd01a3c870caefb92318",
+                    43899,
+                    "de7cbb70175f9ba974dbf9fd0b03ba7fdfd5d55ec314d8b992e3f19b53590433",
                 ),
             "menu/compass_survivalgames_wide_right.png" to
                 ArtworkExpectation(
-                    31164,
-                    "9d1d90294ef31ef24245625c91304b938b9db6f0097ed06a8bb57e2f18badd76",
+                    42772,
+                    "11f6bd1c92a61620f7f3a85125693e0d49bc151189071b6882f89f6b7cd31b68",
                 ),
             "menu/compass_survivalgames_detail_left.png" to
                 ArtworkExpectation(
-                    25913,
-                    "754c4bb98b2bdec65e8ede4d0581e99e4d99b07acac9b213f372c2b1ab7e4ff4",
+                    25005,
+                    "20f727b79674be7f4c7f4febbb1b01b762902deef81a22afcccb2caf706836c7",
                 ),
             "menu/compass_survivalgames_detail_right.png" to
                 ArtworkExpectation(
-                    26255,
-                    "c6b0dacd5448045b66fc9943d2c107137724ac2a46ebb2f7d966d41f3b3a538c",
+                    25259,
+                    "7eb0ac4411389cd93d314e4d033b4c3782571e9e21fb2e0336824d2d373b58cb",
                 ),
             "menu/compass_battlegrounds_small.png" to
                 ArtworkExpectation(
-                    18790,
-                    "999e37abc41d946d5c7e261c8947a9bda08b3a878ded99dd5fde9e61ee9a5569",
+                    20489,
+                    "208689b6c9971e72decb0d896aafef335b258e93850b500c5502a5203d4b0670",
                 ),
             "menu/compass_battlegrounds_featured.png" to
                 ArtworkExpectation(
-                    32978,
-                    "d60f6f40c7d91cefd260a95e1a6fbc685377b3a15c0805604128e2a9820f22be",
+                    45737,
+                    "21af1a02d1bfd2ca6a472cbf4f3dba06180fe1c6a376ea0da8ec2b6bc47c8db5",
                 ),
             "menu/compass_battlegrounds_wide_left.png" to
                 ArtworkExpectation(
-                    33276,
-                    "c7e4a1541d45c99629e38985c72c989adc6281ca0356dfb44c8f545bb6db78ed",
+                    46010,
+                    "c067077db1c0a54bb657ac6c27fbb2e5aac8e4b365128ee799fc8e75409f19dd",
                 ),
             "menu/compass_battlegrounds_wide_right.png" to
                 ArtworkExpectation(
-                    32859,
-                    "2480e0598d4da1c17accf9c2e367fb131542d754bf94063fe598d960f2de4828",
+                    45499,
+                    "fb87d78b831210f11b2b9a9fe6dabc3135e3b0b3f7d3165e3b9d3021aa531946",
                 ),
             "menu/compass_battlegrounds_detail_left.png" to
                 ArtworkExpectation(
-                    29824,
-                    "754ed4f942b8fb9468b429137f9ad4ed80d2d065d58af0b2c9ef2fd1eca76bf5",
+                    28741,
+                    "3fd2c5f3dfa19a3c5acf428babda2609586d22145e986aaab7582a0ca2840b55",
                 ),
             "menu/compass_battlegrounds_detail_right.png" to
                 ArtworkExpectation(
-                    29167,
-                    "202def18a88e8af9929ff80f1f01cf8d6690d14870c220e4eaf8ef4c36c1944e",
+                    28136,
+                    "d3d2e3f2497e19bc03ad9492e1151c07955740e7931375d715c8966f3fdad192",
                 ),
             "menu/compass_badge_0.png" to
                 ArtworkExpectation(
-                    130,
-                    "369163d2b39917b48ef0127de3e0dcb61273189b4081cccdbe8c8114661970f0",
+                    229,
+                    "d848bd813c8d4bbb414b9fdf8771b72aab4c6c0eba435078c5af0273b98a6c97",
                 ),
             "menu/compass_badge_1.png" to
                 ArtworkExpectation(
-                    131,
-                    "c8bbab613122b7b2cd6e7a6de44f36860efbc4c3afd5b3d27c188bbdcd2a99e3",
+                    244,
+                    "37f64eaa603b096645082165b64dbd0bb5681a0ca411d2d58aebefff0973f3b5",
                 ),
             "menu/compass_goal_183.png" to
                 ArtworkExpectation(

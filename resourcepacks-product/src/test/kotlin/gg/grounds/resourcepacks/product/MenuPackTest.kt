@@ -34,6 +34,8 @@ class MenuPackTest {
                         val entry = assertNotNull(zip.getEntry("assets/grounds/textures/$file"))
                         val image = zip.getInputStream(entry).use { ImageIO.read(it) }
                         assertEquals(provider["height"].asInt(), image.height)
+                        if (file.endsWith("_featured.png")) assertEquals(117, image.height)
+                        if (file.endsWith("_small.png")) assertEquals(54, image.height)
                         check(image.width in 1..255)
                     }
                     for ((index, mode) in
