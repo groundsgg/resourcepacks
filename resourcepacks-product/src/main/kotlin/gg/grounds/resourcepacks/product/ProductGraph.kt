@@ -1101,6 +1101,16 @@ internal object ProductGraph {
                     139,
                     "caa178905b842d568fc0a9b3d38918b3fe7a0ff40d28f9c637b845cc7c002b7d",
                 ),
+            "menu/selector_clock.png" to
+                ArtworkExpectation(
+                    289,
+                    "bd347663f6e1f123199fa80f1bc513e8698ec9664ef8c3eeead233a340d0c5e8",
+                ),
+            "menu/selector_globe.png" to
+                ArtworkExpectation(
+                    288,
+                    "266e90b466dd5848c88bf1b649076efdbf7c6311e7f1653af9743252c50bcb70",
+                ),
             "menu/panel.png" to
                 ArtworkExpectation(
                     407,

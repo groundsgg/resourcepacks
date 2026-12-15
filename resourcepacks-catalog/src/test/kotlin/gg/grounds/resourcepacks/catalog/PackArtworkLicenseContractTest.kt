@@ -590,6 +590,8 @@ class PackArtworkLicenseContractTest {
                 "art/platform/menu/nav_panel_2.png",
                 "art/platform/menu/nav_panel_3.png",
                 "art/platform/menu/nav_selected.png",
+                "art/platform/menu/selector_clock.png",
+                "art/platform/menu/selector_globe.png",
                 "art/platform/menu/panel.png",
                 "art/platform/menu/pill_1.png",
                 "art/platform/menu/pill_128.png",

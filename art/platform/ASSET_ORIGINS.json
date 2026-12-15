@@ -54,6 +54,12 @@
     "tab/badge_right.png": {
       "source": "original"
     },
+    "menu/selector_clock.png": {
+      "source": "original"
+    },
+    "menu/selector_globe.png": {
+      "source": "original"
+    },
     "menu/panel.png": {
       "source": "plugin-lobby MenuPack (generated)"
     },
