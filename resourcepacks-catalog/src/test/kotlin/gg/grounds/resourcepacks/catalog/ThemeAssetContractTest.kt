@@ -371,6 +371,12 @@ class ThemeAssetContractTest {
                 "chat/system-badges/match.png",
                 "chat/system-badges/story.png",
                 "sidebar/wordmark-source.png",
+                "menu/selector_clock.png",
+                "menu/selector_globe.png",
+                "menu/selector_seal.png",
+                "menu/selector_ticket.png",
+                "menu/selector_ticket_current.png",
+                "menu/selector_ticket_here.png",
                 "menu/panel.png",
                 "menu/settings_panel.png",
                 "menu/divider.png",
@@ -820,7 +826,7 @@ class ThemeAssetContractTest {
                     ),
             )
         const val EXPECTED_ORIGINS_SHA256 =
-            "a7ac5411632dd74eddc58814758ae9431278355b7b349ea9de066c09c96e81e9"
+            "b18916c243cb04bc8be6cce901e838c8731693f7b98fab68b01b9d55da251b3d"
         const val EXPECTED_PROVENANCE_SHA256 =
             "445a79423d26b218a71628f6cb29288d3e0b855a7c9982295eeac6f6bdd7b2ea"
         val NATIVE_SETTINGS_OUTPUTS =

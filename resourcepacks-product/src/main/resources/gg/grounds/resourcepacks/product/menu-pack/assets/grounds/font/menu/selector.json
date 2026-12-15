@@ -1,0 +1,256 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_clock.png",
+      "ascent": 7,
+      "height": 20,
+      "chars": [
+        "\ue000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_clock.png",
+      "ascent": 6,
+      "height": 20,
+      "chars": [
+        "\ue001"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_clock.png",
+      "ascent": 5,
+      "height": 20,
+      "chars": [
+        "\ue002"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_clock.png",
+      "ascent": 4,
+      "height": 20,
+      "chars": [
+        "\ue003"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_clock.png",
+      "ascent": 3,
+      "height": 20,
+      "chars": [
+        "\ue004"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_clock.png",
+      "ascent": 2,
+      "height": 20,
+      "chars": [
+        "\ue005"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_clock.png",
+      "ascent": 1,
+      "height": 20,
+      "chars": [
+        "\ue006"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_clock.png",
+      "ascent": 0,
+      "height": 20,
+      "chars": [
+        "\ue007"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_clock.png",
+      "ascent": -1,
+      "height": 20,
+      "chars": [
+        "\ue008"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_globe.png",
+      "ascent": 7,
+      "height": 20,
+      "chars": [
+        "\ue010"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_globe.png",
+      "ascent": 6,
+      "height": 20,
+      "chars": [
+        "\ue011"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_globe.png",
+      "ascent": 5,
+      "height": 20,
+      "chars": [
+        "\ue012"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_globe.png",
+      "ascent": 4,
+      "height": 20,
+      "chars": [
+        "\ue013"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_globe.png",
+      "ascent": 3,
+      "height": 20,
+      "chars": [
+        "\ue014"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_globe.png",
+      "ascent": 2,
+      "height": 20,
+      "chars": [
+        "\ue015"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_globe.png",
+      "ascent": 1,
+      "height": 20,
+      "chars": [
+        "\ue016"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_globe.png",
+      "ascent": 0,
+      "height": 20,
+      "chars": [
+        "\ue017"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_globe.png",
+      "ascent": -1,
+      "height": 20,
+      "chars": [
+        "\ue018"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_ticket.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue020"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_ticket_current.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue030"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_ticket_here.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue040"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/map3_eu.png",
+      "ascent": 0,
+      "height": 16,
+      "chars": [
+        "\ue057"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/map3_na.png",
+      "ascent": -1,
+      "height": 15,
+      "chars": [
+        "\ue068"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/map3_as.png",
+      "ascent": 1,
+      "height": 18,
+      "chars": [
+        "\ue076"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/map3_sa.png",
+      "ascent": 3,
+      "height": 22,
+      "chars": [
+        "\ue084"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/map3_af.png",
+      "ascent": 3,
+      "height": 22,
+      "chars": [
+        "\ue094"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/map3_oc.png",
+      "ascent": 2,
+      "height": 20,
+      "chars": [
+        "\ue0a5"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/selector_seal.png",
+      "ascent": 0,
+      "height": 16,
+      "chars": [
+        "\ue0b7"
+      ]
+    }
+  ]
+}

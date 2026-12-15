@@ -29,6 +29,13 @@ class MenuPackTest {
                             "assets/grounds/textures/font/menu/v4_frame_bottom_edge.png",
                             "assets/grounds/textures/font/menu/v4_frame_top_edge.png",
                             "assets/grounds/licenses/vanilla-settings-texture-provenance.json",
+                            "assets/grounds/font/menu/selector.json",
+                            "assets/grounds/textures/font/menu/selector_clock.png",
+                            "assets/grounds/textures/font/menu/selector_seal.png",
+                            "assets/grounds/textures/font/menu/selector_ticket.png",
+                            "assets/grounds/textures/font/menu/selector_ticket_current.png",
+                            "assets/grounds/textures/font/menu/selector_ticket_here.png",
+                            "assets/grounds/textures/font/menu/selector_globe.png",
                         )
                         .forEach { path -> assertNotNull(zip.getEntry(path), path) }
                 }

@@ -1101,6 +1101,36 @@ internal object ProductGraph {
                     139,
                     "caa178905b842d568fc0a9b3d38918b3fe7a0ff40d28f9c637b845cc7c002b7d",
                 ),
+            "menu/selector_clock.png" to
+                ArtworkExpectation(
+                    289,
+                    "bd347663f6e1f123199fa80f1bc513e8698ec9664ef8c3eeead233a340d0c5e8",
+                ),
+            "menu/selector_globe.png" to
+                ArtworkExpectation(
+                    288,
+                    "266e90b466dd5848c88bf1b649076efdbf7c6311e7f1653af9743252c50bcb70",
+                ),
+            "menu/selector_seal.png" to
+                ArtworkExpectation(
+                    215,
+                    "81feb1d7139b14ce64d4cb8549b856315814613f89ef16bedc397b4a9a06ee37",
+                ),
+            "menu/selector_ticket.png" to
+                ArtworkExpectation(
+                    823,
+                    "02c8cf8270a14af83e7470f0541514ca1e75a1f7b4711a82dd73958ace8014df",
+                ),
+            "menu/selector_ticket_current.png" to
+                ArtworkExpectation(
+                    821,
+                    "92200c2f8fd75205383f62f33ab2c5cc7bc22300c9ffc69848ab78a39dd3ec2b",
+                ),
+            "menu/selector_ticket_here.png" to
+                ArtworkExpectation(
+                    859,
+                    "1bda3eb02271be9accf73913c2ac5aeb998b33763fb8284284844e77aec623a3",
+                ),
             "menu/panel.png" to
                 ArtworkExpectation(
                     407,
