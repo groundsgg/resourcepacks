@@ -168,7 +168,7 @@
       "ascent": 7,
       "height": 36,
       "chars": [
-        "\ue020"
+        "\ue020\ue021\ue022"
       ]
     },
     {
@@ -177,7 +177,7 @@
       "ascent": 7,
       "height": 36,
       "chars": [
-        "\ue030"
+        "\ue030\ue031\ue032"
       ]
     },
     {
@@ -186,7 +186,7 @@
       "ascent": 7,
       "height": 36,
       "chars": [
-        "\ue040"
+        "\ue040\ue041\ue042"
       ]
     }
   ]
