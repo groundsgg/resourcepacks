@@ -78,46 +78,46 @@ internal object SidebarFont {
             "sidebar_crown.png" to
                 icon(
                     listOf(
-                        "..........",
-                        "G...G....G",
-                        "GG..GG..GG",
-                        "GGG.GG.GGG",
-                        ".GGGGGGGG.",
-                        ".GYYYYYYG.",
-                        ".GYYYYYYG.",
-                        ".GYYYYYYG.",
-                        ".GGGGGGGG.",
-                        "..........",
+                        "....KK....",
+                        "K..KWWK..K",
+                        "KK.KWGK.KK",
+                        "KWKGWWGKWK",
+                        "KWWWWWWWWK",
+                        ".KGGRRGGK.",
+                        ".KSSGGSSK.",
+                        ".KWWWWGGK.",
+                        ".KGGGGSSK.",
+                        "..KKKKKK..",
                     )
                 ),
             "sidebar_coin.png" to
                 icon(
                     listOf(
-                        "...GGGG...",
-                        ".GGGYYGGG.",
-                        ".GGYYYYGG.",
-                        "GGYYHYYYGG",
-                        "GYYYHYYYYG",
-                        "GYYYHYYYYG",
-                        "GGYYHYYYGG",
-                        ".GGYYYYGG.",
-                        ".GGGYYGGG.",
-                        "...GGGG...",
+                        "...KKKK...",
+                        ".KKWWWGKK.",
+                        ".KWGGGGSK.",
+                        "KWGYYYGGSK",
+                        "KWGYWWGYSK",
+                        "KGGYWWGYSK",
+                        "KGGYYYGYSK",
+                        ".KYGGGYSK.",
+                        ".KKYYYSSK.",
+                        "...KKKK...",
                     )
                 ),
             "sidebar_friends.png" to
                 icon(
                     listOf(
-                        "..CC...CC.",
-                        ".CCCC.CCCC",
-                        ".CCCC.CCCC",
-                        "..CC...CC.",
-                        "..........",
-                        ".CCCC.CCCC",
-                        "CCCCCCCCCC",
-                        "CCCCCCCCCC",
-                        "CCCCCCCCCC",
-                        "..........",
+                        ".KKK..KKK.",
+                        "KWWWKKTTTK",
+                        "KWWTKKTTBK",
+                        "KTTBKKTBBK",
+                        ".KKK..KKK.",
+                        ".KKKKKKKK.",
+                        "KWWWWKKTTK",
+                        "KWWWTTKTBK",
+                        "KTTTBBKBBK",
+                        ".KKKKKKKK.",
                     )
                 ),
         )
@@ -173,11 +173,17 @@ internal object SidebarFont {
             row.forEachIndexed { x, pixel ->
                 val color =
                     when (pixel) {
-                        'G' -> 0xFFB8B8B8.toInt()
-                        'H' -> 0xFFFFF5CE.toInt()
-                        'Y',
-                        'C' -> -1
-                        else -> 0
+                        // The client multiplies these colours by gold or mint.
+                        '.' -> 0
+                        'K' -> 0xFF302438.toInt()
+                        'S' -> 0xFF795B60.toInt()
+                        'Y' -> 0xFFC78965.toInt()
+                        'G' -> 0xFFFFDAAC.toInt()
+                        'R' -> 0xFFE44872.toInt()
+                        'T' -> 0xFFA8DEFF.toInt()
+                        'B' -> 0xFF5276AC.toInt()
+                        'W' -> -1
+                        else -> error("Unknown sidebar pixel $pixel")
                     }
                 repeat(3) { dy -> repeat(3) { dx -> image.setRGB(x * 3 + dx, y * 3 + dy, color) } }
             }

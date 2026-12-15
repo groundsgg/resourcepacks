@@ -60,7 +60,15 @@ class WelcomeFontTest {
                 (0 until 14).flatMap { y -> (0 until 14).map { x -> image.getRGB(i * 14 + x, y) } }
             }
         assertEquals(3, cells.toSet().size)
+        // The proxy centres the links using the rightmost painted column plus one.
+        assertEquals(
+            listOf(14, 14, 13),
+            cells.map { cell ->
+                cell.indices.filter { cell[it] ushr 24 != 0 }.maxOf { it % 14 } + 2
+            },
+        )
         cells.forEach { pixels ->
+            assertTrue(pixels.contains(0xFF211923.toInt()), "Keep the shared dark contour")
             assertTrue(pixels.any { it ushr 24 == 0 })
             assertTrue(pixels.count { it ushr 24 != 0 } >= 40)
             assertTrue(
