@@ -164,29 +164,83 @@
     },
     {
       "type": "bitmap",
-      "file": "grounds:font/menu/selector_tower.png",
+      "file": "grounds:font/menu/selector_ticket.png",
       "ascent": 7,
       "height": 36,
       "chars": [
-        "\ue020\ue021\ue022"
+        "\ue020"
       ]
     },
     {
       "type": "bitmap",
-      "file": "grounds:font/menu/selector_bridge.png",
+      "file": "grounds:font/menu/selector_ticket_current.png",
       "ascent": 7,
       "height": 36,
       "chars": [
-        "\ue030\ue031\ue032"
+        "\ue030"
       ]
     },
     {
       "type": "bitmap",
-      "file": "grounds:font/menu/selector_sunrise.png",
+      "file": "grounds:font/menu/selector_ticket_here.png",
       "ascent": 7,
       "height": 36,
       "chars": [
-        "\ue040\ue041\ue042"
+        "\ue040"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/map3_eu.png",
+      "ascent": 0,
+      "height": 16,
+      "chars": [
+        "\ue057"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/map3_na.png",
+      "ascent": -1,
+      "height": 15,
+      "chars": [
+        "\ue068"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/map3_as.png",
+      "ascent": 1,
+      "height": 18,
+      "chars": [
+        "\ue076"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/map3_sa.png",
+      "ascent": 3,
+      "height": 22,
+      "chars": [
+        "\ue084"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/map3_af.png",
+      "ascent": 3,
+      "height": 22,
+      "chars": [
+        "\ue094"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/map3_oc.png",
+      "ascent": 2,
+      "height": 20,
+      "chars": [
+        "\ue0a5"
       ]
     }
   ]

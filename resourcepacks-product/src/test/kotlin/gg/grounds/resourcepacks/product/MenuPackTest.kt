@@ -31,9 +31,9 @@ class MenuPackTest {
                             "assets/grounds/licenses/vanilla-settings-texture-provenance.json",
                             "assets/grounds/font/menu/selector.json",
                             "assets/grounds/textures/font/menu/selector_clock.png",
-                            "assets/grounds/textures/font/menu/selector_tower.png",
-                            "assets/grounds/textures/font/menu/selector_bridge.png",
-                            "assets/grounds/textures/font/menu/selector_sunrise.png",
+                            "assets/grounds/textures/font/menu/selector_ticket.png",
+                            "assets/grounds/textures/font/menu/selector_ticket_current.png",
+                            "assets/grounds/textures/font/menu/selector_ticket_here.png",
                             "assets/grounds/textures/font/menu/selector_globe.png",
                         )
                         .forEach { path -> assertNotNull(zip.getEntry(path), path) }

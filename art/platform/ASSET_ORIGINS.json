@@ -60,13 +60,13 @@
     "menu/selector_globe.png": {
       "source": "original"
     },
-    "menu/selector_tower.png": {
+    "menu/selector_ticket.png": {
       "source": "original"
     },
-    "menu/selector_bridge.png": {
+    "menu/selector_ticket_current.png": {
       "source": "original"
     },
-    "menu/selector_sunrise.png": {
+    "menu/selector_ticket_here.png": {
       "source": "original"
     },
     "menu/panel.png": {

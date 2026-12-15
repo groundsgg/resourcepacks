@@ -97,11 +97,7 @@ internal object ProductGraph {
                 held[relative] = source
             }
             MENU_ARTWORK.forEach { (relative, expected) ->
-                val source =
-                    HeldSourceFile.capture(
-                        art.resolve(relative),
-                        maxOf(MAX_ARTWORK_BYTES, expected.size),
-                    )
+                val source = HeldSourceFile.capture(art.resolve(relative), MAX_ARTWORK_BYTES)
                 if (
                     source.digests.size != expected.size || source.digests.sha256 != expected.sha256
                 ) {
@@ -1115,20 +1111,20 @@ internal object ProductGraph {
                     288,
                     "266e90b466dd5848c88bf1b649076efdbf7c6311e7f1653af9743252c50bcb70",
                 ),
-            "menu/selector_tower.png" to
+            "menu/selector_ticket.png" to
                 ArtworkExpectation(
-                    19857,
-                    "b00454566707e05f82ca51d425f9df0f8f1ae74ede907ac660ff80e25ec2dc08",
+                    282,
+                    "9588b5f1bdcafbc0564b1839581ff29a3e2948fb5831b15ab892d963e11ba337",
                 ),
-            "menu/selector_bridge.png" to
+            "menu/selector_ticket_current.png" to
                 ArtworkExpectation(
-                    18349,
-                    "780e9b24f4698a15ffb0007f8bc1b0133cf80c0b9c85ec8bc6da2656bc637a8a",
+                    289,
+                    "fafb2cc9bd02622e9b4659741290fd37705a8db31375d4fda6ad37ec021154fc",
                 ),
-            "menu/selector_sunrise.png" to
+            "menu/selector_ticket_here.png" to
                 ArtworkExpectation(
-                    10439,
-                    "a47d27f50c09b150baac0b4373758b622b1f688959adbf8799a2328d709def49",
+                    289,
+                    "743d2e8b8210ee90f099a3e9c74f18a0f06e0e470aba0e65716e7eb151808c2b",
                 ),
             "menu/panel.png" to
                 ArtworkExpectation(
