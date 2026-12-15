@@ -62,8 +62,10 @@ internal object CompassOutline {
             // The marker is the first run on line one. Undo the 1px glyph quad, the
             // 2px advance and its baseline offset. This also follows left-flipped tooltips.
             vec2 tip = Position.xy - corner - vec2(2.0 * float(glyph), 6.0);
-            vec2 lo = tip - vec2(6.0);
-            vec2 hi = tip + vec2(tipWidth + 6.0, 26.0);
+            // Vanilla 26.3 draws 4px of visible padding around two 9px text lines.
+            // Match that footprint exactly so the card edge meets the tooltip.
+            vec2 lo = tip - vec2(4.0);
+            vec2 hi = tip + vec2(tipWidth + 4.0, 22.0);
             int axis = edge < 2 ? 0 : 1;
             int crossAxis = 1 - axis;
             bool crosses = origin[crossAxis] >= lo[crossAxis] && origin[crossAxis] < hi[crossAxis];

@@ -33,6 +33,10 @@ class MenuPackTest {
                         if (provider["file"].asString().startsWith("minecraft:")) {
                             check(code in 0xE090..0xE091 || code in 0xE0A0..0xE0AA)
                             assertEquals(16, provider["height"].asInt())
+                            if (code in 0xE0A0..0xE0AA) {
+                                val lower = code in setOf(0xE0A3, 0xE0A5, 0xE0A6, 0xE0AA)
+                                assertEquals(if (lower) 9 else 8, provider["ascent"].asInt())
+                            }
                             continue
                         }
                         val file = provider["file"].asString().substringAfter(":")

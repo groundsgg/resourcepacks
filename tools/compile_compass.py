@@ -75,7 +75,9 @@ for i, width in enumerate((183, 186)):
     register(f"goal_{width}", 0xE083+i, Image.new("RGB", (width, 18), "#372f34"))
 
 # Reference the client assets directly. Keep the 16px item grid, including transparent padding.
-def vanilla(code, texture, dy=1):
+# The card face is 31px high, although its hit region occupies four 9px lines.
+# Center the visible texels on y=15.5 relative to the second line (y=9).
+def vanilla(code, texture, dy=-1):
     providers.append(dict(type="bitmap", file=f"minecraft:{texture}.png",
                           ascent=7-dy, height=16, chars=[chr(code)]))
 
@@ -86,7 +88,9 @@ vanilla(0xE0A0, "block/red_wool")
 for i, item in enumerate(("diamond_sword", "golden_apple", "splash_potion", "diamond_axe",
                           "totem_of_undying", "bow", "mace", "netherite_sword", "iron_sword",
                           "potion_overlay")):
-    vanilla(0xE0A1+i, "item/" + item)
+    # These shapes have half a pixel more transparent space above than below.
+    lower = item in ("splash_potion", "potion_overlay", "totem_of_undying", "bow")
+    vanilla(0xE0A1+i, "item/" + item, -2 if lower else -1)
 
 for row in range(40):
     register("fill", 0xE100+row, Image.new("RGB", (189, 9), "#c6c6c6"), row*9)
