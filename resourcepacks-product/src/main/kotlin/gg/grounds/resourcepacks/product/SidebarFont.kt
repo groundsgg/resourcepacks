@@ -30,10 +30,14 @@ internal object SidebarFont {
                 )
             } + listOf("\"${u(CAP)}\":111")
         val icons =
-            listOf(CROWN to "crown", COIN to "coin", FRIENDS to "friends").joinToString(",") {
-                (char, name) ->
-                """{"type":"bitmap","file":"grounds:font/sidebar_$name.png","height":10,"ascent":4,"chars":["${u(char)}"]}"""
-            }
+            listOf(
+                    CROWN to "sidebar_crown",
+                    COIN to "sidebar_coin",
+                    FRIENDS to "menu/v4_current_icon_social",
+                )
+                .joinToString(",") { (char, name) ->
+                    """{"type":"bitmap","file":"grounds:font/$name.png","height":10,"ascent":4,"chars":["${u(char)}"]}"""
+                }
         return """{"providers":[{"type":"space","advances":{${advances.joinToString(",")}}},{"type":"bitmap","file":"grounds:font/sidebar_logo.png","height":26,"ascent":18,"chars":["${u(LOGO)}"]},{"type":"bitmap","file":"grounds:font/sidebar_bar.png","height":18,"ascent":7,"chars":["${u(BAR)}"]},$icons,{"type":"bitmap","file":"grounds:font/sidebar_separator.png","height":15,"ascent":10,"chars":["${u(SEPARATOR)}"]},{"type":"bitmap","file":"grounds:font/sidebar_separator.png","height":15,"ascent":6,"chars":["${u(FOOTER_SEPARATOR)}"]}]}"""
     }
 
@@ -105,21 +109,6 @@ internal object SidebarFont {
                         "...KKKK...",
                     )
                 ),
-            "sidebar_friends.png" to
-                icon(
-                    listOf(
-                        ".KKK..KKK.",
-                        "KWWWKKTTTK",
-                        "KWWTKKTTBK",
-                        "KTTBKKTBBK",
-                        ".KKK..KKK.",
-                        ".KKKKKKKK.",
-                        "KWWWWKKTTK",
-                        "KWWWTTKTBK",
-                        "KTTTBBKBBK",
-                        ".KKKKKKKK.",
-                    )
-                ),
         )
     }
 
@@ -173,15 +162,13 @@ internal object SidebarFont {
             row.forEachIndexed { x, pixel ->
                 val color =
                     when (pixel) {
-                        // The client multiplies these colours by gold or mint.
+                        // The client multiplies these colours by the gold sidebar accent.
                         '.' -> 0
                         'K' -> 0xFF302438.toInt()
                         'S' -> 0xFF795B60.toInt()
                         'Y' -> 0xFFC78965.toInt()
                         'G' -> 0xFFFFDAAC.toInt()
                         'R' -> 0xFFE44872.toInt()
-                        'T' -> 0xFFA8DEFF.toInt()
-                        'B' -> 0xFF5276AC.toInt()
                         'W' -> -1
                         else -> error("Unknown sidebar pixel $pixel")
                     }
