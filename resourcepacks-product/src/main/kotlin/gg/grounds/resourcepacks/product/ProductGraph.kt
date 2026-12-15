@@ -776,13 +776,13 @@ internal object ProductGraph {
                 ),
             "menu/compass_badge_0.png" to
                 ArtworkExpectation(
-                    229,
-                    "d848bd813c8d4bbb414b9fdf8771b72aab4c6c0eba435078c5af0273b98a6c97",
+                    130,
+                    "369163d2b39917b48ef0127de3e0dcb61273189b4081cccdbe8c8114661970f0",
                 ),
             "menu/compass_badge_1.png" to
                 ArtworkExpectation(
-                    244,
-                    "37f64eaa603b096645082165b64dbd0bb5681a0ca411d2d58aebefff0973f3b5",
+                    131,
+                    "c8bbab613122b7b2cd6e7a6de44f36860efbc4c3afd5b3d27c188bbdcd2a99e3",
                 ),
             "menu/compass_goal_183.png" to
                 ArtworkExpectation(
@@ -793,56 +793,6 @@ internal object ProductGraph {
                 ArtworkExpectation(
                     122,
                     "198ab4d2fa494214b70f37cea0273f4a1af59a384d0bb3d7d3eda99a95cbc071",
-                ),
-            "menu/compass_icon_compass.png" to
-                ArtworkExpectation(
-                    244,
-                    "74f74532a58b10ab18f0a29a9d0370305c441e115ed3d62e19dca0ad58ab937a",
-                ),
-            "menu/compass_icon_grass.png" to
-                ArtworkExpectation(
-                    294,
-                    "8f3d6b1ff0974ee52fe952ca6b047768743e29ac8dac187d6ad72c204687da67",
-                ),
-            "menu/compass_icon_cup.png" to
-                ArtworkExpectation(
-                    184,
-                    "850c67ff0fc871ec3e91b2148f2f2fa859470d3ee5edead9fe1689b9e83c287c",
-                ),
-            "menu/compass_icon_bed.png" to
-                ArtworkExpectation(
-                    228,
-                    "034df6a3e2e7fcdc83b356f19562f93019aad91771e310cb3c8446efaefa4db2",
-                ),
-            "menu/compass_icon_sword.png" to
-                ArtworkExpectation(
-                    262,
-                    "dc049d446cc8842e3baef6c121984154fdaf22cb1e848efe676167ec74f9d571",
-                ),
-            "menu/compass_icon_gem.png" to
-                ArtworkExpectation(
-                    220,
-                    "f787cefc79bb75fd3055531299076941db6696aa7330ea77ab4b07e58af0888f",
-                ),
-            "menu/compass_icon_pot.png" to
-                ArtworkExpectation(
-                    204,
-                    "b36548ce72b333e3666c9c22deaf4f89c41a7302e50d61f311d59eae654ba21e",
-                ),
-            "menu/compass_icon_axe.png" to
-                ArtworkExpectation(
-                    229,
-                    "4615206207fc0837121876bee0211624d2844bf90c7492f1c285505c7672aaa6",
-                ),
-            "menu/compass_icon_smp.png" to
-                ArtworkExpectation(
-                    294,
-                    "8f3d6b1ff0974ee52fe952ca6b047768743e29ac8dac187d6ad72c204687da67",
-                ),
-            "menu/compass_icon_bow.png" to
-                ArtworkExpectation(
-                    198,
-                    "fc7934a6c332f4227e648833cfa971b94fe7d5bc1ace84a2877d0f549da68ae5",
                 ),
             "menu/compass_fill.png" to
                 ArtworkExpectation(

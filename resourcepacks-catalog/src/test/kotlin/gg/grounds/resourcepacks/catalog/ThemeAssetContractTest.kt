@@ -406,16 +406,6 @@ class ThemeAssetContractTest {
                 "menu/compass_getdown_wide_right.png",
                 "menu/compass_goal_183.png",
                 "menu/compass_goal_186.png",
-                "menu/compass_icon_axe.png",
-                "menu/compass_icon_bed.png",
-                "menu/compass_icon_bow.png",
-                "menu/compass_icon_compass.png",
-                "menu/compass_icon_cup.png",
-                "menu/compass_icon_gem.png",
-                "menu/compass_icon_grass.png",
-                "menu/compass_icon_pot.png",
-                "menu/compass_icon_smp.png",
-                "menu/compass_icon_sword.png",
                 "menu/compass_keystone_detail_left.png",
                 "menu/compass_keystone_detail_right.png",
                 "menu/compass_keystone_featured.png",
@@ -883,7 +873,7 @@ class ThemeAssetContractTest {
                     ),
             )
         const val EXPECTED_ORIGINS_SHA256 =
-            "46f038b28c91cc7fe5bf8a80037bba1510ae001a1a7ea5226edf80510d8fbe4b"
+            "3ee83f6e3071a6bb97b14cc374b813fc7a57efa72ea80467b681e3dd8bffc1b3"
         const val EXPECTED_PROVENANCE_SHA256 =
             "445a79423d26b218a71628f6cb29288d3e0b855a7c9982295eeac6f6bdd7b2ea"
         val NATIVE_SETTINGS_OUTPUTS =

@@ -416,92 +416,119 @@
     },
     {
       "type": "bitmap",
-      "file": "grounds:font/menu/compass_icon_compass.png",
-      "ascent": 7,
-      "height": 18,
+      "file": "minecraft:item/nether_star.png",
+      "ascent": 8,
+      "height": 16,
       "chars": [
         "\ue090"
       ]
     },
     {
       "type": "bitmap",
-      "file": "grounds:font/menu/compass_icon_grass.png",
+      "file": "minecraft:item/golden_helmet.png",
       "ascent": 7,
-      "height": 18,
+      "height": 16,
       "chars": [
         "\ue091"
       ]
     },
     {
       "type": "bitmap",
-      "file": "grounds:font/menu/compass_icon_cup.png",
-      "ascent": 7,
-      "height": 18,
-      "chars": [
-        "\ue092"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "grounds:font/menu/compass_icon_bed.png",
-      "ascent": 7,
-      "height": 18,
+      "file": "minecraft:block/red_wool.png",
+      "ascent": 6,
+      "height": 16,
       "chars": [
         "\ue0a0"
       ]
     },
     {
       "type": "bitmap",
-      "file": "grounds:font/menu/compass_icon_sword.png",
-      "ascent": 7,
-      "height": 18,
+      "file": "minecraft:item/diamond_sword.png",
+      "ascent": 6,
+      "height": 16,
       "chars": [
         "\ue0a1"
       ]
     },
     {
       "type": "bitmap",
-      "file": "grounds:font/menu/compass_icon_gem.png",
-      "ascent": 7,
-      "height": 18,
+      "file": "minecraft:item/golden_apple.png",
+      "ascent": 6,
+      "height": 16,
       "chars": [
         "\ue0a2"
       ]
     },
     {
       "type": "bitmap",
-      "file": "grounds:font/menu/compass_icon_pot.png",
-      "ascent": 7,
-      "height": 18,
+      "file": "minecraft:item/splash_potion.png",
+      "ascent": 6,
+      "height": 16,
       "chars": [
         "\ue0a3"
       ]
     },
     {
       "type": "bitmap",
-      "file": "grounds:font/menu/compass_icon_axe.png",
-      "ascent": 7,
-      "height": 18,
+      "file": "minecraft:item/diamond_axe.png",
+      "ascent": 6,
+      "height": 16,
       "chars": [
         "\ue0a4"
       ]
     },
     {
       "type": "bitmap",
-      "file": "grounds:font/menu/compass_icon_smp.png",
-      "ascent": 7,
-      "height": 18,
+      "file": "minecraft:item/totem_of_undying.png",
+      "ascent": 6,
+      "height": 16,
       "chars": [
         "\ue0a5"
       ]
     },
     {
       "type": "bitmap",
-      "file": "grounds:font/menu/compass_icon_bow.png",
-      "ascent": 7,
-      "height": 18,
+      "file": "minecraft:item/bow.png",
+      "ascent": 6,
+      "height": 16,
       "chars": [
         "\ue0a6"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/mace.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0a7"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/netherite_sword.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0a8"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/iron_sword.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0a9"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/potion_overlay.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0aa"
       ]
     },
     {

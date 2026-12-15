@@ -70,68 +70,23 @@ for index, mode in enumerate(("fallback", "bedwars", "duel", "getdown", "keyston
 for i, color in enumerate(("#ffce39", "#753e98")):
     badge = Image.new("RGB", (122, 15), color)
     ImageDraw.Draw(badge).rectangle((0, 0, 121, 14), outline="#30232b")
-    icon = Image.new("RGBA", (13, 13))
-    pen = ImageDraw.Draw(icon)
-    if i == 0:
-        pen.polygon([(6,0),(8,4),(12,4),(9,8),(10,12),(6,10),(2,12),(3,8),(0,4),(4,4)],
-                    "#ffed78", "#453213")
-    else:
-        pen.rectangle((0,2,12,6), "#ffba1b", "#452030")
-        pen.rectangle((2,1,10,7), "#ffda37", "#452030")
-        pen.rectangle((5,7,7,10), "#d9982a")
-        pen.rectangle((3,10,9,11), "#ffda37")
-        pen.line((4,2,4,5), "#fff5db")
-    badge.paste(icon, (4,1), icon)
     register(f"badge_{i}", 0xE081+i, badge)
 for i, width in enumerate((183, 186)):
     register(f"goal_{width}", 0xE083+i, Image.new("RGB", (width, 18), "#372f34"))
 
-# Small pixel pictograms. Trim horizontal transparent margins for a known bitmap advance.
-for index, name in enumerate(("compass", "grass", "cup", "bed", "sword", "gem",
-                              "pot", "axe", "smp", "bow")):
-    image = Image.new("RGBA", (18, 18))
-    d = ImageDraw.Draw(image)
-    edge, gold, ice = "#261d24", "#ffd043", "#50ebe6"
-    if name == "compass":
-        d.ellipse((1,1,16,16), "#556583", edge, 2)
-        d.polygon([(5,13),(7,7),(13,4),(10,10)], "#f4f4ed")
-        d.polygon([(5,13),(7,7),(10,10)], "#e24639")
-    elif name in ("grass", "smp"):
-        d.polygon([(1,6),(9,2),(16,6),(16,13),(9,16),(1,13)], "#955a30", edge)
-        d.polygon([(1,6),(9,2),(16,6),(9,10)], "#87cc3c", edge)
-        d.line([(2,7),(9,10),(15,7)], "#4e892b", 2)
-    elif name == "cup":
-        d.rectangle((1,4,16,9), gold, edge)
-        d.rectangle((4,2,13,10), gold, edge)
-        d.rectangle((7,10,10,14), "#da8427", edge)
-        d.rectangle((4,13,13,16), gold, edge)
-        d.line((6,4,6,7), "white", 2)
-    elif name == "bed":
-        d.rectangle((2,8,15,14), "#6a4125", edge)
-        d.polygon([(1,8),(10,3),(16,6),(7,12)], "#eb4237", edge)
-        d.polygon([(8,5),(11,3),(16,6),(13,8)], "#fff3de", edge)
-    elif name in ("sword", "axe"):
-        d.line((2,15,13,4), edge, 5)
-        d.line((2,15,13,4), "#a9713e", 2)
-        if name == "axe":
-            d.polygon([(5,5),(11,1),(16,6),(13,12)], "#abb9c5", edge)
-        else:
-            d.polygon([(5,10),(13,2),(16,1),(15,5),(8,13)], ice, edge)
-            d.line((3,8,9,14), edge, 4)
-            d.line((3,8,9,14), gold, 2)
-    elif name == "gem":
-        d.polygon([(1,7),(5,3),(13,3),(16,7),(9,15)], ice, edge, 2)
-        d.line((5,6,9,5), "white", 2)
-    elif name == "pot":
-        d.rectangle((6,2,11,8), "#eadedb", edge)
-        d.ellipse((2,6,15,16), "#e94062", edge, 2)
-        d.line((5,10,7,9), "white", 2)
-    else:
-        d.arc((1,1,16,16), 270, 90, "#623923", 3)
-        d.line((8,1,8,16), edge)
-        d.line((2,8,16,8), "#936136", 2)
-    image = image.crop(image.getbbox()).resize((18,18), Image.Resampling.NEAREST)
-    register(f"icon_{name}", (0xE090 if index < 3 else 0xE09D)+index, image)
+# Reference the client assets directly. Keep the 16px item grid, including transparent padding.
+def vanilla(code, texture, dy=1):
+    providers.append(dict(type="bitmap", file=f"minecraft:{texture}.png",
+                          ascent=7-dy, height=16, chars=[chr(code)]))
+
+
+vanilla(0xE090, "item/nether_star", -1)
+vanilla(0xE091, "item/golden_helmet", 0)
+vanilla(0xE0A0, "block/red_wool")
+for i, item in enumerate(("diamond_sword", "golden_apple", "splash_potion", "diamond_axe",
+                          "totem_of_undying", "bow", "mace", "netherite_sword", "iron_sword",
+                          "potion_overlay")):
+    vanilla(0xE0A1+i, "item/" + item)
 
 for row in range(40):
     register("fill", 0xE100+row, Image.new("RGB", (189, 9), "#c6c6c6"), row*9)

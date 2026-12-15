@@ -30,6 +30,11 @@ class MenuPackTest {
                     for (provider in font["providers"]) {
                         val code = provider["chars"][0].asString().single().code
                         check(codes.add(code))
+                        if (provider["file"].asString().startsWith("minecraft:")) {
+                            check(code in 0xE090..0xE091 || code in 0xE0A0..0xE0AA)
+                            assertEquals(16, provider["height"].asInt())
+                            continue
+                        }
                         val file = provider["file"].asString().substringAfter(":")
                         val entry = assertNotNull(zip.getEntry("assets/grounds/textures/$file"))
                         val image = zip.getInputStream(entry).use { ImageIO.read(it) }
@@ -38,6 +43,7 @@ class MenuPackTest {
                         if (file.endsWith("_small.png")) assertEquals(54, image.height)
                         check(image.width in 1..255)
                     }
+                    check(codes.containsAll((0xE0A0..0xE0AA).toList()))
                     for ((index, mode) in
                         listOf(
                                 "fallback",
