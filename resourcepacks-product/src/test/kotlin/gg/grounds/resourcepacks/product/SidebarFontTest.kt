@@ -54,6 +54,13 @@ class SidebarFontTest {
         assertTrue((0 until 18).all { bar.getRGB(0, it) == -1 })
         listOf("crown", "coin", "friends").forEach { name ->
             val icon = ImageIO.read(ByteArrayInputStream(textures.getValue("sidebar_$name.png")))
+            val colors =
+                (0 until 30).flatMap { x -> (0 until 30).map { y -> icon.getRGB(x, y) } }.toSet()
+            assertTrue(
+                colors.containsAll(listOf(0, 0xFF302438.toInt(), -1)),
+                "Keep transparent padding, outline and highlight for $name",
+            )
+            assertTrue(colors.size >= 5, "Preserve shading when the sidebar applies its accent")
             assertEquals(30, icon.width)
             assertEquals(30, icon.height)
             assertTrue((0 until 30).any { y -> icon.getRGB(29, y) ushr 24 != 0 })
