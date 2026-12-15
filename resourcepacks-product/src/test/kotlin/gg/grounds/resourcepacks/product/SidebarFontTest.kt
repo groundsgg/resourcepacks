@@ -8,6 +8,19 @@ import kotlin.test.assertTrue
 
 class SidebarFontTest {
     @Test
+    fun `friends use the settings social artwork at the existing sidebar size`() {
+        val providers =
+            tools.jackson.databind.json.JsonMapper.builder()
+                .build()
+                .readTree(SidebarFont.json())
+                .get("providers")
+        val friends = providers.single { it.get("chars")?.get(0)?.asString() == "\uE305" }
+        assertEquals("grounds:font/menu/v4_current_icon_social.png", friends.get("file").asString())
+        assertEquals(10, friends.get("height").asInt())
+        assertEquals(4, friends.get("ascent").asInt())
+    }
+
+    @Test
     fun `fine opaque detail contributes its full area instead of selected samples`() {
         val source =
             java.awt.image.BufferedImage(648, 126, java.awt.image.BufferedImage.TYPE_INT_ARGB)
@@ -52,7 +65,7 @@ class SidebarFontTest {
         assertEquals(1, bar.width)
         assertEquals(18, bar.height)
         assertTrue((0 until 18).all { bar.getRGB(0, it) == -1 })
-        listOf("crown", "coin", "friends").forEach { name ->
+        listOf("crown", "coin").forEach { name ->
             val icon = ImageIO.read(ByteArrayInputStream(textures.getValue("sidebar_$name.png")))
             val colors =
                 (0 until 30).flatMap { x -> (0 until 30).map { y -> icon.getRGB(x, y) } }.toSet()
