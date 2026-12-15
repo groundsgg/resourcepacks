@@ -287,7 +287,7 @@ internal object ProductGraph {
         return PackContribution(
             id,
             supportedFormats,
-            entries + sprites + MenuPack.entries(),
+            entries + sprites + MenuPack.entries() + CompassOutline.entries(),
             vanillaClaims + MenuPack.vanillaClaims,
             provides,
             requires,
@@ -398,7 +398,10 @@ internal object ProductGraph {
                 if (entry.path.value == "assets/minecraft/shaders/core/text.vsh") {
                     val shader =
                         entry.source.openStream().use { it.reader(Charsets.UTF_8).readText() }
-                    PackEntry.text(entry.path.value, SidebarHeadShader.extend(shader))
+                    PackEntry.text(
+                        entry.path.value,
+                        CompassOutline.extend(SidebarHeadShader.extend(shader)),
+                    )
                 } else entry
             } +
                 PackEntry.text("assets/grounds/font/sidebar.json", SidebarFont.json()) +
