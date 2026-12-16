@@ -443,8 +443,17 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:gui/sprites/icon/search.png",
+      "ascent": 0,
+      "height": 12,
+      "chars": [
+        "\ue093"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:block/red_wool.png",
-      "ascent": 8,
+      "ascent": 6,
       "height": 16,
       "chars": [
         "\ue0a0"
@@ -453,7 +462,7 @@
     {
       "type": "bitmap",
       "file": "minecraft:item/diamond_sword.png",
-      "ascent": 8,
+      "ascent": 6,
       "height": 16,
       "chars": [
         "\ue0a1"
@@ -462,7 +471,7 @@
     {
       "type": "bitmap",
       "file": "minecraft:item/golden_apple.png",
-      "ascent": 8,
+      "ascent": 6,
       "height": 16,
       "chars": [
         "\ue0a2"
@@ -471,7 +480,7 @@
     {
       "type": "bitmap",
       "file": "minecraft:item/splash_potion.png",
-      "ascent": 9,
+      "ascent": 6,
       "height": 16,
       "chars": [
         "\ue0a3"
@@ -480,7 +489,7 @@
     {
       "type": "bitmap",
       "file": "minecraft:item/diamond_axe.png",
-      "ascent": 8,
+      "ascent": 6,
       "height": 16,
       "chars": [
         "\ue0a4"
@@ -489,7 +498,7 @@
     {
       "type": "bitmap",
       "file": "minecraft:item/totem_of_undying.png",
-      "ascent": 9,
+      "ascent": 6,
       "height": 16,
       "chars": [
         "\ue0a5"
@@ -498,7 +507,7 @@
     {
       "type": "bitmap",
       "file": "minecraft:item/bow.png",
-      "ascent": 9,
+      "ascent": 6,
       "height": 16,
       "chars": [
         "\ue0a6"
@@ -507,7 +516,7 @@
     {
       "type": "bitmap",
       "file": "minecraft:item/mace.png",
-      "ascent": 8,
+      "ascent": 6,
       "height": 16,
       "chars": [
         "\ue0a7"
@@ -516,7 +525,7 @@
     {
       "type": "bitmap",
       "file": "minecraft:item/netherite_sword.png",
-      "ascent": 8,
+      "ascent": 6,
       "height": 16,
       "chars": [
         "\ue0a8"
@@ -525,7 +534,7 @@
     {
       "type": "bitmap",
       "file": "minecraft:item/iron_sword.png",
-      "ascent": 8,
+      "ascent": 6,
       "height": 16,
       "chars": [
         "\ue0a9"
@@ -534,7 +543,7 @@
     {
       "type": "bitmap",
       "file": "minecraft:item/potion_overlay.png",
-      "ascent": 9,
+      "ascent": 6,
       "height": 16,
       "chars": [
         "\ue0aa"
@@ -543,7 +552,7 @@
     {
       "type": "bitmap",
       "file": "minecraft:item/feather.png",
-      "ascent": 9,
+      "ascent": 6,
       "height": 16,
       "chars": [
         "\ue0b0"
@@ -552,7 +561,7 @@
     {
       "type": "bitmap",
       "file": "minecraft:item/brick.png",
-      "ascent": 8,
+      "ascent": 6,
       "height": 16,
       "chars": [
         "\ue0b1"
@@ -561,7 +570,7 @@
     {
       "type": "bitmap",
       "file": "minecraft:item/compass_16.png",
-      "ascent": 8,
+      "ascent": 6,
       "height": 16,
       "chars": [
         "\ue0b2"

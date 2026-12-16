@@ -75,9 +75,8 @@ for i, width in enumerate((183, 186)):
     register(f"goal_{width}", 0xE083+i, Image.new("RGB", (width, 18), "#372f34"))
 
 # Reference the client assets directly. Keep the 16px item grid, including transparent padding.
-# The card face is 31px high, although its hit region occupies four 9px lines.
-# Center the visible texels on y=15.5 relative to the second line (y=9).
-def vanilla(code, texture, dy=-1, height=16):
+# The second line starts at y=9. Center 16px items at y=18 on the 36px panorama.
+def vanilla(code, texture, dy=1, height=16):
     providers.append(dict(type="bitmap", file=f"minecraft:{texture}.png",
                           ascent=7-dy, height=height, chars=[chr(code)]))
 
@@ -85,18 +84,17 @@ def vanilla(code, texture, dy=-1, height=16):
 vanilla(0xE090, "item/nether_star", -1)
 vanilla(0xE091, "item/golden_helmet", 0)
 vanilla(0xE092, "gui/sprites/icon/search", dy=3, height=12)
+vanilla(0xE093, "gui/sprites/icon/search", dy=7, height=12)
 vanilla(0xE0A0, "block/red_wool")
 for i, item in enumerate(("diamond_sword", "golden_apple", "splash_potion", "diamond_axe",
                           "totem_of_undying", "bow", "mace", "netherite_sword", "iron_sword",
                           "potion_overlay")):
-    # These shapes have half a pixel more transparent space above than below.
-    lower = item in ("splash_potion", "potion_overlay", "totem_of_undying", "bow")
-    vanilla(0xE0A1+i, "item/" + item, -2 if lower else -1)
+    vanilla(0xE0A1+i, "item/" + item)
 
-vanilla(0xE0B0, "item/feather", -2)
+vanilla(0xE0B0, "item/feather")
 vanilla(0xE0B1, "item/brick")
 vanilla(0xE0B2, "item/compass_16")
-vanilla(0xE0B3, "item/barrier")
+vanilla(0xE0B3, "item/barrier", -1)
 
 # Compact selection art. Keep the live Vanilla items on the unobstructed panorama.
 def choice_image(mode, width, focus):

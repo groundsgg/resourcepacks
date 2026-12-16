@@ -30,13 +30,13 @@ class MenuPackTest {
                     for (provider in font["providers"]) {
                         val code = provider["chars"][0].asString().single().code
                         check(codes.add(code))
-                        if (code == 0xE092) {
+                        if (code == 0xE092 || code == 0xE093) {
                             assertEquals(
                                 "minecraft:gui/sprites/icon/search.png",
                                 provider["file"].asString(),
                             )
                             assertEquals(12, provider["height"].asInt())
-                            assertEquals(4, provider["ascent"].asInt())
+                            assertEquals(if (code == 0xE092) 4 else 0, provider["ascent"].asInt())
                             continue
                         }
                         if (provider["file"].asString().startsWith("minecraft:")) {
@@ -54,14 +54,13 @@ class MenuPackTest {
                                     provider["file"].asString(),
                                 )
                                 assertEquals(
-                                    if (code == 0xE0B0) 9 else 8,
+                                    if (code == 0xE0B3) 8 else 6,
                                     provider["ascent"].asInt(),
                                 )
                             }
                             assertEquals(16, provider["height"].asInt())
                             if (code in 0xE0A0..0xE0AA) {
-                                val lower = code in setOf(0xE0A3, 0xE0A5, 0xE0A6, 0xE0AA)
-                                assertEquals(if (lower) 9 else 8, provider["ascent"].asInt())
+                                assertEquals(6, provider["ascent"].asInt())
                             }
                             continue
                         }
@@ -92,7 +91,7 @@ class MenuPackTest {
                         check(image.width in 1..255)
                     }
                     check(codes.containsAll((0xE200..0xE209).toList() + (0xE210..0xE219).toList()))
-                    check(0xE092 in codes)
+                    check(0xE092 in codes && 0xE093 in codes)
                     check(codes.containsAll((0xE0B0..0xE0B3).toList()))
                     check(codes.containsAll((0xE150..0xE157).toList()))
                     check(codes.containsAll((0xE140..0xE14A).toList()))
