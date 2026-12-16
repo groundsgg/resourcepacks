@@ -1,0 +1,1399 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fallback_small.png",
+      "ascent": 7,
+      "height": 54,
+      "chars": [
+        "\ue000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fallback_featured.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue001"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fallback_wide_left.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue002"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fallback_wide_right.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue003"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fallback_detail_left.png",
+      "ascent": 7,
+      "height": 72,
+      "chars": [
+        "\ue004"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fallback_detail_right.png",
+      "ascent": 7,
+      "height": 72,
+      "chars": [
+        "\ue005"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_bedwars_small.png",
+      "ascent": 7,
+      "height": 54,
+      "chars": [
+        "\ue010"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_bedwars_featured.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue011"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_bedwars_wide_left.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue012"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_bedwars_wide_right.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue013"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_bedwars_detail_left.png",
+      "ascent": 7,
+      "height": 72,
+      "chars": [
+        "\ue014"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_bedwars_detail_right.png",
+      "ascent": 7,
+      "height": 72,
+      "chars": [
+        "\ue015"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_duel_small.png",
+      "ascent": 7,
+      "height": 54,
+      "chars": [
+        "\ue020"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_duel_featured.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue021"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_duel_wide_left.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue022"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_duel_wide_right.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue023"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_duel_detail_left.png",
+      "ascent": 7,
+      "height": 72,
+      "chars": [
+        "\ue024"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_duel_detail_right.png",
+      "ascent": 7,
+      "height": 72,
+      "chars": [
+        "\ue025"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_getdown_small.png",
+      "ascent": 7,
+      "height": 54,
+      "chars": [
+        "\ue030"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_getdown_featured.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue031"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_getdown_wide_left.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue032"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_getdown_wide_right.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue033"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_getdown_detail_left.png",
+      "ascent": 7,
+      "height": 72,
+      "chars": [
+        "\ue034"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_getdown_detail_right.png",
+      "ascent": 7,
+      "height": 72,
+      "chars": [
+        "\ue035"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_keystone_small.png",
+      "ascent": 7,
+      "height": 54,
+      "chars": [
+        "\ue040"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_keystone_featured.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue041"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_keystone_wide_left.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue042"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_keystone_wide_right.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue043"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_keystone_detail_left.png",
+      "ascent": 7,
+      "height": 72,
+      "chars": [
+        "\ue044"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_keystone_detail_right.png",
+      "ascent": 7,
+      "height": 72,
+      "chars": [
+        "\ue045"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_survivalgames_small.png",
+      "ascent": 7,
+      "height": 54,
+      "chars": [
+        "\ue050"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_survivalgames_featured.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue051"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_survivalgames_wide_left.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue052"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_survivalgames_wide_right.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue053"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_survivalgames_detail_left.png",
+      "ascent": 7,
+      "height": 72,
+      "chars": [
+        "\ue054"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_survivalgames_detail_right.png",
+      "ascent": 7,
+      "height": 72,
+      "chars": [
+        "\ue055"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_battlegrounds_small.png",
+      "ascent": 7,
+      "height": 54,
+      "chars": [
+        "\ue060"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_battlegrounds_featured.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue061"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_battlegrounds_wide_left.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue062"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_battlegrounds_wide_right.png",
+      "ascent": 7,
+      "height": 117,
+      "chars": [
+        "\ue063"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_battlegrounds_detail_left.png",
+      "ascent": 7,
+      "height": 72,
+      "chars": [
+        "\ue064"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_battlegrounds_detail_right.png",
+      "ascent": 7,
+      "height": 72,
+      "chars": [
+        "\ue065"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_badge_0.png",
+      "ascent": 7,
+      "height": 15,
+      "chars": [
+        "\ue081"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_badge_1.png",
+      "ascent": 7,
+      "height": 15,
+      "chars": [
+        "\ue082"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_goal_183.png",
+      "ascent": 7,
+      "height": 18,
+      "chars": [
+        "\ue083"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_goal_186.png",
+      "ascent": 7,
+      "height": 18,
+      "chars": [
+        "\ue084"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/nether_star.png",
+      "ascent": 8,
+      "height": 16,
+      "chars": [
+        "\ue090"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/golden_helmet.png",
+      "ascent": 7,
+      "height": 16,
+      "chars": [
+        "\ue091"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/sprites/icon/search.png",
+      "ascent": 4,
+      "height": 12,
+      "chars": [
+        "\ue092"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/sprites/icon/search.png",
+      "ascent": 0,
+      "height": 12,
+      "chars": [
+        "\ue093"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:block/red_wool.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0a0"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/diamond_sword.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0a1"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/golden_apple.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0a2"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/splash_potion.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0a3"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/diamond_axe.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0a4"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/totem_of_undying.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0a5"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/bow.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0a6"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/mace.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0a7"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/netherite_sword.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0a8"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/iron_sword.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0a9"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/potion_overlay.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0aa"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/feather.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0b0"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/brick.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0b1"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/compass_16.png",
+      "ascent": 6,
+      "height": 16,
+      "chars": [
+        "\ue0b2"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/barrier.png",
+      "ascent": 8,
+      "height": 16,
+      "chars": [
+        "\ue0b3"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_kit_0.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue200"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_kit_1.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue201"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_kit_2.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue202"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_kit_3.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue203"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_kit_4.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue204"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_kit_5.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue205"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_kit_6.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue206"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_kit_7.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue207"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_kit_8.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue208"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_kit_long.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue209"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_choice_duel_0.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue210"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_choice_duel_1.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue211"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_choice_bedwars_0.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue212"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_choice_bedwars_1.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue213"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_choice_getdown_0.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue214"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_choice_getdown_1.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue215"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_choice_keystone_0.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue216"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_choice_keystone_1.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue217"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_choice_survivalgames_0.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue218"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_choice_survivalgames_1.png",
+      "ascent": 7,
+      "height": 36,
+      "chars": [
+        "\ue219"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": 7,
+      "height": 9,
+      "chars": [
+        "\ue100"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -2,
+      "height": 9,
+      "chars": [
+        "\ue101"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -11,
+      "height": 9,
+      "chars": [
+        "\ue102"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -20,
+      "height": 9,
+      "chars": [
+        "\ue103"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -29,
+      "height": 9,
+      "chars": [
+        "\ue104"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -38,
+      "height": 9,
+      "chars": [
+        "\ue105"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -47,
+      "height": 9,
+      "chars": [
+        "\ue106"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -56,
+      "height": 9,
+      "chars": [
+        "\ue107"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -65,
+      "height": 9,
+      "chars": [
+        "\ue108"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -74,
+      "height": 9,
+      "chars": [
+        "\ue109"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -83,
+      "height": 9,
+      "chars": [
+        "\ue10a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -92,
+      "height": 9,
+      "chars": [
+        "\ue10b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -101,
+      "height": 9,
+      "chars": [
+        "\ue10c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -110,
+      "height": 9,
+      "chars": [
+        "\ue10d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -119,
+      "height": 9,
+      "chars": [
+        "\ue10e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -128,
+      "height": 9,
+      "chars": [
+        "\ue10f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -137,
+      "height": 9,
+      "chars": [
+        "\ue110"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -146,
+      "height": 9,
+      "chars": [
+        "\ue111"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -155,
+      "height": 9,
+      "chars": [
+        "\ue112"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -164,
+      "height": 9,
+      "chars": [
+        "\ue113"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -173,
+      "height": 9,
+      "chars": [
+        "\ue114"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -182,
+      "height": 9,
+      "chars": [
+        "\ue115"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -191,
+      "height": 9,
+      "chars": [
+        "\ue116"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -200,
+      "height": 9,
+      "chars": [
+        "\ue117"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -209,
+      "height": 9,
+      "chars": [
+        "\ue118"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -218,
+      "height": 9,
+      "chars": [
+        "\ue119"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -227,
+      "height": 9,
+      "chars": [
+        "\ue11a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -236,
+      "height": 9,
+      "chars": [
+        "\ue11b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -245,
+      "height": 9,
+      "chars": [
+        "\ue11c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -254,
+      "height": 9,
+      "chars": [
+        "\ue11d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -263,
+      "height": 9,
+      "chars": [
+        "\ue11e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -272,
+      "height": 9,
+      "chars": [
+        "\ue11f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -281,
+      "height": 9,
+      "chars": [
+        "\ue120"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -290,
+      "height": 9,
+      "chars": [
+        "\ue121"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -299,
+      "height": 9,
+      "chars": [
+        "\ue122"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -308,
+      "height": 9,
+      "chars": [
+        "\ue123"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -317,
+      "height": 9,
+      "chars": [
+        "\ue124"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -326,
+      "height": 9,
+      "chars": [
+        "\ue125"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -335,
+      "height": 9,
+      "chars": [
+        "\ue126"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -344,
+      "height": 9,
+      "chars": [
+        "\ue127"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_left.png",
+      "ascent": -2,
+      "height": 9,
+      "chars": [
+        "\ue130"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_right.png",
+      "ascent": -2,
+      "height": 9,
+      "chars": [
+        "\ue131"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_left.png",
+      "ascent": -11,
+      "height": 9,
+      "chars": [
+        "\ue132"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_right.png",
+      "ascent": -11,
+      "height": 9,
+      "chars": [
+        "\ue133"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_left.png",
+      "ascent": -20,
+      "height": 9,
+      "chars": [
+        "\ue134"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_right.png",
+      "ascent": -20,
+      "height": 9,
+      "chars": [
+        "\ue135"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_left.png",
+      "ascent": -29,
+      "height": 9,
+      "chars": [
+        "\ue136"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_right.png",
+      "ascent": -29,
+      "height": 9,
+      "chars": [
+        "\ue137"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_inventory_bottom_left.png",
+      "ascent": -33,
+      "height": 9,
+      "chars": [
+        "\ue138"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_bottom.png",
+      "ascent": -33,
+      "height": 9,
+      "chars": [
+        "\ue139"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_inventory_bottom_right.png",
+      "ascent": -33,
+      "height": 9,
+      "chars": [
+        "\ue13a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_left.png",
+      "ascent": -38,
+      "height": 9,
+      "chars": [
+        "\ue140"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_right.png",
+      "ascent": -38,
+      "height": 9,
+      "chars": [
+        "\ue141"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_left.png",
+      "ascent": -47,
+      "height": 9,
+      "chars": [
+        "\ue142"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_right.png",
+      "ascent": -47,
+      "height": 9,
+      "chars": [
+        "\ue143"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_left.png",
+      "ascent": -56,
+      "height": 9,
+      "chars": [
+        "\ue144"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_right.png",
+      "ascent": -56,
+      "height": 9,
+      "chars": [
+        "\ue145"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_left.png",
+      "ascent": -65,
+      "height": 9,
+      "chars": [
+        "\ue146"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_right.png",
+      "ascent": -65,
+      "height": 9,
+      "chars": [
+        "\ue147"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_inventory_bottom_left.png",
+      "ascent": -69,
+      "height": 9,
+      "chars": [
+        "\ue148"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_bottom.png",
+      "ascent": -69,
+      "height": 9,
+      "chars": [
+        "\ue149"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_inventory_bottom_right.png",
+      "ascent": -69,
+      "height": 9,
+      "chars": [
+        "\ue14a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_left.png",
+      "ascent": -157,
+      "height": 9,
+      "chars": [
+        "\ue150"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_right.png",
+      "ascent": -157,
+      "height": 9,
+      "chars": [
+        "\ue151"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_inventory_bottom_left.png",
+      "ascent": -166,
+      "height": 9,
+      "chars": [
+        "\ue152"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_bottom.png",
+      "ascent": -166,
+      "height": 9,
+      "chars": [
+        "\ue153"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_inventory_bottom_right.png",
+      "ascent": -166,
+      "height": 9,
+      "chars": [
+        "\ue154"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_frame_fill_tall.png",
+      "ascent": 13,
+      "height": 27,
+      "chars": [
+        "\ue155"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_material_language.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        "\ue156"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -157,
+      "height": 9,
+      "chars": [
+        "\ue157"
+      ]
+    }
+  ]
+}

@@ -21,6 +21,111 @@ class MenuPackTest {
                         built.single { it.pack.role == PackRole.PLATFORM }.scratchFile
                     )
                 ZipFile(zipPath.toFile()).use { zip ->
+                    val font =
+                        zip.getInputStream(
+                                assertNotNull(zip.getEntry("assets/grounds/font/menu/compass.json"))
+                            )
+                            .use { tools.jackson.databind.ObjectMapper().readTree(it) }
+                    val codes = mutableSetOf<Int>()
+                    for (provider in font["providers"]) {
+                        val code = provider["chars"][0].asString().single().code
+                        check(codes.add(code))
+                        if (code == 0xE092 || code == 0xE093) {
+                            assertEquals(
+                                "minecraft:gui/sprites/icon/search.png",
+                                provider["file"].asString(),
+                            )
+                            assertEquals(12, provider["height"].asInt())
+                            assertEquals(if (code == 0xE092) 4 else 0, provider["ascent"].asInt())
+                            continue
+                        }
+                        if (provider["file"].asString().startsWith("minecraft:")) {
+                            check(
+                                code in 0xE090..0xE091 ||
+                                    code in 0xE0A0..0xE0AA ||
+                                    code in 0xE0B0..0xE0B3
+                            )
+                            if (code in 0xE0B0..0xE0B3) {
+                                val item =
+                                    listOf("feather", "brick", "compass_16", "barrier")[
+                                        code - 0xE0B0]
+                                assertEquals(
+                                    "minecraft:item/$item.png",
+                                    provider["file"].asString(),
+                                )
+                                assertEquals(
+                                    if (code == 0xE0B3) 8 else 6,
+                                    provider["ascent"].asInt(),
+                                )
+                            }
+                            assertEquals(16, provider["height"].asInt())
+                            if (code in 0xE0A0..0xE0AA) {
+                                assertEquals(6, provider["ascent"].asInt())
+                            }
+                            continue
+                        }
+                        if (code in 0xE140..0xE14A) {
+                            val offset = if (code < 0xE148) 45 + 9 * ((code - 0xE140) / 2) else 76
+                            assertEquals(7 - offset, provider["ascent"].asInt())
+                        }
+                        if (code in 0xE150..0xE157) {
+                            val y =
+                                when (code) {
+                                    in 0xE152..0xE154 -> 67 + 119 - 13
+                                    0xE155 -> -6
+                                    0xE156 -> -5
+                                    else -> 67 + 110 - 13
+                                }
+                            assertEquals(7 - y, provider["ascent"].asInt())
+                        }
+                        if (code in 0xE130..0xE13A) {
+                            val offset = if (code < 0xE138) 9 * (1 + (code - 0xE130) / 2) else 40
+                            assertEquals(7 - offset, provider["ascent"].asInt())
+                        }
+                        val file = provider["file"].asString().substringAfter(":")
+                        val entry = assertNotNull(zip.getEntry("assets/grounds/textures/$file"))
+                        val image = zip.getInputStream(entry).use { ImageIO.read(it) }
+                        assertEquals(provider["height"].asInt(), image.height)
+                        if (file.endsWith("_featured.png")) assertEquals(117, image.height)
+                        if (file.endsWith("_small.png")) assertEquals(54, image.height)
+                        check(image.width in 1..255)
+                    }
+                    check(codes.containsAll((0xE200..0xE209).toList() + (0xE210..0xE219).toList()))
+                    check(0xE092 in codes && 0xE093 in codes)
+                    check(codes.containsAll((0xE0B0..0xE0B3).toList()))
+                    check(codes.containsAll((0xE150..0xE157).toList()))
+                    check(codes.containsAll((0xE140..0xE14A).toList()))
+                    check(codes.containsAll((0xE130..0xE13A).toList()))
+                    check(codes.containsAll((0xE0A0..0xE0AA).toList()))
+                    for ((index, mode) in
+                        listOf(
+                                "fallback",
+                                "bedwars",
+                                "duel",
+                                "getdown",
+                                "keystone",
+                                "survivalgames",
+                                "battlegrounds",
+                            )
+                            .withIndex()) {
+                        for ((offset, part) in
+                            listOf(
+                                    "small",
+                                    "featured",
+                                    "wide_left",
+                                    "wide_right",
+                                    "detail_left",
+                                    "detail_right",
+                                )
+                                .withIndex()) {
+                            assertNotNull(
+                                zip.getEntry(
+                                    "assets/grounds/textures/font/menu/compass_${mode}_$part.png"
+                                )
+                            )
+                            check(0xE000 + index * 16 + offset in codes)
+                        }
+                    }
                     listOf(
                             "assets/grounds/textures/font/menu/v4_inventory_bottom_left.png",
                             "assets/grounds/textures/font/menu/v4_inventory_bottom_right.png",
@@ -71,7 +176,44 @@ class MenuPackTest {
                         assertEquals(digest, actual, path)
                     }
                     assertEquals(MENU_SPRITE_PIXELS_SHA256, spritePixelSha256(zip))
-                    assertNotNull(zip.getEntry("assets/minecraft/shaders/core/text.vsh"))
+                    val shader =
+                        zip.getInputStream(
+                                assertNotNull(
+                                    zip.getEntry("assets/minecraft/shaders/core/text.vsh")
+                                )
+                            )
+                            .bufferedReader()
+                            .use { it.readText() }
+                    check(
+                        "GameTime * 1000.0" in shader &&
+                            "#include <minecraft:globals.glsl>" in shader
+                    )
+                    // A single invalid bitmap rejects the whole font, including the hover markers.
+                    val outline =
+                        zip.getInputStream(
+                                assertNotNull(zip.getEntry("assets/grounds/font/menu/outline.json"))
+                            )
+                            .use { tools.jackson.databind.ObjectMapper().readTree(it) }
+                    val markers = mutableSetOf<Int>()
+                    for (provider in outline["providers"]) {
+                        val chars = provider["chars"][0].asString()
+                        check(provider["ascent"].asInt() <= provider["height"].asInt()) {
+                            "Invalid bitmap ascent for " + provider["file"].asString()
+                        }
+                        chars.forEach { check(markers.add(it.code)) }
+                    }
+                    assertEquals((0xE000..0xE00B).toSet(), markers)
+                    val dots =
+                        zip.getInputStream(
+                                assertNotNull(
+                                    zip.getEntry("assets/grounds/textures/font/menu/queue_dots.png")
+                                )
+                            )
+                            .use { ImageIO.read(it) }
+                    for (x in 0..11) for (y in 0..3) assertEquals(
+                        0xfffdfb48.toInt() + x / 4,
+                        dots.getRGB(x, y),
+                    )
                 }
             } finally {
                 scratch.close()
