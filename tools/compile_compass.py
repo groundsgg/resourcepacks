@@ -106,6 +106,15 @@ for i, name in enumerate(("inventory_bottom_left", "compact_frame_bottom", "inve
     providers.append(dict(type="bitmap", file=f"grounds:font/menu/v4_{name}.png",
                           ascent=7-40, height=9, chars=[chr(0xE138+i)]))
 
+# Extend the sides below the input and close the frame below both native buttons.
+for i, dy in enumerate((45, 54, 63, 72)):
+    for side, name in enumerate(("left", "right")):
+        providers.append(dict(type="bitmap", file=f"grounds:font/menu/v4_compact_frame_{name}.png",
+                              ascent=7-dy, height=9, chars=[chr(0xE140+2*i+side)]))
+for i, name in enumerate(("inventory_bottom_left", "compact_frame_bottom", "inventory_bottom_right")):
+    providers.append(dict(type="bitmap", file=f"grounds:font/menu/v4_{name}.png",
+                          ascent=7-76, height=9, chars=[chr(0xE148+i)]))
+
 # Keep the featured name in Vanilla's native shapes at double pixel size.
 ascii_font = json.loads(font.with_name("concept_header_0.json").read_text())
 title = next(provider for provider in ascii_font["providers"] if provider.get("file") == "minecraft:font/ascii.png")

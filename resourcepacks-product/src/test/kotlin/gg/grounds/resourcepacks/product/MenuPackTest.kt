@@ -48,6 +48,10 @@ class MenuPackTest {
                             }
                             continue
                         }
+                        if (code in 0xE140..0xE14A) {
+                            val offset = if (code < 0xE148) 45 + 9 * ((code - 0xE140) / 2) else 76
+                            assertEquals(7 - offset, provider["ascent"].asInt())
+                        }
                         if (code in 0xE130..0xE13A) {
                             val offset = if (code < 0xE138) 9 * (1 + (code - 0xE130) / 2) else 40
                             assertEquals(7 - offset, provider["ascent"].asInt())
@@ -61,6 +65,7 @@ class MenuPackTest {
                         check(image.width in 1..255)
                     }
                     check(0xE092 in codes)
+                    check(codes.containsAll((0xE140..0xE14A).toList()))
                     check(codes.containsAll((0xE130..0xE13A).toList()))
                     check(codes.containsAll((0xE0A0..0xE0AA).toList()))
                     for ((index, mode) in

@@ -43,7 +43,7 @@ internal object MenuPack {
     private val FILES: Map<String, Pair<Long, String>> =
         linkedMapOf(
             "assets/grounds/font/menu/compass.json" to
-                (19686L to "9ef068143b1cc6a56714e03ef08c59ec0091e1a5015dbea88f361e33863a347c"),
+                (21679L to "58edd0c43c5522d717e135feae72b5ebc63c00d1be91673d52d714189244d5d6"),
             "assets/grounds/font/menu/compass_title.json" to
                 (1421L to "3fcb07c3282fa1a5378fc6396669185668c766722009ef760183e373c5174886"),
             "assets/grounds/font/menu/selector.json" to
