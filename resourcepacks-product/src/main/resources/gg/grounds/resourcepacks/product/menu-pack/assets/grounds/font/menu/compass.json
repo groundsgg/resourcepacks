@@ -1097,6 +1097,78 @@
       "chars": [
         "\ue14a"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_left.png",
+      "ascent": -157,
+      "height": 9,
+      "chars": [
+        "\ue150"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_right.png",
+      "ascent": -157,
+      "height": 9,
+      "chars": [
+        "\ue151"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_inventory_bottom_left.png",
+      "ascent": -166,
+      "height": 9,
+      "chars": [
+        "\ue152"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_compact_frame_bottom.png",
+      "ascent": -166,
+      "height": 9,
+      "chars": [
+        "\ue153"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_inventory_bottom_right.png",
+      "ascent": -166,
+      "height": 9,
+      "chars": [
+        "\ue154"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_frame_fill_tall.png",
+      "ascent": 13,
+      "height": 27,
+      "chars": [
+        "\ue155"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/v4_material_language.png",
+      "ascent": 13,
+      "height": 18,
+      "chars": [
+        "\ue156"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "grounds:font/menu/compass_fill.png",
+      "ascent": -157,
+      "height": 9,
+      "chars": [
+        "\ue157"
+      ]
     }
   ]
 }

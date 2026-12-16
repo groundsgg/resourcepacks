@@ -115,6 +115,22 @@ for i, name in enumerate(("inventory_bottom_left", "compact_frame_bottom", "inve
     providers.append(dict(type="bitmap", file=f"grounds:font/menu/v4_{name}.png",
                           ascent=7-76, height=9, chars=[chr(0xE148+i)]))
 
+# Header text starts at y=13 and the search body at y=67 in Java 26.3.
+# The separate header can finish the frame beyond the scroll container.
+for code, name, height, dy in (
+    (0xE150, "compact_frame_left", 9, 164),
+    (0xE151, "compact_frame_right", 9, 164),
+    (0xE152, "inventory_bottom_left", 9, 173),
+    (0xE153, "compact_frame_bottom", 9, 173),
+    (0xE154, "inventory_bottom_right", 9, 173),
+    (0xE155, "frame_fill_tall", 27, -6),
+    (0xE156, "material_language", 18, -6),
+):
+    providers.append(dict(type="bitmap", file=f"grounds:font/menu/v4_{name}.png",
+                          ascent=7-dy, height=height, chars=[chr(code)]))
+providers.append(dict(type="bitmap", file="grounds:font/menu/compass_fill.png",
+                      ascent=7-164, height=9, chars=[chr(0xE157)]))
+
 # Keep the featured name in Vanilla's native shapes at double pixel size.
 ascii_font = json.loads(font.with_name("concept_header_0.json").read_text())
 title = next(provider for provider in ascii_font["providers"] if provider.get("file") == "minecraft:font/ascii.png")
