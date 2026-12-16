@@ -93,6 +93,11 @@ for i, item in enumerate(("diamond_sword", "golden_apple", "splash_potion", "dia
     lower = item in ("splash_potion", "potion_overlay", "totem_of_undying", "bow")
     vanilla(0xE0A1+i, "item/" + item, -2 if lower else -1)
 
+vanilla(0xE0B0, "item/feather", -2)
+vanilla(0xE0B1, "item/brick")
+vanilla(0xE0B2, "item/compass_16")
+vanilla(0xE0B3, "item/barrier")
+
 for row in range(40):
     register("fill", 0xE100+row, Image.new("RGB", (189, 9), "#c6c6c6"), row*9)
 

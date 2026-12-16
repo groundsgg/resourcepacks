@@ -542,6 +542,42 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:item/feather.png",
+      "ascent": 9,
+      "height": 16,
+      "chars": [
+        "\ue0b0"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/brick.png",
+      "ascent": 8,
+      "height": 16,
+      "chars": [
+        "\ue0b1"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/compass_16.png",
+      "ascent": 8,
+      "height": 16,
+      "chars": [
+        "\ue0b2"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/barrier.png",
+      "ascent": 8,
+      "height": 16,
+      "chars": [
+        "\ue0b3"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "grounds:font/menu/compass_fill.png",
       "ascent": 7,
       "height": 9,

@@ -40,7 +40,24 @@ class MenuPackTest {
                             continue
                         }
                         if (provider["file"].asString().startsWith("minecraft:")) {
-                            check(code in 0xE090..0xE091 || code in 0xE0A0..0xE0AA)
+                            check(
+                                code in 0xE090..0xE091 ||
+                                    code in 0xE0A0..0xE0AA ||
+                                    code in 0xE0B0..0xE0B3
+                            )
+                            if (code in 0xE0B0..0xE0B3) {
+                                val item =
+                                    listOf("feather", "brick", "compass_16", "barrier")[
+                                        code - 0xE0B0]
+                                assertEquals(
+                                    "minecraft:item/$item.png",
+                                    provider["file"].asString(),
+                                )
+                                assertEquals(
+                                    if (code == 0xE0B0) 9 else 8,
+                                    provider["ascent"].asInt(),
+                                )
+                            }
                             assertEquals(16, provider["height"].asInt())
                             if (code in 0xE0A0..0xE0AA) {
                                 val lower = code in setOf(0xE0A3, 0xE0A5, 0xE0A6, 0xE0AA)
@@ -75,6 +92,7 @@ class MenuPackTest {
                         check(image.width in 1..255)
                     }
                     check(0xE092 in codes)
+                    check(codes.containsAll((0xE0B0..0xE0B3).toList()))
                     check(codes.containsAll((0xE150..0xE157).toList()))
                     check(codes.containsAll((0xE140..0xE14A).toList()))
                     check(codes.containsAll((0xE130..0xE13A).toList()))
