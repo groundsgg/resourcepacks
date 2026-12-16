@@ -96,6 +96,16 @@ for i, item in enumerate(("diamond_sword", "golden_apple", "splash_potion", "dia
 for row in range(40):
     register("fill", 0xE100+row, Image.new("RGB", (189, 9), "#c6c6c6"), row*9)
 
+# Vanilla lays its edit box below the text body. Reuse the frame tiles with
+# offsets from the last text line, leaving the field itself to the client.
+for i, dy in enumerate((9, 18, 27, 36)):
+    for side, name in enumerate(("left", "right")):
+        providers.append(dict(type="bitmap", file=f"grounds:font/menu/v4_compact_frame_{name}.png",
+                              ascent=7-dy, height=9, chars=[chr(0xE130+2*i+side)]))
+for i, name in enumerate(("inventory_bottom_left", "compact_frame_bottom", "inventory_bottom_right")):
+    providers.append(dict(type="bitmap", file=f"grounds:font/menu/v4_{name}.png",
+                          ascent=7-40, height=9, chars=[chr(0xE138+i)]))
+
 # Keep the featured name in Vanilla's native shapes at double pixel size.
 ascii_font = json.loads(font.with_name("concept_header_0.json").read_text())
 title = next(provider for provider in ascii_font["providers"] if provider.get("file") == "minecraft:font/ascii.png")

@@ -48,6 +48,10 @@ class MenuPackTest {
                             }
                             continue
                         }
+                        if (code in 0xE130..0xE13A) {
+                            val offset = if (code < 0xE138) 9 * (1 + (code - 0xE130) / 2) else 40
+                            assertEquals(7 - offset, provider["ascent"].asInt())
+                        }
                         val file = provider["file"].asString().substringAfter(":")
                         val entry = assertNotNull(zip.getEntry("assets/grounds/textures/$file"))
                         val image = zip.getInputStream(entry).use { ImageIO.read(it) }
@@ -57,6 +61,7 @@ class MenuPackTest {
                         check(image.width in 1..255)
                     }
                     check(0xE092 in codes)
+                    check(codes.containsAll((0xE130..0xE13A).toList()))
                     check(codes.containsAll((0xE0A0..0xE0AA).toList()))
                     for ((index, mode) in
                         listOf(
