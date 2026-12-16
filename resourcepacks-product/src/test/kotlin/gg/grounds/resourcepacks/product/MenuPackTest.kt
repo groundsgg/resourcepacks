@@ -73,8 +73,8 @@ class MenuPackTest {
                             val y =
                                 when (code) {
                                     in 0xE152..0xE154 -> 67 + 119 - 13
-                                    0xE155,
-                                    0xE156 -> -6
+                                    0xE155 -> -6
+                                    0xE156 -> -5
                                     else -> 67 + 110 - 13
                                 }
                             assertEquals(7 - y, provider["ascent"].asInt())
@@ -91,6 +91,7 @@ class MenuPackTest {
                         if (file.endsWith("_small.png")) assertEquals(54, image.height)
                         check(image.width in 1..255)
                     }
+                    check(codes.containsAll((0xE200..0xE209).toList() + (0xE210..0xE219).toList()))
                     check(0xE092 in codes)
                     check(codes.containsAll((0xE0B0..0xE0B3).toList()))
                     check(codes.containsAll((0xE150..0xE157).toList()))
@@ -176,7 +177,29 @@ class MenuPackTest {
                         assertEquals(digest, actual, path)
                     }
                     assertEquals(MENU_SPRITE_PIXELS_SHA256, spritePixelSha256(zip))
-                    assertNotNull(zip.getEntry("assets/minecraft/shaders/core/text.vsh"))
+                    val shader =
+                        zip.getInputStream(
+                                assertNotNull(
+                                    zip.getEntry("assets/minecraft/shaders/core/text.vsh")
+                                )
+                            )
+                            .bufferedReader()
+                            .use { it.readText() }
+                    check(
+                        "GameTime * 1000.0" in shader &&
+                            "#include <minecraft:globals.glsl>" in shader
+                    )
+                    val dots =
+                        zip.getInputStream(
+                                assertNotNull(
+                                    zip.getEntry("assets/grounds/textures/font/menu/queue_dots.png")
+                                )
+                            )
+                            .use { ImageIO.read(it) }
+                    for (x in 0..11) for (y in 0..3) assertEquals(
+                        0xfffdfb48.toInt() + x / 4,
+                        dots.getRGB(x, y),
+                    )
                 }
             } finally {
                 scratch.close()

@@ -15,11 +15,19 @@ internal object CompassOutline {
         for (x in 0..31) for (y in 0..3) image.setRGB(x, y, 0xfffdfb40.toInt() + x / 4)
         val bytes = ByteArrayOutputStream()
         check(ImageIO.write(image, "png", bytes))
+        val dots = BufferedImage(12, 4, BufferedImage.TYPE_INT_ARGB)
+        for (x in 0..11) for (y in 0..3) dots.setRGB(x, y, 0xfffdfb48.toInt() + x / 4)
+        val dotBytes = ByteArrayOutputStream()
+        check(ImageIO.write(dots, "png", dotBytes))
         return listOf(
+            PackEntry.bytes(
+                "assets/grounds/textures/font/menu/queue_dots.png",
+                dotBytes.toByteArray(),
+            ),
             PackEntry.bytes("assets/grounds/textures/font/menu/outline.png", bytes.toByteArray()),
             PackEntry.text(
                 "assets/grounds/font/menu/outline.json",
-                """{"providers":[{"type":"bitmap","file":"grounds:font/menu/outline.png","height":1,"ascent":1,"chars":["\ue000\ue001\ue002\ue003\ue004\ue005\ue006\ue007"]}]}""",
+                """{"providers":[{"type":"bitmap","file":"grounds:font/menu/outline.png","height":1,"ascent":1,"chars":["\ue000\ue001\ue002\ue003\ue004\ue005\ue006\ue007"]},{"type":"bitmap","file":"grounds:font/menu/queue_dots.png","height":3,"ascent":4,"chars":["\ue008\ue009\ue00a"]},{"type":"bitmap","file":"grounds:font/menu/v4_material_language.png","height":15,"ascent":7,"chars":["\ue00b"]}]}""",
             ),
         )
     }
@@ -28,12 +36,29 @@ internal object CompassOutline {
 
     fun extend(shader: String): String {
         require(SITE in shader)
-        return shader.replace(SITE, outline + SITE)
+        val projection = "#include <minecraft:projection.glsl>"
+        require(projection in shader)
+        return shader
+            .replace(
+                projection,
+                projection + "\n#ifdef IS_GUI\n#include <minecraft:globals.glsl>\n#endif",
+            )
+            .replace(SITE, outline + SITE)
     }
 
     private val outline =
         """
         ivec3 mark = grounds_data(texel, direction, 0);
+        // GameTime wraps every 1200 seconds. Animate in the client without reopening the dialog.
+        if (mark.r == 253 && mark.g == 251 && mark.b >= 72 && mark.b <= 74 &&
+            grounds_data(texel, direction, 1) == mark) {
+            float phase = GameTime * 1000.0 - float(mark.b - 72) / 3.0;
+            float pulse = 0.5 + 0.5 * cos(6.2831853 * phase);
+            gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
+            texCoord0 = UV0;
+            vertexColor = vec4(mix(vec3(0.26, 0.22, 0.35), vec3(0.92, 0.59, 0.12), pulse), 1.0);
+            return;
+        }
         if (mark.r == 253 && mark.g == 251 && mark.b >= 64 && mark.b <= 71 &&
             grounds_data(texel, direction, 1) == mark) {
             int glyph = mark.b - 64;

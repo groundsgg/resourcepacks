@@ -98,6 +98,32 @@ vanilla(0xE0B1, "item/brick")
 vanilla(0xE0B2, "item/compass_16")
 vanilla(0xE0B3, "item/barrier")
 
+# Compact selection art. Keep the live Vanilla items on the unobstructed panorama.
+def choice_image(mode, width, focus):
+    source = Image.open(city / f"modes/{mode}.webp").convert("RGB")
+    thumb = ImageOps.fit(source, (width + 48, 76), Image.Resampling.LANCZOS)
+    x, y = focus
+    panel = thumb.crop((x, y, x + width, y + 36))
+    draw = ImageDraw.Draw(panel, "RGBA")
+    for x in range(width):
+        opacity = int(211 - 104 * (x / width)**3)
+        draw.line((x, 0, x, 35), (14, 11, 23, opacity))
+    draw.rectangle((0, 0, width-1, 35), outline="#211b20")
+    draw.rectangle((1, 1, width-2, 1), fill=(255,255,255,48))
+    return panel
+
+
+for i, focus in enumerate(((0, 0), (46, 9), (8, 24), (44, 32), (25, 4), (0, 18),
+                           (13, 40), (38, 19), (24, 35))):
+    register(f"kit_{i}", 0xE200+i, choice_image("duel", 120, focus))
+register("kit_long", 0xE209, choice_image("duel", 183, (16, 8)))
+for i, mode in enumerate(("duel", "bedwars", "getdown", "keystone", "survivalgames")):
+    panel = choice_image(mode, 372, (24, 18))
+    for side in range(2):
+        register(f"choice_{mode}_{side}", 0xE210+2*i+side,
+                 panel.crop((side*186, 0, side*186+186, 36)))
+
+
 for row in range(40):
     register("fill", 0xE100+row, Image.new("RGB", (189, 9), "#c6c6c6"), row*9)
 
@@ -129,7 +155,7 @@ for code, name, height, dy in (
     (0xE153, "compact_frame_bottom", 9, 173),
     (0xE154, "inventory_bottom_right", 9, 173),
     (0xE155, "frame_fill_tall", 27, -6),
-    (0xE156, "material_language", 18, -6),
+    (0xE156, "material_language", 18, -5),
 ):
     providers.append(dict(type="bitmap", file=f"grounds:font/menu/v4_{name}.png",
                           ascent=7-dy, height=height, chars=[chr(code)]))

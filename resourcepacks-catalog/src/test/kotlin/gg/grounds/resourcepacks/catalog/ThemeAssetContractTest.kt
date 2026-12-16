@@ -397,6 +397,26 @@ class ThemeAssetContractTest {
                 "menu/compass_fallback_small.png",
                 "menu/compass_fallback_wide_left.png",
                 "menu/compass_fallback_wide_right.png",
+                "menu/compass_kit_0.png",
+                "menu/compass_kit_1.png",
+                "menu/compass_kit_2.png",
+                "menu/compass_kit_3.png",
+                "menu/compass_kit_4.png",
+                "menu/compass_kit_5.png",
+                "menu/compass_kit_6.png",
+                "menu/compass_kit_7.png",
+                "menu/compass_kit_8.png",
+                "menu/compass_kit_long.png",
+                "menu/compass_choice_duel_0.png",
+                "menu/compass_choice_duel_1.png",
+                "menu/compass_choice_bedwars_0.png",
+                "menu/compass_choice_bedwars_1.png",
+                "menu/compass_choice_getdown_0.png",
+                "menu/compass_choice_getdown_1.png",
+                "menu/compass_choice_keystone_0.png",
+                "menu/compass_choice_keystone_1.png",
+                "menu/compass_choice_survivalgames_0.png",
+                "menu/compass_choice_survivalgames_1.png",
                 "menu/compass_fill.png",
                 "menu/compass_getdown_detail_left.png",
                 "menu/compass_getdown_detail_right.png",
@@ -873,7 +893,7 @@ class ThemeAssetContractTest {
                     ),
             )
         const val EXPECTED_ORIGINS_SHA256 =
-            "3ee83f6e3071a6bb97b14cc374b813fc7a57efa72ea80467b681e3dd8bffc1b3"
+            "17dc337d6ddf7287b5337020a2ffdd672ab23fa09f6adc912763544ebbd5744a"
         const val EXPECTED_PROVENANCE_SHA256 =
             "445a79423d26b218a71628f6cb29288d3e0b855a7c9982295eeac6f6bdd7b2ea"
         val NATIVE_SETTINGS_OUTPUTS =
