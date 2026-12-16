@@ -27,7 +27,7 @@ internal object CompassOutline {
             PackEntry.bytes("assets/grounds/textures/font/menu/outline.png", bytes.toByteArray()),
             PackEntry.text(
                 "assets/grounds/font/menu/outline.json",
-                """{"providers":[{"type":"bitmap","file":"grounds:font/menu/outline.png","height":1,"ascent":1,"chars":["\ue000\ue001\ue002\ue003\ue004\ue005\ue006\ue007"]},{"type":"bitmap","file":"grounds:font/menu/queue_dots.png","height":3,"ascent":4,"chars":["\ue008\ue009\ue00a"]},{"type":"bitmap","file":"grounds:font/menu/v4_material_language.png","height":15,"ascent":7,"chars":["\ue00b"]}]}""",
+                """{"providers":[{"type":"bitmap","file":"grounds:font/menu/outline.png","height":1,"ascent":1,"chars":["\ue000\ue001\ue002\ue003\ue004\ue005\ue006\ue007"]},{"type":"bitmap","file":"grounds:font/menu/queue_dots.png","height":3,"ascent":3,"chars":["\ue008\ue009\ue00a"]},{"type":"bitmap","file":"grounds:font/menu/v4_material_language.png","height":15,"ascent":7,"chars":["\ue00b"]}]}""",
             ),
         )
     }

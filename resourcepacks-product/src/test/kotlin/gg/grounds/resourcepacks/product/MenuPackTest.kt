@@ -189,6 +189,21 @@ class MenuPackTest {
                         "GameTime * 1000.0" in shader &&
                             "#include <minecraft:globals.glsl>" in shader
                     )
+                    // A single invalid bitmap rejects the whole font, including the hover markers.
+                    val outline =
+                        zip.getInputStream(
+                                assertNotNull(zip.getEntry("assets/grounds/font/menu/outline.json"))
+                            )
+                            .use { tools.jackson.databind.ObjectMapper().readTree(it) }
+                    val markers = mutableSetOf<Int>()
+                    for (provider in outline["providers"]) {
+                        val chars = provider["chars"][0].asString()
+                        check(provider["ascent"].asInt() <= provider["height"].asInt()) {
+                            "Invalid bitmap ascent for " + provider["file"].asString()
+                        }
+                        chars.forEach { check(markers.add(it.code)) }
+                    }
+                    assertEquals((0xE000..0xE00B).toSet(), markers)
                     val dots =
                         zip.getInputStream(
                                 assertNotNull(
