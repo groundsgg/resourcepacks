@@ -434,6 +434,15 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:gui/sprites/icon/search.png",
+      "ascent": 4,
+      "height": 12,
+      "chars": [
+        "\ue092"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:block/red_wool.png",
       "ascent": 8,
       "height": 16,
