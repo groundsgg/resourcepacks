@@ -2,7 +2,7 @@ package gg.grounds.resourcepacks.product
 
 /** Extend the existing GUI text shader without changing its world path or marker decoding. */
 internal object SidebarHeadShader {
-    private const val SITE = "void main() {\n#ifdef IS_GUI\n"
+    private const val SITE = "void main() {\n#ifndef AFFECTED_BY_FOG_AND_LIGHT\n"
 
     fun extend(source: String): String {
         require(source.indexOf(SITE) >= 0 && source.indexOf(SITE) == source.lastIndexOf(SITE))

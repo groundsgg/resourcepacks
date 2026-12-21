@@ -219,7 +219,10 @@ object PackSetContractJson {
         if (m.schemaVersion != 2) invalid("/schemaVersion", "schemaVersion must be 2.")
         if (m.packSet != policy.packSet) invalid("/packSet", "PackSet mismatch.")
         if (!SEMVER.matches(m.version)) invalid("/version", "version must be strict SemVer.")
-        if (m.minecraft != ManifestMinecraft("26.3", 97))
+        if (
+            m.minecraft != ManifestMinecraft("26.3", 97) &&
+                m.minecraft != ManifestMinecraft("26.4.1", 104)
+        )
             invalid("/minecraft", "Minecraft metadata mismatch.")
         if (
             m.catalog.id != "grounds:resourcepacks" ||

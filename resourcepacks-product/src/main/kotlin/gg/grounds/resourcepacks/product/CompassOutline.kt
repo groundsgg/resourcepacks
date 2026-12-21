@@ -41,7 +41,8 @@ internal object CompassOutline {
         return shader
             .replace(
                 projection,
-                projection + "\n#ifdef IS_GUI\n#include <minecraft:globals.glsl>\n#endif",
+                projection +
+                    "\n#ifndef AFFECTED_BY_FOG_AND_LIGHT\n#include <minecraft:globals.glsl>\n#endif",
             )
             .replace(SITE, outline + SITE)
     }

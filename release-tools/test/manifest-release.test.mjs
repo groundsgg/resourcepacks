@@ -50,13 +50,13 @@ test('loadRelease rejects noncanonical, unknown, duplicate, and semantically dri
   }
 });
 
-test('loadRelease accepts the 26.3 target and still reads a prior 26.2 publication', async () => {
-  const current = await createReleaseFixture();
-  const release = await loadRelease({ manifestFile: join(current.root, 'manifest.json'), releaseDirectory: current.root });
-  assert.deepEqual(release.manifest.minecraft, { resourcePackFormat: 97, version: '26.3' });
-  // A channel can still point at a 26.2 manifest while it moves over; it must stay readable.
-  const prior = await createReleaseFixture({ minecraft: { resourcePackFormat: 88, version: '26.2' } });
-  await loadRelease({ manifestFile: join(prior.root, 'manifest.json'), releaseDirectory: prior.root });
+test('loadRelease accepts 26.4.1 and still reads prior channel targets', async () => {
+  for (const [version, resourcePackFormat] of [['26.4.1', 104], ['26.3', 97], ['26.2', 88]]) {
+    const minecraft = { version, resourcePackFormat };
+    const fixture = await createReleaseFixture({ minecraft });
+    const release = await loadRelease({ manifestFile: join(fixture.root, 'manifest.json'), releaseDirectory: fixture.root });
+    assert.deepEqual(release.manifest.minecraft, minecraft);
+  }
 });
 
 test('loadRelease rejects an unknown Minecraft target and packs that disagree with it', async () => {
