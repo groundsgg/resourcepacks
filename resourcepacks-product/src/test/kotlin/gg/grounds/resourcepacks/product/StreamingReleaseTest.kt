@@ -129,9 +129,12 @@ internal object StreamingReleaseFixture {
 
 private data class FixtureResult(val exitCode: Int, val stdout: String, val stderr: String)
 
-// Exact UTF-8 bytes of the deterministic empty-description pack.mcmeta are included by the
+// Exact UTF-8 bytes of the deterministic pack.mcmeta with description "x" are included by the
 // authoritative builder limit, leaving this many bytes for the only contribution source.
 private val PACK_LIMIT_SOURCE_BOUNDARY =
-    PackSetConstants.platformLimits.maxUncompressedBytes!! - 78L
+    PackSetConstants.platformLimits.maxUncompressedBytes!! -
+        ProductPackMetadata.size(
+            ProductGraph.packs.last().definition.copy(description = "x", icon = null)
+        )
 
 private fun streamingCatalogJar(): Path = ReleaseTestContext.catalogJar

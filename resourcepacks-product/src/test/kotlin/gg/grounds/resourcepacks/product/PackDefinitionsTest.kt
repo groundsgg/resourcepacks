@@ -35,7 +35,7 @@ class PackDefinitionsTest {
             },
         )
         assertTrue(packs.all { it.required })
-        assertTrue(packs.all { it.definition.format == PackFormat(97) })
+        assertTrue(packs.all { it.definition.format == PackFormat(104) })
         assertEquals(
             listOf(ContentContribution.id.toString(), "grounds:npc-models"),
             packs.first().contributions.map { it.id.toString() },

@@ -172,7 +172,7 @@ class ProductLimitsTest {
             block(
                 PackContribution(
                     ContributionId.of("grounds:limit-fixture"),
-                    PackFormatRange(97, 97),
+                    PackFormatRange(104, 104),
                     List(entryCount) { index ->
                         PackEntry.file(
                             "assets/grounds/limit-$index.bin",

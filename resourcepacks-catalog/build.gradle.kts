@@ -11,7 +11,7 @@ plugins {
 }
 
 dependencies {
-    api("gg.grounds:library-gui:1.0.0")
+    api("gg.grounds:library-gui:1.0.1-stage.20261221.1")
     api("gg.grounds:scene-format:0.1.0")
 
     testImplementation(kotlin("test"))
