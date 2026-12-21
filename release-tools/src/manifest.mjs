@@ -17,10 +17,8 @@ const MAX_MANIFEST_SIZE = 1024 * 1024;
 const CONTENT_SIZE_LIMIT = 128 * 1024 * 1024;
 const PLATFORM_SIZE_LIMIT = 16 * 1024 * 1024;
 const CATALOG_SIZE_LIMIT = 1024 * 1024 * 1024;
-// Minecraft version -> resource pack format. New builds target 26.3 only (the Kotlin build
-// decides that); 26.2 stays readable so a channel still pointing at a 26.2 manifest validates
-// while it moves over.
-const MINECRAFT_TARGETS = Object.freeze({'26.2': 88, '26.3': 97});
+// Keep older channel targets readable while new builds move to format 104.
+const MINECRAFT_TARGETS = Object.freeze({'26.2': 88, '26.3': 97, '26.4.1': 104});
 const RELEASE_CONTRACTS = new WeakMap();
 const PRIVATE_ARTIFACT_SNAPSHOTS = new WeakMap();
 const SNAPSHOT_RECORDS = new WeakMap();
