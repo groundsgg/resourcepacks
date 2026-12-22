@@ -99,6 +99,7 @@ internal object CompassOutline {
     private val outline =
         """
         ivec3 mark = grounds_data(texel, direction, 0);
+        ${ControlHover.shader.prependIndent("        ").trimStart()}
         // GameTime wraps every 1200 seconds. Animate in the client without reopening the dialog.
         if (mark.r == 253 && mark.g == 251 && mark.b >= 72 && mark.b <= 74 &&
             grounds_data(texel, direction, 1) == mark) {

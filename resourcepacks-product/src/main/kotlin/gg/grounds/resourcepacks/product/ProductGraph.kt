@@ -287,7 +287,11 @@ internal object ProductGraph {
         return PackContribution(
             id,
             supportedFormats,
-            entries + sprites + MenuPack.entries() + CompassOutline.entries(),
+            entries +
+                sprites +
+                MenuPack.entries() +
+                CompassOutline.entries() +
+                ControlHover.entries(),
             vanillaClaims + MenuPack.vanillaClaims,
             provides,
             requires,

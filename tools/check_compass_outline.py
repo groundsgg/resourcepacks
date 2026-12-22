@@ -21,6 +21,10 @@ def render(pack_path, client_path):
             lambda m: client.read("assets/minecraft/shaders/include/" + m[1]).decode(),
             shader,
         )
+        controls = Image.open(BytesIO(pack.read("assets/grounds/textures/font/menu/control_hover.png")))
+        for part in ("frame", "background"):
+            path = f"assets/grounds/textures/gui/sprites/tooltip/control_{part}.png"
+            assert Image.open(BytesIO(pack.read(path))).convert("RGBA").getchannel("A").getbbox() is None
         atlas = Image.open(BytesIO(pack.read("assets/grounds/textures/font/menu/outline.png")))
         strips = Image.open(BytesIO(pack.read("assets/grounds/textures/font/menu/outline_rows.png")))
     ctx = moderngl.create_standalone_context(backend="egl")
@@ -45,6 +49,8 @@ void main() { color = texture(Sampler0, texCoord0) * vertexColor; }
     if "Globals" in program:
         program["Globals"].binding = 2
         ctx.buffer(bytes(64)).bind_to_uniform_block(2)
+
+    verify_controls(ctx, program, identity, controls)
 
     # Include the 1146x670 window at GUI scale 2 and a clipped, narrow viewport.
     cases = [(1032, 452, None), (761, 497, None), (512, 390, None), (410, 452, None)]
@@ -104,6 +110,45 @@ void main() { color = texture(Sampler0, texCoord0) * vertexColor; }
                 case = (width, height, scroll, kind, tx, ty)
                 for channel, intensity in ((actual, 253), (pixels[1::3], 218)):
                     assert channel == expected.translate(bytes.maketrans(b"\xff", bytes([intensity]))), case
+
+
+def verify_controls(ctx, program, identity, sheet):
+    texture = ctx.texture(sheet.size, 4, sheet.convert("RGBA").tobytes())
+    texture.filter = (moderngl.NEAREST, moderngl.NEAREST)
+    texture.use(0)
+    for width, height, scroll in [(1032, 452, None), (573, 335, 10), (410, 320, 70)]:
+        projection = identity.copy()
+        projection[0], projection[5] = 2 / width, -2 / height
+        projection[12:14] = [-1, 1]
+        ctx.buffer(struct.pack("16f", *projection)).bind_to_uniform_block(1)
+        frame = ctx.simple_framebuffer((width, height), components=4)
+        frame.use()
+        for face, (w, h) in enumerate([(28, 28), (36, 18), (78, 18), (80, 15), (96, 18), (144, 18)]):
+            x, y = 148, 72
+            left = width // 2 - 192 + x
+            top = (46 if scroll is None else 37 - scroll) + y
+            payload = (x << 15) | (y << 6) | 41
+            rgb = [(payload >> shift & 255) / 255 for shift in (16, 8, 0)]
+            for row, single, cursor in [(0, 0, 1), (8, 1, 8)]:
+                group = face * 128 + (row + 8) * 2 + single
+                vertices = bytearray()
+                for edge in range(5):
+                    line, col = divmod(group * 5 + edge, 32)
+                    for i in (0, 1, 2, 2, 3, 0):
+                        u, v = (0, 0, 1, 1)[i], (0, 1, 1, 0)[i]
+                        vertices += struct.pack(
+                            "9f", left + 10 + 2 * edge + u, top + cursor - 6 + v, 0, *rgb, 1,
+                            (col * 4 + 0.01 + 3.98 * u) / sheet.width,
+                            (line * 4 + 0.01 + 3.98 * v) / sheet.height,
+                        )
+                frame.clear()
+                vao = ctx.vertex_array(program, [(ctx.buffer(vertices), "3f 4f 2f", "Position", "Color", "UV0")])
+                vao.render()
+                pixels = Image.frombytes("RGBA", (width, height), frame.read(components=4))
+                assert pixels.getbbox() == (left, height - top - h, left + w, height - top)
+                colors = dict((rgba, n) for n, rgba in pixels.getcolors())
+                assert colors[(255, 255, 255, 255)] == 2 * (w + h) - 4
+                assert colors[(166, 166, 166, 28)] == (w - 2) * (h - 2)
 
 
 if __name__ == "__main__":
