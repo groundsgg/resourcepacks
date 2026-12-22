@@ -26,9 +26,18 @@ def render(pack_path, client_path):
     ctx = moderngl.create_standalone_context(backend="egl")
     program = ctx.program(
         vertex_shader=shader,
-        fragment_shader="#version 330\nout vec4 color; void main(){color=vec4(1.0);}",
+        fragment_shader="""#version 330
+#extension GL_ARB_separate_shader_objects : require
+uniform sampler2D Sampler0;
+layout(location = 2) in vec4 vertexColor;
+layout(location = 3) in vec2 texCoord0;
+out vec4 color;
+void main() { color = texture(Sampler0, texCoord0) * vertexColor; }
+""",
     )
     textures = [ctx.texture(img.size, 4, img.convert("RGBA").tobytes()) for img in (atlas, strips)]
+    for texture in textures:
+        texture.filter = (moderngl.NEAREST, moderngl.NEAREST)
     identity = [float(i % 5 == 0) for i in range(16)]
     for slot, block in enumerate(("DynamicTransforms", "Projection")):
         program[block].binding = slot
@@ -47,7 +56,7 @@ def render(pack_path, client_path):
         projection[0], projection[5] = 2 / width, -2 / height
         projection[12:14] = [-1, 1]
         ctx.buffer(struct.pack("16f", *projection)).bind_to_uniform_block(1)
-        frame = ctx.simple_framebuffer((width, height), components=1)
+        frame = ctx.simple_framebuffer((width, height), components=3)
         frame.use()
         for kind in range(5):
             x = width // 2 - 192 + (195 if kind in (1, 4) else 6)
@@ -75,7 +84,10 @@ def render(pack_path, client_path):
                 frame.clear()
                 vao = ctx.vertex_array(program, [(ctx.buffer(vertices), "3f 4f 2f", "Position", "Color", "UV0")])
                 vao.render()
-                actual = frame.read(components=1, alignment=1)
+                pixels = frame.read(components=3, alignment=1)
+                # Legacy yellow is (253,251,64..71) multiplied by (1,.87,.87).
+                actual = pixels[::3]
+                assert set(pixels[2::3]) <= {0, *range(56, 63)}
                 # Free thumb dragging can land between the two pixel candidates.
                 shift = 0
                 if scrolling and scroll is not None and scroll % 2 and strip % 9 != 8:
@@ -89,7 +101,9 @@ def render(pack_path, client_path):
                                 continue
                             if row in (top, top + h - 1) or col in (x, x + w - 1):
                                 expected[(height - 1 - row) * width + col] = 255
-                assert actual == expected, (width, height, scroll, kind, tx, ty, actual.count(255), expected.count(255))
+                case = (width, height, scroll, kind, tx, ty)
+                for channel, intensity in ((actual, 253), (pixels[1::3], 218)):
+                    assert channel == expected.translate(bytes.maketrans(b"\xff", bytes([intensity]))), case
 
 
 if __name__ == "__main__":

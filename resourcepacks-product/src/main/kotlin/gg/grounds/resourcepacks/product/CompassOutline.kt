@@ -20,7 +20,11 @@ internal object CompassOutline {
         val rows =
             (0 until 117).joinToString(",") { row ->
                 for (x in 0..31) for (y in 0..3) {
-                    strips.setRGB(x, row * 4 + y, 0xfffd0050.toInt() + (row shl 8) + x / 4)
+                    // Only the outer rows carry position data. Sample legacy yellow in the middle.
+                    val color =
+                        if (y == 0 || y == 3) 0xfffd0050.toInt() + (row shl 8)
+                        else 0xfffdfb40.toInt()
+                    strips.setRGB(x, row * 4 + y, color + x / 4)
                 }
                 String(CharArray(8) { (0xE010 + row * 8 + it).toChar() }).let { "\"$it\"" }
             }
@@ -172,7 +176,7 @@ internal object CompassOutline {
             // Crop the four individual edge quads, never paint over the title or Done button.
             if (scrolling) pixel.y = clamp(pixel.y, 33.0, screen.y - 33.0);
             gl_Position = ProjMat * ModelViewMat * vec4(pixel, Position.z, 1.0);
-            texCoord0 = UV0;
+            texCoord0 = hasStrip ? (floor(texel) + 0.5 - direction * 1.5) / texSize : UV0;
             vertexColor = vec4(1.0,0.87,0.87,1.0);
             return;
         }
