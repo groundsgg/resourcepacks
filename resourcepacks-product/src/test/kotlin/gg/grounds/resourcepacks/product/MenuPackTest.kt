@@ -194,6 +194,38 @@ class MenuPackTest {
                                 assertNotNull(zip.getEntry("assets/grounds/font/menu/outline.json"))
                             )
                             .use { tools.jackson.databind.ObjectMapper().readTree(it) }
+                    val hits =
+                        zip.getInputStream(
+                                assertNotNull(
+                                    zip.getEntry("assets/grounds/font/menu/outline_hit.json")
+                                )
+                            )
+                            .use { tools.jackson.databind.ObjectMapper().readTree(it) }
+                    assertEquals(5, hits["providers"].size())
+                    for (dy in 0..8 step 2) {
+                        val provider = hits["providers"][dy / 2]
+                        val file = provider["file"].asString().substringAfter(":")
+                        val bitmap =
+                            zip.getInputStream(
+                                    assertNotNull(zip.getEntry("assets/grounds/textures/$file"))
+                                )
+                                .use { ImageIO.read(it) }
+                        val height = if (dy == 8) 1 else 2
+                        assertEquals(height, provider["height"].asInt())
+                        assertEquals(height * 2, bitmap.height)
+                        assertEquals(-2 - dy, provider["ascent"].asInt())
+                        for (row in 0..1) {
+                            assertEquals(
+                                0xE000 + 16 * row + dy,
+                                provider["chars"][row].asString().single().code,
+                            )
+                            val advance =
+                                (0 until bitmap.width).last {
+                                    bitmap.getRGB(it, row * height) ushr 24 != 0
+                                } + 2
+                            assertEquals(if (row == 0) 183 else 186, advance)
+                        }
+                    }
                     val markers = mutableSetOf<Int>()
                     for (provider in outline["providers"]) {
                         val chars = provider["chars"].joinToString("") { it.asString() }
@@ -202,7 +234,7 @@ class MenuPackTest {
                         }
                         chars.forEach { check(markers.add(it.code)) }
                     }
-                    assertEquals((0xE000..0xE00B).toSet() + (0xE010..0xE077), markers)
+                    assertEquals((0xE000..0xE00B).toSet() + (0xE010..0xE3B7), markers)
                     val dots =
                         zip.getInputStream(
                                 assertNotNull(

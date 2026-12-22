@@ -15,22 +15,52 @@ internal object CompassOutline {
         for (x in 0..31) for (y in 0..3) image.setRGB(x, y, 0xfffdfb40.toInt() + x / 4)
         val bytes = ByteArrayOutputStream()
         check(ImageIO.write(image, "png", bytes))
-        // The hovered nine-pixel strip travels with each edge, including both tooltip segments.
-        val strips = BufferedImage(32, 13 * 4, BufferedImage.TYPE_INT_ARGB)
+        // The hovered scanline travels with each edge, including both tooltip segments.
+        val strips = BufferedImage(32, 117 * 4, BufferedImage.TYPE_INT_ARGB)
         val rows =
-            (0 until 13).joinToString(",") { row ->
+            (0 until 117).joinToString(",") { row ->
                 for (x in 0..31) for (y in 0..3) {
-                    strips.setRGB(x, row * 4 + y, 0xfffdfb50.toInt() + row * 8 + x / 4)
+                    strips.setRGB(x, row * 4 + y, 0xfffd0050.toInt() + (row shl 8) + x / 4)
                 }
                 String(CharArray(8) { (0xE010 + row * 8 + it).toChar() }).let { "\"$it\"" }
             }
         val stripBytes = ByteArrayOutputStream()
         check(ImageIO.write(strips, "png", stripBytes))
+        // A bitmap advances its ink width plus one. The final almost-transparent texel
+        // defines the active width. A wide card uses two adjacent 186px advances.
+        val hit = BufferedImage(185, 2, BufferedImage.TYPE_INT_ARGB)
+        hit.setRGB(181, 0, 0x01ffffff)
+        hit.setRGB(184, 1, 0x01ffffff)
+        val hitBytes = ByteArrayOutputStream()
+        check(ImageIO.write(hit, "png", hitBytes))
+        val pairs = BufferedImage(185, 4, BufferedImage.TYPE_INT_ARGB)
+        pairs.setRGB(181, 0, 0x01ffffff)
+        pairs.setRGB(184, 2, 0x01ffffff)
+        val pairBytes = ByteArrayOutputStream()
+        check(ImageIO.write(pairs, "png", pairBytes))
+        val hitProviders =
+            (0..8 step 2).joinToString(",") { dy ->
+                val height = if (dy == 8) 1 else 2
+                val name = if (dy == 8) "outline_hit" else "outline_pair"
+                """{"type":"bitmap","file":"grounds:font/menu/$name.png","height":$height,"ascent":${-2-dy},"chars":["${(0xE000+dy).toChar()}","${(0xE010+dy).toChar()}"]}"""
+            }
         val dots = BufferedImage(12, 4, BufferedImage.TYPE_INT_ARGB)
         for (x in 0..11) for (y in 0..3) dots.setRGB(x, y, 0xfffdfb48.toInt() + x / 4)
         val dotBytes = ByteArrayOutputStream()
         check(ImageIO.write(dots, "png", dotBytes))
         return listOf(
+            PackEntry.bytes(
+                "assets/grounds/textures/font/menu/outline_pair.png",
+                pairBytes.toByteArray(),
+            ),
+            PackEntry.bytes(
+                "assets/grounds/textures/font/menu/outline_hit.png",
+                hitBytes.toByteArray(),
+            ),
+            PackEntry.text(
+                "assets/grounds/font/menu/outline_hit.json",
+                """{"providers":[$hitProviders]}""",
+            ),
             PackEntry.bytes(
                 "assets/grounds/textures/font/menu/queue_dots.png",
                 dotBytes.toByteArray(),
@@ -75,8 +105,8 @@ internal object CompassOutline {
             vertexColor = vec4(mix(vec3(0.26, 0.22, 0.35), vec3(0.92, 0.59, 0.12), pulse), 1.0);
             return;
         }
-        bool hasStrip = mark.b >= 80 && mark.b < 184;
-        if (mark.r == 253 && mark.g == 251 && (hasStrip || (mark.b >= 64 && mark.b <= 71)) &&
+        bool hasStrip = mark.g < 117 && mark.b >= 80 && mark.b < 88;
+        if (mark.r == 253 && (hasStrip || (mark.g == 251 && mark.b >= 64 && mark.b <= 71)) &&
             grounds_data(texel, direction, 1) == mark) {
             int glyph = mark.b % 8;
             int edge = glyph % 4;
@@ -105,14 +135,12 @@ internal object CompassOutline {
             float top = min(67.0, screen.y - body - 37.0) + y;
 
             if (scrolling) {
-                // ScrollableLayout moves ten pixels per wheel notch. Mouse Y is twelve pixels
-                // below the tooltip, on one of nine scanlines of the encoded strip. The
-                // midpoint identifies a unique wheel step. Dragging can fall between steps.
-                float strip = float((mark.b - 80) / 8);
-                float delta = 37.0 + y + strip * 9.0 + 4.0 - (tip.y + 12.0);
-                float limit = body + 74.0 - screen.y;
-                float scroll = clamp(floor(delta / 10.0 + 0.5) * 10.0, 0.0, limit);
-                top = 37.0 + y - scroll;
+                // DefaultTooltipPositioner places the tooltip 12px above the cursor.
+                // Green encodes the first scanline of a hit. For two-pixel strips the
+                // two possible offsets differ by one. Wheel steps are always even (10px).
+                float delta = 37.0 + y + float(mark.g) - (tip.y + 12.0);
+                if (mark.g % 9 != 8) delta = 2.0 * ceil(delta * 0.5);
+                top = 37.0 + y - clamp(delta, 0.0, body + 74.0 - screen.y);
             }
 
             // Keep the perpendicular coordinate fixed. Only split the length of an edge

@@ -39,7 +39,7 @@ def render(pack_path, client_path):
 
     # Include the 1146x670 window at GUI scale 2 and a clipped, narrow viewport.
     cases = [(1032, 452, None), (761, 497, None), (512, 390, None), (410, 452, None)]
-    cases += [(573, 335, offset) for offset in (0, 10, 40, 90, 100, 108)]
+    cases += [(573, 335, offset) for offset in (0, 10, 37, 40, 79, 90, 100, 108)]
     cases += [(410, 320, 30), (1032, 452, 0), (412, 443, 0)]
     for width, height, scroll in cases:
         textures[int(scroll is not None)].use(0)
@@ -62,7 +62,7 @@ def render(pack_path, client_path):
                 if not 33 <= y + dy < height - 33:
                     continue
                 ty = y + dy - 12
-                strip = dy // 9 if scroll is not None else 0
+                strip = dy - (dy % 9) % 2 if scroll is not None else 0
                 atlas_height = strips.height if scroll is not None else atlas.height
                 vertices = bytearray()
                 for glyph in range(8):
@@ -76,13 +76,18 @@ def render(pack_path, client_path):
                 vao = ctx.vertex_array(program, [(ctx.buffer(vertices), "3f 4f 2f", "Position", "Color", "UV0")])
                 vao.render()
                 actual = frame.read(components=1, alignment=1)
+                # Free thumb dragging can land between the two pixel candidates.
+                shift = 0
+                if scrolling and scroll is not None and scroll % 2 and strip % 9 != 8:
+                    shift = 1 if dy > strip else -1
+                top = y + shift
                 expected = bytearray(width * height)
                 if scroll is not None or (width >= 412 and not scrolling):
-                    for row in range(max(y, 33), min(y + h, height - 33)):
+                    for row in range(max(top, 33), min(top + h, height - 33)):
                         for col in range(x, x + w):
                             if tx - 4 <= col < tx + 184 and ty - 4 <= row < ty + 22:
                                 continue
-                            if row in (y, y + h - 1) or col in (x, x + w - 1):
+                            if row in (top, top + h - 1) or col in (x, x + w - 1):
                                 expected[(height - 1 - row) * width + col] = 255
                 assert actual == expected, (width, height, scroll, kind, tx, ty, actual.count(255), expected.count(255))
 
