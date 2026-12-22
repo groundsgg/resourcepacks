@@ -81,30 +81,40 @@ internal object CompassOutline {
                 texCoord0 = UV0;
                 return;
             }
-            vec2 origin = vec2(floor(screen.x * 0.5) - 192.0 + x, min(67.0,screen.y - body - 37.0) + y);
-            if (edge == 1) origin.y += box.y - 1.0;
-            if (edge == 3) origin.x += box.x - 1.0;
-            vec2 extent = edge < 2 ? vec2(box.x,1.0) : vec2(1.0,box.y);
-            // The marker is the first run on line one. Undo the 1px glyph quad, the
-            // 2px advance and its baseline offset. This also follows left-flipped tooltips.
+            // Work in absolute GUI coordinates. The tooltip can flip to the left of the cursor.
             vec2 tip = Position.xy - corner - vec2(2.0 * float(glyph), 6.0);
-            // Vanilla 26.3 draws 4px of visible padding around two 9px text lines.
-            // Match that footprint exactly so the card edge meets the tooltip.
             vec2 lo = tip - vec2(4.0);
             vec2 hi = tip + vec2(tipWidth + 4.0, 22.0);
-            int axis = edge < 2 ? 0 : 1;
-            int crossAxis = 1 - axis;
-            bool crosses = origin[crossAxis] >= lo[crossAxis] && origin[crossAxis] < hi[crossAxis];
-            float first = origin[axis];
-            float last = first + extent[axis];
-            if (glyph < 4) {
-                if (crosses) last = clamp(lo[axis], first, last);
+            float left = floor(screen.x * 0.5) - 192.0 + x;
+            float top = min(67.0, screen.y - body - 37.0) + y;
+
+            // Keep the perpendicular coordinate fixed. Only split the length of an edge
+            // where the tooltip covers it, without dynamically indexing a vector per glyph.
+            vec2 pixel;
+            if (edge < 2) {
+                float row = edge == 0 ? top : top + box.y - 1.0;
+                bool covered = row >= lo.y && row < hi.y;
+                float start = left;
+                float end = left + box.x;
+                if (glyph < 4) {
+                    if (covered) end = clamp(lo.x, start, end);
+                } else {
+                    start = covered ? clamp(hi.x, start, end) : end;
+                }
+                pixel = vec2(mix(start, end, corner.x), row + corner.y);
             } else {
-                first = crosses ? clamp(hi[axis], first, last) : last;
+                float column = edge == 2 ? left : left + box.x - 1.0;
+                bool covered = column >= lo.x && column < hi.x;
+                float start = top;
+                float end = top + box.y;
+                if (glyph < 4) {
+                    if (covered) end = clamp(lo.y, start, end);
+                } else {
+                    start = covered ? clamp(hi.y, start, end) : end;
+                }
+                pixel = vec2(column + corner.x, mix(start, end, corner.y));
             }
-            origin[axis] = first;
-            extent[axis] = last - first;
-            gl_Position = ProjMat * ModelViewMat * vec4(origin + corner * extent,Position.z,1.0);
+            gl_Position = ProjMat * ModelViewMat * vec4(pixel, Position.z, 1.0);
             texCoord0 = UV0;
             vertexColor = vec4(1.0,0.87,0.87,1.0);
             return;
