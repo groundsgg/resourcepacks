@@ -22,12 +22,13 @@ def render(pack_path, client_path):
             shader,
         )
         atlas = Image.open(BytesIO(pack.read("assets/grounds/textures/font/menu/outline.png")))
+        strips = Image.open(BytesIO(pack.read("assets/grounds/textures/font/menu/outline_rows.png")))
     ctx = moderngl.create_standalone_context(backend="egl")
     program = ctx.program(
         vertex_shader=shader,
         fragment_shader="#version 330\nout vec4 color; void main(){color=vec4(1.0);}",
     )
-    ctx.texture(atlas.size, 4, atlas.convert("RGBA").tobytes()).use(0)
+    textures = [ctx.texture(img.size, 4, img.convert("RGBA").tobytes()) for img in (atlas, strips)]
     identity = [float(i % 5 == 0) for i in range(16)]
     for slot, block in enumerate(("DynamicTransforms", "Projection")):
         program[block].binding = slot
@@ -36,7 +37,12 @@ def render(pack_path, client_path):
         program["Globals"].binding = 2
         ctx.buffer(bytes(64)).bind_to_uniform_block(2)
 
-    for width, height in [(1032, 452), (761, 497), (512, 390), (410, 452)]:
+    # Include the 1146x670 window at GUI scale 2 and a clipped, narrow viewport.
+    cases = [(1032, 452, None), (761, 497, None), (512, 390, None), (410, 452, None)]
+    cases += [(573, 335, offset) for offset in (0, 10, 40, 90, 100, 108)]
+    cases += [(410, 320, 30), (1032, 452, 0), (412, 443, 0)]
+    for width, height, scroll in cases:
+        textures[int(scroll is not None)].use(0)
         projection = identity.copy()
         projection[0], projection[5] = 2 / width, -2 / height
         projection[12:14] = [-1, 1]
@@ -45,33 +51,40 @@ def render(pack_path, client_path):
         frame.use()
         for kind in range(5):
             x = width // 2 - 192 + (195 if kind in (1, 4) else 6)
-            offset = 63 if kind < 3 else 216
-            y = min(67, height - 351 - 37) + offset
+            offset = 81 if kind < 3 else 234
+            body = 369
+            scrolling = height < body + 74
+            y = (37 - (scroll or 0) if scrolling else min(67, height - body - 37)) + offset
             w, h = (372 if kind == 2 else 183), (117 if kind < 3 else 54)
-            for tx, ty in [(x + 90, y + 60), (x - 30, y + 30), (x + 10, y), (x + 30, y + h - 8)]:
-                payload = (180 << 15) | ((offset // 9) << 9) | (39 << 3) | kind
-                rgb = [(payload >> shift & 255) / 255 for shift in (16, 8, 0)]
+            payload = (180 << 15) | ((offset // 9) << 9) | ((body // 9) << 3) | kind
+            rgb = [(payload >> shift & 255) / 255 for shift in (16, 8, 0)]
+            for tx, dy in [(x + 90, 0), (x - 30, 30), (x + 10, 8), (x + 30, h - 1)]:
+                if not 33 <= y + dy < height - 33:
+                    continue
+                ty = y + dy - 12
+                strip = dy // 9 if scroll is not None else 0
+                atlas_height = strips.height if scroll is not None else atlas.height
                 vertices = bytearray()
                 for glyph in range(8):
                     for i in (0, 1, 2, 2, 3, 0):
                         u, v = (0, 0, 1, 1)[i], (0, 1, 1, 0)[i]
                         vertices += struct.pack(
                             "9f", tx + 2 * glyph + u, ty + 6 + v, 0, *rgb, 1,
-                            (4 * glyph + 0.01 + 3.98 * u) / 32, (0.01 + 3.98 * v) / 4,
+                            (4 * glyph + 0.01 + 3.98 * u) / 32, (strip * 4 + 0.01 + 3.98 * v) / atlas_height,
                         )
                 frame.clear()
                 vao = ctx.vertex_array(program, [(ctx.buffer(vertices), "3f 4f 2f", "Position", "Color", "UV0")])
                 vao.render()
                 actual = frame.read(components=1, alignment=1)
                 expected = bytearray(width * height)
-                if width >= 412 and height >= 425:
-                    for row in range(y, y + h):
+                if scroll is not None or (width >= 412 and not scrolling):
+                    for row in range(max(y, 33), min(y + h, height - 33)):
                         for col in range(x, x + w):
                             if tx - 4 <= col < tx + 184 and ty - 4 <= row < ty + 22:
                                 continue
                             if row in (y, y + h - 1) or col in (x, x + w - 1):
                                 expected[(height - 1 - row) * width + col] = 255
-                assert actual == expected, (width, height, kind, tx, ty, actual.count(255), expected.count(255))
+                assert actual == expected, (width, height, scroll, kind, tx, ty, actual.count(255), expected.count(255))
 
 
 if __name__ == "__main__":

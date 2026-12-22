@@ -15,6 +15,17 @@ internal object CompassOutline {
         for (x in 0..31) for (y in 0..3) image.setRGB(x, y, 0xfffdfb40.toInt() + x / 4)
         val bytes = ByteArrayOutputStream()
         check(ImageIO.write(image, "png", bytes))
+        // The hovered nine-pixel strip travels with each edge, including both tooltip segments.
+        val strips = BufferedImage(32, 13 * 4, BufferedImage.TYPE_INT_ARGB)
+        val rows =
+            (0 until 13).joinToString(",") { row ->
+                for (x in 0..31) for (y in 0..3) {
+                    strips.setRGB(x, row * 4 + y, 0xfffdfb50.toInt() + row * 8 + x / 4)
+                }
+                String(CharArray(8) { (0xE010 + row * 8 + it).toChar() }).let { "\"$it\"" }
+            }
+        val stripBytes = ByteArrayOutputStream()
+        check(ImageIO.write(strips, "png", stripBytes))
         val dots = BufferedImage(12, 4, BufferedImage.TYPE_INT_ARGB)
         for (x in 0..11) for (y in 0..3) dots.setRGB(x, y, 0xfffdfb48.toInt() + x / 4)
         val dotBytes = ByteArrayOutputStream()
@@ -25,9 +36,13 @@ internal object CompassOutline {
                 dotBytes.toByteArray(),
             ),
             PackEntry.bytes("assets/grounds/textures/font/menu/outline.png", bytes.toByteArray()),
+            PackEntry.bytes(
+                "assets/grounds/textures/font/menu/outline_rows.png",
+                stripBytes.toByteArray(),
+            ),
             PackEntry.text(
                 "assets/grounds/font/menu/outline.json",
-                """{"providers":[{"type":"bitmap","file":"grounds:font/menu/outline.png","height":1,"ascent":1,"chars":["\ue000\ue001\ue002\ue003\ue004\ue005\ue006\ue007"]},{"type":"bitmap","file":"grounds:font/menu/queue_dots.png","height":3,"ascent":3,"chars":["\ue008\ue009\ue00a"]},{"type":"bitmap","file":"grounds:font/menu/v4_material_language.png","height":15,"ascent":7,"chars":["\ue00b"]}]}""",
+                """{"providers":[{"type":"bitmap","file":"grounds:font/menu/outline_rows.png","height":1,"ascent":1,"chars":[$rows]},{"type":"bitmap","file":"grounds:font/menu/outline.png","height":1,"ascent":1,"chars":["\ue000\ue001\ue002\ue003\ue004\ue005\ue006\ue007"]},{"type":"bitmap","file":"grounds:font/menu/queue_dots.png","height":3,"ascent":3,"chars":["\ue008\ue009\ue00a"]},{"type":"bitmap","file":"grounds:font/menu/v4_material_language.png","height":15,"ascent":7,"chars":["\ue00b"]}]}""",
             ),
         )
     }
@@ -60,9 +75,10 @@ internal object CompassOutline {
             vertexColor = vec4(mix(vec3(0.26, 0.22, 0.35), vec3(0.92, 0.59, 0.12), pulse), 1.0);
             return;
         }
-        if (mark.r == 253 && mark.g == 251 && mark.b >= 64 && mark.b <= 71 &&
+        bool hasStrip = mark.b >= 80 && mark.b < 184;
+        if (mark.r == 253 && mark.g == 251 && (hasStrip || (mark.b >= 64 && mark.b <= 71)) &&
             grounds_data(texel, direction, 1) == mark) {
-            int glyph = mark.b - 64;
+            int glyph = mark.b % 8;
             int edge = glyph % 4;
             int payload = (grounds_byte(Color.r) << 16) | (grounds_byte(Color.g) << 8) | grounds_byte(Color.b);
             int kind = payload & 7;
@@ -74,8 +90,8 @@ internal object CompassOutline {
             vec2 screen = ceil(abs(2.0 / vec2(ProjMat[0][0],ProjMat[1][1])) - 0.001);
             // 26.3 HeaderAndFooterLayout reserves 33px at each end, with up to 30px
             // extra above the body. FocusableTextWidget adds 4px padding on each side.
-            // A scrolled body has no observable scroll offset. Keep only the tooltip there.
-            if (screen.y < body + 74.0 || screen.x < 412.0) {
+            bool scrolling = screen.y < body + 74.0;
+            if (!hasStrip && (scrolling || screen.x < 412.0)) {
                 gl_Position = vec4(2.0,2.0,2.0,1.0);
                 vertexColor = vec4(0.0);
                 texCoord0 = UV0;
@@ -87,6 +103,17 @@ internal object CompassOutline {
             vec2 hi = tip + vec2(tipWidth + 4.0, 22.0);
             float left = floor(screen.x * 0.5) - 192.0 + x;
             float top = min(67.0, screen.y - body - 37.0) + y;
+
+            if (scrolling) {
+                // ScrollableLayout moves ten pixels per wheel notch. Mouse Y is twelve pixels
+                // below the tooltip, on one of nine scanlines of the encoded strip. The
+                // midpoint identifies a unique wheel step. Dragging can fall between steps.
+                float strip = float((mark.b - 80) / 8);
+                float delta = 37.0 + y + strip * 9.0 + 4.0 - (tip.y + 12.0);
+                float limit = body + 74.0 - screen.y;
+                float scroll = clamp(floor(delta / 10.0 + 0.5) * 10.0, 0.0, limit);
+                top = 37.0 + y - scroll;
+            }
 
             // Keep the perpendicular coordinate fixed. Only split the length of an edge
             // where the tooltip covers it, without dynamically indexing a vector per glyph.
@@ -114,6 +141,8 @@ internal object CompassOutline {
                 }
                 pixel = vec2(column + corner.x, mix(start, end, corner.y));
             }
+            // Crop the four individual edge quads, never paint over the title or Done button.
+            if (scrolling) pixel.y = clamp(pixel.y, 33.0, screen.y - 33.0);
             gl_Position = ProjMat * ModelViewMat * vec4(pixel, Position.z, 1.0);
             texCoord0 = UV0;
             vertexColor = vec4(1.0,0.87,0.87,1.0);

@@ -196,13 +196,13 @@ class MenuPackTest {
                             .use { tools.jackson.databind.ObjectMapper().readTree(it) }
                     val markers = mutableSetOf<Int>()
                     for (provider in outline["providers"]) {
-                        val chars = provider["chars"][0].asString()
+                        val chars = provider["chars"].joinToString("") { it.asString() }
                         check(provider["ascent"].asInt() <= provider["height"].asInt()) {
                             "Invalid bitmap ascent for " + provider["file"].asString()
                         }
                         chars.forEach { check(markers.add(it.code)) }
                     }
-                    assertEquals((0xE000..0xE00B).toSet(), markers)
+                    assertEquals((0xE000..0xE00B).toSet() + (0xE010..0xE077), markers)
                     val dots =
                         zip.getInputStream(
                                 assertNotNull(
