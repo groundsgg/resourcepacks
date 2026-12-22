@@ -11,6 +11,28 @@ import tools.jackson.databind.json.JsonMapper
 
 class DialogueContributionTest {
     @Test
+    fun `every pinned dialogue effect resolves its vertex shader on 26_4`() {
+        val contribution = DialogueContribution.create()
+        val entries = contribution.entries.associateBy { it.path.value }
+        val mapper = JsonMapper.builder().build()
+        val effects = entries.filterKeys { it.startsWith("assets/dialogue/post_effect/") }
+        assertTrue("assets/dialogue/post_effect/vignette_250_enter_a.json" in effects)
+        for ((path, effect) in effects) {
+            val passes = effect.source.openStream().use { mapper.readTree(it) }.get("passes")
+            assertTrue(passes.size() > 0, path)
+            for (pass in passes) {
+                val (namespace, name) = pass.get("vertex_shader").asString().split(":")
+                val vertex = "assets/$namespace/shaders/$name.vsh"
+                val entry = assertNotNull(entries[vertex], "$path requires $vertex")
+                assertTrue(contribution.vanillaClaims.any { it.path.value == vertex })
+                val source = entry.source.openStream().bufferedReader().use { it.readText() }
+                assertTrue("#include <minecraft:fullscreen_triangle.glsl>" in source)
+                assertTrue("fullscreen_triangle_position()" in source)
+            }
+        }
+    }
+
+    @Test
     fun `Guide speech event resolves every sample in the assembled contribution`() {
         val base = "/grounds-dialogue/grounds-26.3/"
         val mapper = JsonMapper.builder().build()
