@@ -119,9 +119,9 @@ internal object CompassOutline {
             int kind = payload & 7;
             float body = float((payload >> 3) & 63) * 9.0;
             float tipWidth = float(payload >> 15);
-            float x = (kind == 1 || kind == 4) ? 195.0 : 6.0;
+            float x = (kind == 1 || kind == 4 || kind == 6) ? 195.0 : 6.0;
             float y = float((payload >> 9) & 63) * 9.0;
-            vec2 box = vec2(kind == 2 ? 372.0 : 183.0, kind >= 3 ? 54.0 : 117.0);
+            vec2 box = vec2((kind == 2 || kind == 7) ? 372.0 : 183.0, kind >= 5 ? 81.0 : kind >= 3 ? 54.0 : 117.0);
             vec2 screen = ceil(abs(2.0 / vec2(ProjMat[0][0],ProjMat[1][1])) - 0.001);
             // 26.3 HeaderAndFooterLayout reserves 33px at each end, with up to 30px
             // extra above the body. FocusableTextWidget adds 4px padding on each side.
