@@ -235,6 +235,23 @@ class MenuPackTest {
                         chars.forEach { check(markers.add(it.code)) }
                     }
                     assertEquals((0xE000..0xE00B).toSet() + (0xE010..0xE3B7), markers)
+                    for ((row, top) in mapOf("detail" to 6, "title" to 7)) {
+                        val path = "assets/grounds/font/menu/queue_$row.json"
+                        val provider =
+                            zip.getInputStream(assertNotNull(zip.getEntry(path))).use {
+                                tools.jackson.databind
+                                    .ObjectMapper()
+                                    .readTree(it)["providers"]
+                                    .single()
+                            }
+                        assertEquals(
+                            "grounds:font/menu/queue_dots.png",
+                            provider["file"].asString(),
+                        )
+                        assertEquals("\uE008\uE009\uE00A", provider["chars"][0].asString())
+                        assertEquals(3, provider["height"].asInt())
+                        assertEquals(top, 7 - provider["ascent"].asInt())
+                    }
                     val dots =
                         zip.getInputStream(
                                 assertNotNull(

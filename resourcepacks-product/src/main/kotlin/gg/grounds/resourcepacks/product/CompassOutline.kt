@@ -69,6 +69,9 @@ internal object CompassOutline {
                 "assets/grounds/textures/font/menu/queue_dots.png",
                 dotBytes.toByteArray(),
             ),
+            // The banner keeps its original baseline. The card rows have taller line boxes.
+            queueFont("detail", 1),
+            queueFont("title", 0),
             PackEntry.bytes("assets/grounds/textures/font/menu/outline.png", bytes.toByteArray()),
             PackEntry.bytes(
                 "assets/grounds/textures/font/menu/outline_rows.png",
@@ -80,6 +83,12 @@ internal object CompassOutline {
             ),
         )
     }
+
+    private fun queueFont(row: String, ascent: Int) =
+        PackEntry.text(
+            "assets/grounds/font/menu/queue_$row.json",
+            """{"providers":[{"type":"bitmap","file":"grounds:font/menu/queue_dots.png","height":3,"ascent":$ascent,"chars":["\ue008\ue009\ue00a"]}]}""",
+        )
 
     private const val SITE = "    if (grounds_data(texel, direction, 0) == GROUNDS_ID) {"
 
