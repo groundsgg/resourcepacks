@@ -288,9 +288,10 @@ internal object ProductGraph {
             id,
             supportedFormats,
             entries +
-                sprites +
+                sprites.filterNot { it.path.value.contains("/hub_source_") } +
                 MenuPack.entries() +
                 CompassOutline.entries() +
+                HubArt.entries(sprites) +
                 ControlHover.entries(),
             vanillaClaims + MenuPack.vanillaClaims,
             provides,
@@ -602,6 +603,36 @@ internal object ProductGraph {
                 ArtworkExpectation(
                     17980,
                     "e53e336dced2e7d692bd29179b7715f77bdd50f68a315100c82e4330d53a1083",
+                ),
+            "menu/hub_source_bedwars.png" to
+                ArtworkExpectation(
+                    73759,
+                    "181f50039015cb6aa6f7a9feb182eb15351613286ce9cd3cb5588f26cd7dd5be",
+                ),
+            "menu/hub_source_city.png" to
+                ArtworkExpectation(
+                    3609452,
+                    "af9461f0cb3755ace9a01196836d2d5a4f01acf6d46feb56af849a8cdb991ad2",
+                ),
+            "menu/hub_source_duel.png" to
+                ArtworkExpectation(
+                    141523,
+                    "857a1bacf9e4a8f6397689a9a1b28b8ba2cb8532ada9e139b00b6931b83c80f7",
+                ),
+            "menu/hub_source_getdown.png" to
+                ArtworkExpectation(
+                    91550,
+                    "3070a0ad97da25ec77f64777a6d9dc816c2d66e607fdd0b1184c4ea29d6daa29",
+                ),
+            "menu/hub_source_survivalgames.png" to
+                ArtworkExpectation(
+                    95436,
+                    "1d7a376618d2d11fbcae6da75d172b763f6251aa02d02b4d350ded7d15eb9dc4",
+                ),
+            "menu/hub_source_worlds.png" to
+                ArtworkExpectation(
+                    3013,
+                    "6412a12e75d6330d7ab5ba35cc677cf4e5c9e2bb27ee898c5939f601d11905e8",
                 ),
             "menu/compass_bedwars_featured.png" to
                 ArtworkExpectation(
