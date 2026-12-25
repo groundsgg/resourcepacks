@@ -64,20 +64,44 @@ void main() { color = texture(Sampler0, texCoord0) * vertexColor; }
         ctx.buffer(struct.pack("16f", *projection)).bind_to_uniform_block(1)
         frame = ctx.simple_framebuffer((width, height), components=3)
         frame.use()
-        for kind in range(5):
-            x = width // 2 - 192 + (195 if kind in (1, 4) else 6)
-            offset = 81 if kind < 3 else 234
+        for kind in range(15):
+            x = max(26, width // 2 - 192) + (195 if kind in (1, 4, 6) else 6)
+            offset = 72 if kind >= 5 else 81 if kind < 3 else 234
             body = 369
             scrolling = height < body + 74
             y = (37 - (scroll or 0) if scrolling else min(67, height - body - 37)) + offset
-            w, h = (372 if kind == 2 else 183), (117 if kind < 3 else 54)
+            w, h = (372 if kind in (2, 7) else 183), (81 if kind >= 5 else 117 if kind < 3 else 54)
             payload = (180 << 15) | ((offset // 9) << 9) | ((body // 9) << 3) | kind
+            icon = kind >= 8
+            header = kind >= 11
+            if header:
+                if scroll is None:
+                    continue
+                narrow = kind >= 13
+                local_x = (12, 353, 12, 222)[kind - 11]
+                x = max(26, width // 2 - (126 if narrow else 192)) + local_x
+                y += 9 - offset
+                w = h = 18
+                payload = (54 << 15) | ((61 if narrow else 62) << 9) | local_x
+            elif icon:
+                x = max(26, width // 2 - 192) + (314, 346, 282)[kind - 8]
+                y += body - 37 - offset
+                w = h = 28
+                payload = (54 << 15) | (63 << 9) | ((body // 9) << 3) | (kind - 8)
             rgb = [(payload >> shift & 255) / 255 for shift in (16, 8, 0)]
-            for tx, dy in [(x + 90, 0), (x - 30, 30), (x + 10, 8), (x + 30, h - 1)]:
+            positions = [(x + 90, 0), (x - 30, 30), (x + 10, 8), (x + 30, h - 1)]
+            if icon:
+                positions = [(x + 14, 14), (x - 42, 16), (x + 18, 27)]
+            if header:
+                positions = [(x + 12, 0), (x - 41, 5), (x + 21, 17)]
+            for tx, dy in positions:
                 if not 33 <= y + dy < height - 33:
                     continue
                 ty = y + dy - 12
-                strip = dy - (dy % 9) % 2 if scroll is not None else 0
+                line_offset = (dy + (8 if icon else 0)) % 9
+                strip = dy - line_offset % 2 if scroll is not None else 0
+                if header:
+                    strip = dy
                 atlas_height = strips.height if scroll is not None else atlas.height
                 vertices = bytearray()
                 for glyph in range(8):
@@ -91,25 +115,23 @@ void main() { color = texture(Sampler0, texCoord0) * vertexColor; }
                 vao = ctx.vertex_array(program, [(ctx.buffer(vertices), "3f 4f 2f", "Position", "Color", "UV0")])
                 vao.render()
                 pixels = frame.read(components=3, alignment=1)
-                # Legacy yellow is (253,251,64..71) multiplied by (1,.87,.87).
                 actual = pixels[::3]
-                assert set(pixels[2::3]) <= {0, *range(56, 63)}
+                assert actual == pixels[1::3] == pixels[2::3]
                 # Free thumb dragging can land between the two pixel candidates.
                 shift = 0
-                if scrolling and scroll is not None and scroll % 2 and strip % 9 != 8:
+                if not header and scrolling and scroll is not None and scroll % 2 and line_offset != 8:
                     shift = 1 if dy > strip else -1
                 top = y + shift
                 expected = bytearray(width * height)
                 if scroll is not None or (width >= 412 and not scrolling):
                     for row in range(max(top, 33), min(top + h, height - 33)):
-                        for col in range(x, x + w):
-                            if tx - 4 <= col < tx + 184 and ty - 4 <= row < ty + 22:
+                        for col in range(x, min(width, x + w)):
+                            if tx - 4 <= col < tx + (58 if icon else 184) and ty - 4 <= row < ty + (12 if icon else 22):
                                 continue
                             if row in (top, top + h - 1) or col in (x, x + w - 1):
                                 expected[(height - 1 - row) * width + col] = 255
                 case = (width, height, scroll, kind, tx, ty)
-                for channel, intensity in ((actual, 253), (pixels[1::3], 218)):
-                    assert channel == expected.translate(bytes.maketrans(b"\xff", bytes([intensity]))), case
+                assert actual == expected, case
 
 
 def verify_controls(ctx, program, identity, sheet):
@@ -123,9 +145,9 @@ def verify_controls(ctx, program, identity, sheet):
         ctx.buffer(struct.pack("16f", *projection)).bind_to_uniform_block(1)
         frame = ctx.simple_framebuffer((width, height), components=4)
         frame.use()
-        for face, (w, h) in enumerate([(28, 28), (36, 18), (78, 18), (80, 15), (96, 18), (144, 18)]):
-            x, y = 148, 72
-            left = width // 2 - 192 + x
+        for face, (w, h) in enumerate([(28, 28), (36, 18), (78, 18), (80, 15), (96, 18), (144, 18), (100, 36), (183, 18), (183, 36), (183, 45), (372, 39)]):
+            x, y = (6 if w == 372 else 148), 72
+            left = max(26, width // 2 - 192) + x
             top = (46 if scroll is None else 37 - scroll) + y
             payload = (x << 15) | (y << 6) | 41
             rgb = [(payload >> shift & 255) / 255 for shift in (16, 8, 0)]

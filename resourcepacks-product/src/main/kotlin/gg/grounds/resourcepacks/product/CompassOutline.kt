@@ -12,7 +12,11 @@ import javax.imageio.ImageIO
 internal object CompassOutline {
     fun entries(): List<PackEntry> {
         val image = BufferedImage(32, 4, BufferedImage.TYPE_INT_ARGB)
-        for (x in 0..31) for (y in 0..3) image.setRGB(x, y, 0xfffdfb40.toInt() + x / 4)
+        for (x in 0..31) for (y in 0..3) image.setRGB(
+            x,
+            y,
+            if (y == 0 || y == 3) 0xfffdfb40.toInt() + x / 4 else -1,
+        )
         val bytes = ByteArrayOutputStream()
         check(ImageIO.write(image, "png", bytes))
         // The hovered scanline travels with each edge, including both tooltip segments.
@@ -20,11 +24,9 @@ internal object CompassOutline {
         val rows =
             (0 until 117).joinToString(",") { row ->
                 for (x in 0..31) for (y in 0..3) {
-                    // Only the outer rows carry position data. Sample legacy yellow in the middle.
-                    val color =
-                        if (y == 0 || y == 3) 0xfffd0050.toInt() + (row shl 8)
-                        else 0xfffdfb40.toInt()
-                    strips.setRGB(x, row * 4 + y, color + x / 4)
+                    // Only the outer rows carry position data. Sample white in the middle.
+                    val color = if (y == 0 || y == 3) 0xfffd0050.toInt() + (row shl 8) else -1
+                    strips.setRGB(x, row * 4 + y, if (color == -1) color else color + x / 4)
                 }
                 String(CharArray(8) { (0xE010 + row * 8 + it).toChar() }).let { "\"$it\"" }
             }
@@ -48,11 +50,28 @@ internal object CompassOutline {
                 val name = if (dy == 8) "outline_hit" else "outline_pair"
                 """{"type":"bitmap","file":"grounds:font/menu/$name.png","height":$height,"ascent":${-2-dy},"chars":["${(0xE000+dy).toChar()}","${(0xE010+dy).toChar()}"]}"""
             }
+        // One exact cursor row per navigation hit, including scrolled and modal headers.
+        val nav = BufferedImage(17, 1, BufferedImage.TYPE_INT_ARGB)
+        nav.setRGB(16, 0, 0x01ffffff)
+        val navBytes = ByteArrayOutputStream()
+        check(ImageIO.write(nav, "png", navBytes))
+        val navProviders =
+            (0..8).joinToString(",") { dy ->
+                """{"type":"bitmap","file":"grounds:font/menu/nav_hit.png","height":1,"ascent":${-2-dy},"chars":["${(0xe000+dy).toChar()}"]}"""
+            }
         val dots = BufferedImage(12, 4, BufferedImage.TYPE_INT_ARGB)
         for (x in 0..11) for (y in 0..3) dots.setRGB(x, y, 0xfffdfb48.toInt() + x / 4)
         val dotBytes = ByteArrayOutputStream()
         check(ImageIO.write(dots, "png", dotBytes))
         return listOf(
+            PackEntry.bytes(
+                "assets/grounds/textures/font/menu/nav_hit.png",
+                navBytes.toByteArray(),
+            ),
+            PackEntry.text(
+                "assets/grounds/font/menu/nav_hit.json",
+                """{"providers":[$navProviders]}""",
+            ),
             PackEntry.bytes(
                 "assets/grounds/textures/font/menu/outline_pair.png",
                 pairBytes.toByteArray(),
@@ -122,6 +141,15 @@ internal object CompassOutline {
             float x = (kind == 1 || kind == 4 || kind == 6) ? 195.0 : 6.0;
             float y = float((payload >> 9) & 63) * 9.0;
             vec2 box = vec2((kind == 2 || kind == 7) ? 372.0 : 183.0, kind >= 5 ? 81.0 : kind >= 3 ? 54.0 : 117.0);
+            // Reserved rows encode 252px search and 384px regular headers, then footer icons.
+            int rowCode = (payload >> 9) & 63;
+            bool headerIcon = rowCode == 61 || rowCode == 62;
+            bool footerIcon = rowCode == 63;
+            if (footerIcon) {
+                x = kind == 2 ? 282.0 : kind == 0 ? 314.0 : 346.0;
+                y = body - 37.0;
+                box = vec2(28.0);
+            }
             vec2 screen = ceil(abs(2.0 / vec2(ProjMat[0][0],ProjMat[1][1])) - 0.001);
             // 26.3 HeaderAndFooterLayout reserves 33px at each end, with up to 30px
             // extra above the body. FocusableTextWidget adds 4px padding on each side.
@@ -135,16 +163,25 @@ internal object CompassOutline {
             // Work in absolute GUI coordinates. The tooltip can flip to the left of the cursor.
             vec2 tip = Position.xy - corner - vec2(2.0 * float(glyph), 6.0);
             vec2 lo = tip - vec2(4.0);
-            vec2 hi = tip + vec2(tipWidth + 4.0, 22.0);
-            float left = floor(screen.x * 0.5) - 192.0 + x;
+            vec2 hi = tip + vec2(tipWidth + 4.0, (footerIcon || headerIcon) ? 12.0 : 22.0);
+            // Vanilla keeps the 384px dialog at least 26px from the left in narrow windows.
+            float left = max(26.0, floor(screen.x * 0.5) - 192.0) + x;
             float top = min(67.0, screen.y - body - 37.0) + y;
 
-            if (scrolling) {
+            if (headerIcon) {
+                // Position from the actual hovered pixel. No panel-height assumption for maps,
+                // search fields, loading screens or overlays.
+                float halfWidth = rowCode == 61 ? 126.0 : 192.0;
+                left = max(26.0, floor(screen.x * 0.5) - halfWidth) + float(payload & 511);
+                top = tip.y + 12.0 - float(mark.g);
+                box = vec2(18.0);
+                scrolling = true;
+            } else if (scrolling) {
                 // DefaultTooltipPositioner places the tooltip 12px above the cursor.
                 // Green encodes the first scanline of a hit. For two-pixel strips the
                 // two possible offsets differ by one. Wheel steps are always even (10px).
                 float delta = 37.0 + y + float(mark.g) - (tip.y + 12.0);
-                if (mark.g % 9 != 8) delta = 2.0 * ceil(delta * 0.5);
+                if ((footerIcon ? mark.g % 9 != 0 : mark.g % 9 != 8)) delta = 2.0 * ceil(delta * 0.5);
                 top = 37.0 + y - clamp(delta, 0.0, body + 74.0 - screen.y);
             }
 
@@ -177,8 +214,8 @@ internal object CompassOutline {
             // Crop the four individual edge quads, never paint over the title or Done button.
             if (scrolling) pixel.y = clamp(pixel.y, 33.0, screen.y - 33.0);
             gl_Position = ProjMat * ModelViewMat * vec4(pixel, Position.z, 1.0);
-            texCoord0 = hasStrip ? (floor(texel) + 0.5 - direction * 1.5) / texSize : UV0;
-            vertexColor = vec4(1.0,0.87,0.87,1.0);
+            texCoord0 = (floor(texel) + 0.5 - direction * 1.5) / texSize;
+            vertexColor = vec4(1.0);
             return;
         }
         """

@@ -18,6 +18,47 @@ class HubArtTest {
     }
 
     @Test
+    fun `footer keeps the menu envelope and the original glyph advances`() {
+        fun source(name: String) =
+            javax.imageio.ImageIO.read(
+                java.io.File("../art/platform/menu/v4_current_icon_$name.png")
+            )
+        val icons = HubArt.footerIcons(::source)
+        assertEquals(listOf(24, 20, 20, 20, 20, 20), icons.map { it.height })
+        for (icon in icons) {
+            assertEquals(20, icon.width)
+            assertTrue((0 until icon.height).any { icon.getRGB(19, it) ushr 24 == 255 })
+        }
+        val mail = source("private_messages")
+        for (y in 0..19) for (x in 0..19) assertEquals(
+            mail.getRGB(x + 2, y + 2),
+            icons[3].getRGB(x, y),
+        )
+    }
+
+    @Test
+    fun `actions preserve the settings stone texture and tint only destructive actions`() {
+        val stone =
+            javax.imageio.ImageIO.read(
+                java.io.File("../art/platform/menu/v4_material_language.png")
+            )
+        val normal = HubArt.actionButton(stone, danger = false)
+        val danger = HubArt.actionButton(stone, danger = true)
+        for (button in listOf(normal, danger)) {
+            assertEquals(183, button.width)
+            assertEquals(18, button.height)
+            assertTrue((3..179).map { button.getRGB(it, 8) }.distinct().size > 4)
+            for (x in 3..179) assertTrue(Color(button.getRGB(x, 8)).red > 0)
+        }
+        for (y in 0..17) for (x in 0..2) {
+            assertEquals(stone.getRGB(x, y), normal.getRGB(x, y))
+            assertEquals(stone.getRGB(95 - x, y), normal.getRGB(182 - x, y))
+        }
+        val red = Color(danger.getRGB(90, 8))
+        assertTrue(red.red > red.green && red.red > red.blue)
+    }
+
+    @Test
     fun `all eight motifs keep the same skyline and have a gold current frame`() {
         val worlds =
             javax.imageio.ImageIO.read(java.io.File("../art/platform/menu/hub_source_worlds.png"))
@@ -33,8 +74,9 @@ class HubArtTest {
                 val contrast = (gold + 0.05) / (background + 0.05)
                 assertTrue(contrast >= 4.5, "world=$i x=$x y=$y contrast=$contrast")
             }
-            for (x in 100..181) for (y in 1..34) {
-                assertEquals(small.getRGB(x, y), wide.getRGB(x + 189, y))
+            assertEquals(39, wide.height)
+            for (x in 100..181) for (y in 2..34) {
+                assertEquals(small.getRGB(x, y), wide.getRGB(x + 189, y + 3))
                 if (x < 166 && y in 2..14) assertEquals(small.getRGB(x, y), selected.getRGB(x, y))
             }
         }
