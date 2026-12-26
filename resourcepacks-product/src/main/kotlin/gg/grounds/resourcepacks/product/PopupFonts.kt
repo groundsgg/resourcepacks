@@ -29,8 +29,7 @@ internal object PopupFonts {
             if (!path.startsWith("${ROOT}menu/") || !path.endsWith(".json")) continue
             val name = path.substringAfterLast('/').removeSuffix(".json")
             if (
-                name.startsWith("concept_") &&
-                    !name.matches(Regex("concept_(header|hint|label)_[147]"))
+                name.startsWith("concept_") && !name.matches(Regex("concept_(header|hint|label)_4"))
             )
                 continue
             if (
@@ -46,7 +45,33 @@ internal object PopupFonts {
                     .filter { p ->
                         val file = p.get("file")?.asString().orEmpty()
                         when (name) {
-                            "art" -> art.any { it in file }
+                            "art" ->
+                                art.any { it in file } &&
+                                    p.get("chars").first().asString().first().code.let {
+                                        it / 16 in
+                                            setOf(
+                                                0xe5a,
+                                                0xe96,
+                                                0xe97,
+                                                0xe98,
+                                                0xea0,
+                                                0xea1,
+                                                0xf16,
+                                                0xf1e,
+                                                0xf1f,
+                                                0xf22,
+                                                0xf23,
+                                                0xf24,
+                                                0xf25,
+                                                0xf28,
+                                                0xf2b,
+                                                0xf68,
+                                                0xf69,
+                                            )
+                                    }
+                            "current_art" ->
+                                p.get("chars").first().asString().first().code / 16 in
+                                    setOf(0xe02, 0xe04, 0xe07, 0xe09, 0xe10, 0xe18, 0xe1b)
                             "selector" -> "globe" in file
                             else -> true
                         }

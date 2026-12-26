@@ -21,6 +21,16 @@ class MenuPackTest {
                         built.single { it.pack.role == PackRole.PLATFORM }.scratchFile
                     )
                 ZipFile(zipPath.toFile()).use { zip ->
+                    // The notice pushes the bottom corners to row 35 after sending a request.
+                    val popup = "assets/grounds/font/popup"
+                    for (row in listOf(20, 22, 25, 27, 30, 32, 33, 35, 47)) {
+                        val entry = assertNotNull(zip.getEntry("$popup/$row/menu/art.json"))
+                        val json = zip.getInputStream(entry).bufferedReader().use { it.readText() }
+                        for (side in listOf("left", "right")) {
+                            kotlin.test.assertTrue("v4_inventory_bottom_$side.png" in json)
+                        }
+                    }
+                    assertNotNull(zip.getEntry("$popup/footer.json"))
                     val font =
                         zip.getInputStream(
                                 assertNotNull(zip.getEntry("assets/grounds/font/menu/compass.json"))
