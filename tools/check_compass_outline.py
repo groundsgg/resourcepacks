@@ -64,7 +64,7 @@ void main() { color = texture(Sampler0, texCoord0) * vertexColor; }
         ctx.buffer(struct.pack("16f", *projection)).bind_to_uniform_block(1)
         frame = ctx.simple_framebuffer((width, height), components=3)
         frame.use()
-        for kind in range(15):
+        for kind in range(22):
             x = max(26, width // 2 - 192) + (195 if kind in (1, 4, 6) else 6)
             offset = 72 if kind >= 5 else 81 if kind < 3 else 234
             body = 369
@@ -77,12 +77,16 @@ void main() { color = texture(Sampler0, texCoord0) * vertexColor; }
             if header:
                 if scroll is None:
                     continue
-                narrow = kind >= 13
-                local_x = (12, 353, 12, 222)[kind - 11]
+                narrow = 13 <= kind < 15
+                local_x = 96 if kind >= 15 else (12, 353, 12, 222)[kind - 11]
                 x = max(26, width // 2 - (126 if narrow else 192)) + local_x
                 y += 9 - offset
                 w = h = 18
                 payload = (54 << 15) | ((61 if narrow else 62) << 9) | local_x
+                if kind >= 15:
+                    w, h = [(28, 28), (28, 14), (96, 18), (126, 18), (144, 18), (190, 18), (99, 18)][kind - 15]
+                    y += 108
+                    payload = ((0 if kind >= 20 else 54) << 15) | ((54 + kind - 15) << 9) | local_x
             elif icon:
                 x = max(26, width // 2 - 192) + (314, 346, 282)[kind - 8]
                 y += body - 37 - offset
@@ -93,7 +97,7 @@ void main() { color = texture(Sampler0, texCoord0) * vertexColor; }
             if icon:
                 positions = [(x + 14, 14), (x - 42, 16), (x + 18, 27)]
             if header:
-                positions = [(x + 12, 0), (x - 41, 5), (x + 21, 17)]
+                positions = [(x + 12, 0), (x - 41, 5), (x + 21, h - 1)]
             for tx, dy in positions:
                 if not 33 <= y + dy < height - 33:
                     continue
@@ -126,7 +130,7 @@ void main() { color = texture(Sampler0, texCoord0) * vertexColor; }
                 if scroll is not None or (width >= 412 and not scrolling):
                     for row in range(max(top, 33), min(top + h, height - 33)):
                         for col in range(x, min(width, x + w)):
-                            if tx - 4 <= col < tx + (58 if icon else 184) and ty - 4 <= row < ty + (12 if icon else 22):
+                            if kind < 20 and tx - 4 <= col < tx + (58 if icon else 184) and ty - 4 <= row < ty + (12 if icon and kind != 16 else 22):
                                 continue
                             if row in (top, top + h - 1) or col in (x, x + w - 1):
                                 expected[(height - 1 - row) * width + col] = 255

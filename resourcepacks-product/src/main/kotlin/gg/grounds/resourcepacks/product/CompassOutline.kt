@@ -51,13 +51,16 @@ internal object CompassOutline {
                 """{"type":"bitmap","file":"grounds:font/menu/$name.png","height":$height,"ascent":${-2-dy},"chars":["${(0xE000+dy).toChar()}","${(0xE010+dy).toChar()}"]}"""
             }
         // One exact cursor row per navigation hit, including scrolled and modal headers.
-        val nav = BufferedImage(17, 1, BufferedImage.TYPE_INT_ARGB)
-        nav.setRGB(16, 0, 0x01ffffff)
+        // Preserve the original 18px glyphs. Settings controls use one bank per face.
+        val widths = listOf(18, 28, 28, 96, 126, 144, 190, 99)
+        val nav = BufferedImage(widths.max() - 1, widths.size, BufferedImage.TYPE_INT_ARGB)
+        widths.forEachIndexed { index, width -> nav.setRGB(width - 2, index, 0x01ffffff) }
         val navBytes = ByteArrayOutputStream()
         check(ImageIO.write(nav, "png", navBytes))
         val navProviders =
             (0..8).joinToString(",") { dy ->
-                """{"type":"bitmap","file":"grounds:font/menu/nav_hit.png","height":1,"ascent":${-2-dy},"chars":["${(0xe000+dy).toChar()}"]}"""
+                val chars = widths.indices.joinToString(",") { "\"${(0xe000+it*16+dy).toChar()}\"" }
+                """{"type":"bitmap","file":"grounds:font/menu/nav_hit.png","height":1,"ascent":${-2-dy},"chars":[$chars]}"""
             }
         val dots = BufferedImage(12, 4, BufferedImage.TYPE_INT_ARGB)
         for (x in 0..11) for (y in 0..3) dots.setRGB(x, y, 0xfffdfb48.toInt() + x / 4)
@@ -152,7 +155,9 @@ internal object CompassOutline {
             vec2 box = vec2((kind == 2 || kind == 7) ? 372.0 : 183.0, kind >= 5 ? 81.0 : kind >= 3 ? 54.0 : 117.0);
             // Reserved rows encode 252px search and 384px regular headers, then footer icons.
             int rowCode = (payload >> 9) & 63;
-            bool headerIcon = rowCode == 61 || rowCode == 62;
+            // Settings faces use rows 54..60 and the same exact cursor offset as headers.
+            bool settingsControl = rowCode >= 54 && rowCode <= 60;
+            bool headerIcon = settingsControl || rowCode == 61 || rowCode == 62;
             bool footerIcon = rowCode == 63;
             if (footerIcon) {
                 x = kind == 2 ? 282.0 : kind == 0 ? 314.0 : 346.0;
@@ -172,7 +177,8 @@ internal object CompassOutline {
             // Work in absolute GUI coordinates. The tooltip can flip to the left of the cursor.
             vec2 tip = Position.xy - corner - vec2(2.0 * float(glyph), 6.0);
             vec2 lo = tip - vec2(4.0);
-            vec2 hi = tip + vec2(tipWidth + 4.0, (footerIcon || headerIcon) ? 12.0 : 22.0);
+            vec2 hi = tip + vec2(tipWidth + 4.0, rowCode == 55 ? 22.0 : (footerIcon || headerIcon) ? 12.0 : 22.0);
+            if (settingsControl && tipWidth == 0.0) hi = lo;
             // Vanilla keeps the 384px dialog at least 26px from the left in narrow windows.
             float left = max(26.0, floor(screen.x * 0.5) - 192.0) + x;
             float top = min(67.0, screen.y - body - 37.0) + y;
@@ -183,7 +189,10 @@ internal object CompassOutline {
                 float halfWidth = rowCode == 61 ? 126.0 : 192.0;
                 left = max(26.0, floor(screen.x * 0.5) - halfWidth) + float(payload & 511);
                 top = tip.y + 12.0 - float(mark.g);
-                box = vec2(18.0);
+                box = rowCode == 54 ? vec2(28.0) : rowCode == 55 ? vec2(28.0, 14.0) :
+                      rowCode == 56 ? vec2(96.0, 18.0) : rowCode == 57 ? vec2(126.0, 18.0) :
+                      rowCode == 58 ? vec2(144.0, 18.0) : rowCode == 59 ? vec2(190.0, 18.0) :
+                      rowCode == 60 ? vec2(99.0, 18.0) : vec2(18.0);
                 scrolling = true;
             } else if (scrolling) {
                 // DefaultTooltipPositioner places the tooltip 12px above the cursor.

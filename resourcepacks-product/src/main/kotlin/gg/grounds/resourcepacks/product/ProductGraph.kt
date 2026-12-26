@@ -284,14 +284,15 @@ internal object ProductGraph {
                     held.getValue(relative).readBytes(expected.size),
                 )
             }
+        val menus = MenuPack.entries() + HubArt.entries(sprites)
         return PackContribution(
             id,
             supportedFormats,
             entries +
                 sprites.filterNot { it.path.value.contains("/hub_source_") } +
-                MenuPack.entries() +
+                menus +
+                PopupFonts.entries(menus) +
                 CompassOutline.entries() +
-                HubArt.entries(sprites) +
                 ControlHover.entries(),
             vanillaClaims + MenuPack.vanillaClaims,
             provides,
