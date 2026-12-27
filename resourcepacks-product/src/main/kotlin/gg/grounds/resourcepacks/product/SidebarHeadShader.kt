@@ -11,13 +11,28 @@ internal object SidebarHeadShader {
 
     private val SHIFT =
         """
-        // Native player-head face and hat tiles, scoped to the sidebar's rank-icon column.
+        // Native player-head face and hat tiles, used by the hub and sidebar.
         // Other text and player heads (chat/tab/world) keep their original positions.
         vec2 skinTexture = vec2(textureSize(Sampler0, 0));
         bool skinU = abs(UV0.x - 0.125) < 0.00001 || abs(UV0.x - 0.25) < 0.00001 ||
                      abs(UV0.x - 0.625) < 0.00001 || abs(UV0.x - 0.75) < 0.00001;
         bool skinV = abs(UV0.y - 0.125) < 0.00001 || abs(UV0.y - 0.25) < 0.00001;
         if (all(equal(skinTexture, vec2(64.0))) && skinU && skinV) {
+            // Hub uses two near-white tints so older packs still show the native face.
+            // Keep the native advance for 20px icons and the 56px profile portrait.
+            ivec3 hubTint = ivec3(round(Color.rgb * 255.0));
+            bool hubButton = all(equal(hubTint, ivec3(254, 253, 250)));
+            bool hubCard = all(equal(hubTint, ivec3(254, 253, 251)));
+            bool hubPortrait = all(equal(hubTint, ivec3(254, 253, 252)));
+            if (hubButton || hubCard || hubPortrait) {
+                vec2 corner = sign(vec2(fract(UV0.x * 2.0) - 0.375, UV0.y - 0.1875));
+                // Second line at y=9, plus 7px baseline minus 8px ascent puts the centre at y=12.
+                vec2 offset = corner * (hubPortrait ? 24.0 : 6.0) + vec2(0.0, hubPortrait ? 33.0 : (hubButton ? 2.0 : 6.0));
+                gl_Position = ProjMat * ModelViewMat * vec4(Position.xy + offset, Position.z, 1.0);
+                vertexColor = vec4(1.0, 1.0, 1.0, Color.a);
+                texCoord0 = UV0;
+                return;
+            }
             vec4 skinClip = ProjMat * ModelViewMat * vec4(Position, 1.0);
             vec2 skinViewport = abs(vec2(2.0 / ProjMat[0][0], 2.0 / ProjMat[1][1]));
             vec2 skinLogical = ceil(skinViewport - vec2(0.001));

@@ -381,6 +381,12 @@ class ThemeAssetContractTest {
                 "menu/compass_battlegrounds_wide_right.png",
                 "menu/compass_bedwars_detail_left.png",
                 "menu/compass_bedwars_detail_right.png",
+                "menu/hub_source_bedwars.png",
+                "menu/hub_source_city.png",
+                "menu/hub_source_duel.png",
+                "menu/hub_source_getdown.png",
+                "menu/hub_source_survivalgames.png",
+                "menu/hub_source_worlds.png",
                 "menu/compass_bedwars_featured.png",
                 "menu/compass_bedwars_small.png",
                 "menu/compass_bedwars_wide_left.png",
@@ -893,7 +899,7 @@ class ThemeAssetContractTest {
                     ),
             )
         const val EXPECTED_ORIGINS_SHA256 =
-            "17dc337d6ddf7287b5337020a2ffdd672ab23fa09f6adc912763544ebbd5744a"
+            "83f00913e5f4369fb1c688ba67381c00b98e7ba880ff14d6fc65f2c8b6cdf496"
         const val EXPECTED_PROVENANCE_SHA256 =
             "445a79423d26b218a71628f6cb29288d3e0b855a7c9982295eeac6f6bdd7b2ea"
         val NATIVE_SETTINGS_OUTPUTS =

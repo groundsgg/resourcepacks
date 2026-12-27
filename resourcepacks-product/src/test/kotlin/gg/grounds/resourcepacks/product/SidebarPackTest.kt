@@ -51,6 +51,19 @@ class SidebarPackTest {
                             "assets/grounds/textures/font/sidebar_bar.png",
                         )
                         .forEach { assertNotNull(zip.getEntry(it), it) }
+                    for (id in 48..68) {
+                        val art = zip.getEntry("assets/grounds/textures/font/menu/hub_$id.png")
+                        val image = zip.getInputStream(art).use { ImageIO.read(it) }
+                        assertEquals(if ((id - 48) % 3 == 0) 183 else 186, image.width)
+                        assertEquals(81, image.height)
+                    }
+                    val textShader =
+                        zip.getInputStream(zip.getEntry("assets/minecraft/shaders/core/text.vsh"))
+                            .bufferedReader()
+                            .use { it.readText() }
+                    for (marker in listOf("ivec3(254, 253, 250)", "ivec3(254, 253, 251)")) {
+                        assertEquals(1, textShader.split(marker).size - 1)
+                    }
                     listOf("gui.vsh", "gui.fsh", "text.vsh").forEach { file ->
                         assertEquals(
                             1,
