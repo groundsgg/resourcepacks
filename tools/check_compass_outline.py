@@ -149,7 +149,7 @@ def verify_controls(ctx, program, identity, sheet):
         ctx.buffer(struct.pack("16f", *projection)).bind_to_uniform_block(1)
         frame = ctx.simple_framebuffer((width, height), components=4)
         frame.use()
-        for face, (w, h) in enumerate([(28, 28), (36, 18), (78, 18), (80, 15), (96, 18), (144, 18), (100, 36), (183, 18), (183, 36), (183, 45), (372, 39)]):
+        for face, (w, h) in enumerate([(28, 28), (36, 18), (78, 18), (80, 15), (96, 18), (144, 18), (100, 36), (183, 18), (183, 36), (183, 45), (372, 36)]):
             x, y = (6 if w == 372 else 148), 72
             left = max(26, width // 2 - 192) + x
             top = (46 if scroll is None else 37 - scroll) + y

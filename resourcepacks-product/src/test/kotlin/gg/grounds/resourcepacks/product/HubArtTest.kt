@@ -24,11 +24,12 @@ class HubArtTest {
                 java.io.File("../art/platform/menu/v4_current_icon_$name.png")
             )
         val icons = HubArt.footerIcons(::source)
-        assertEquals(listOf(24, 20, 20, 20, 20, 20), icons.map { it.height })
+        assertEquals(listOf(24, 20, 20, 20, 20, 20, 20), icons.map { it.height })
         for (icon in icons) {
             assertEquals(20, icon.width)
             assertTrue((0 until icon.height).any { icon.getRGB(19, it) ushr 24 == 255 })
         }
+        assertTrue(icons[4].getRGB(19, 13) != icons[6].getRGB(19, 13))
         val mail = source("private_messages")
         for (y in 0..19) for (x in 0..19) assertEquals(
             mail.getRGB(x + 2, y + 2),
@@ -70,13 +71,14 @@ class HubArtTest {
             // Even the brightest scene pixels must stay dark beneath the gold location text.
             val gold = luminance(Color(0xffda68))
             for (x in 100..177) for (y in 21..29) {
+                assertEquals(selected.getRGB(x, y), small.getRGB(x, y))
                 val background = luminance(Color(selected.getRGB(x, y)))
                 val contrast = (gold + 0.05) / (background + 0.05)
                 assertTrue(contrast >= 4.5, "world=$i x=$x y=$y contrast=$contrast")
             }
-            assertEquals(39, wide.height)
+            assertEquals(small.height, wide.height)
             for (x in 100..181) for (y in 2..34) {
-                assertEquals(small.getRGB(x, y), wide.getRGB(x + 189, y + 3))
+                assertEquals(small.getRGB(x, y), wide.getRGB(x + 189, y))
                 if (x < 166 && y in 2..14) assertEquals(small.getRGB(x, y), selected.getRGB(x, y))
             }
         }

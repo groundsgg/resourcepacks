@@ -102,7 +102,7 @@ internal object ControlHover {
                       face == 3 ? 80.0 : face == 4 ? 96.0 : face == 5 ? 144.0 :
                       face == 6 ? 100.0 : face == 10 ? 372.0 : 183.0;
             float h = face == 0 ? 28.0 : face == 3 ? 15.0 :
-                      face == 9 ? 45.0 : face == 10 ? 39.0 : (face == 6 || face == 8) ? 36.0 : 18.0;
+                      face == 9 ? 45.0 : (face == 6 || face == 8 || face == 10) ? 36.0 : 18.0;
             vec2 local = vec2(1.0) + corner * vec2(w - 2.0, h - 2.0);
             if (edge < 2) local = vec2(corner.x * w, float(edge) * (h - 1.0) + corner.y);
             else if (edge < 4) local.x = float(edge - 2) * (w - 1.0) + corner.x;

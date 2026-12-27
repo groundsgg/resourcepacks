@@ -157,10 +157,10 @@ internal object CompassOutline {
             int rowCode = (payload >> 9) & 63;
             // Settings faces use rows 54..60 and the same exact cursor offset as headers.
             bool settingsControl = rowCode >= 54 && rowCode <= 60;
-            bool headerIcon = settingsControl || rowCode == 61 || rowCode == 62;
+            bool headerIcon = rowCode == 53 || settingsControl || rowCode == 61 || rowCode == 62;
             bool footerIcon = rowCode == 63;
             if (footerIcon) {
-                x = kind == 2 ? 282.0 : kind == 0 ? 314.0 : 346.0;
+                x = kind >= 4 ? 54.0 + 124.0 * float(kind - 4) : kind == 3 ? 160.0 : kind == 2 ? 282.0 : kind == 0 ? 314.0 : 346.0;
                 y = body - 37.0;
                 box = vec2(28.0);
             }
@@ -189,7 +189,7 @@ internal object CompassOutline {
                 float halfWidth = rowCode == 61 ? 126.0 : 192.0;
                 left = max(26.0, floor(screen.x * 0.5) - halfWidth) + float(payload & 511);
                 top = tip.y + 12.0 - float(mark.g);
-                box = rowCode == 54 ? vec2(28.0) : rowCode == 55 ? vec2(28.0, 14.0) :
+                box = rowCode == 53 ? vec2(100.0, 36.0) : rowCode == 54 ? vec2(28.0) : rowCode == 55 ? vec2(28.0, 14.0) :
                       rowCode == 56 ? vec2(96.0, 18.0) : rowCode == 57 ? vec2(126.0, 18.0) :
                       rowCode == 58 ? vec2(144.0, 18.0) : rowCode == 59 ? vec2(190.0, 18.0) :
                       rowCode == 60 ? vec2(99.0, 18.0) : vec2(18.0);

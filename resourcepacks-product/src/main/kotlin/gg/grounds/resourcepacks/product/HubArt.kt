@@ -20,7 +20,7 @@ internal object HubArt {
     ): BufferedImage {
         require(worlds.width == 56 && worlds.height == skies.size * 24)
         val w = if (wide) 372 else 183
-        val h = if (wide) 39 else 36
+        val h = 36
         return panel(w, h) {
             color = Color(if (selected) 0xffda68 else 0x14141b)
             fillRect(0, 0, w, h)
@@ -47,9 +47,8 @@ internal object HubArt {
             fillRect(1, 1, w - 2, 1)
             color = Color(0, 0, 0, 72)
             fillRect(1, h - 3, w - 2, 2)
+            shadeCaption(skies[index], 15, 35, w - 183)
             if (selected) {
-                // Keep the current-location caption legible over the bright skyline.
-                shadeCaption(skies[index], 15, 35)
                 color = Color(0xffda68)
                 drawRect(1, 1, w - 3, h - 3)
                 for ((i, y) in listOf(7, 8, 7, 6, 5).withIndex()) fillRect(w - 17 + 2 * i, y, 2, 2)
@@ -57,11 +56,11 @@ internal object HubArt {
         }
     }
 
-    private fun java.awt.Graphics2D.shadeCaption(sky: Int, top: Int, bottom: Int) {
+    private fun java.awt.Graphics2D.shadeCaption(sky: Int, top: Int, bottom: Int, left: Int = 0) {
         for (y in top until bottom) {
             val alpha = 200 * minOf(y - top + 1, bottom - y, 6) / 6
             color = Color(sky or (alpha shl 24), true)
-            fillRect(2, y, 179, 1)
+            fillRect(left + 98, y, 83, 1)
         }
     }
 
@@ -257,7 +256,26 @@ internal object HubArt {
                     "  ################  ",
                 )
             }
-        return listOf(profile, disband, leave, message, remove, crown)
+        val kick =
+            panel(20, 20) {
+                drawImage(face, 0, 1, null)
+                pixels(
+                    8,
+                    8,
+                    "      #",
+                    "      ##",
+                    "      #h#",
+                    "#######hr#",
+                    "#hhhhhhhrr#",
+                    "#rrrrrrrrrr#",
+                    "#dddddddrr#",
+                    "#######dr#",
+                    "      #d#",
+                    "      ##",
+                    "      #",
+                )
+            }
+        return listOf(profile, disband, leave, message, remove, crown, kick)
     }
 
     private fun java.awt.Graphics2D.pixels(left: Int, top: Int, vararg rows: String) {
@@ -311,7 +329,6 @@ internal object HubArt {
             for (half in 0..1) add(
                 16 + index * 2 + half,
                 wide.getSubimage(half * 186, 0, 186, wide.height),
-                ascent = 10,
             )
         }
         // A flat inventory header instead of the dark tab strip used by Settings.
@@ -340,6 +357,7 @@ internal object HubArt {
                 color = Color(0xffda73)
                 for (i in 0..4) fillRect(67 + 2 - kotlin.math.abs(i - 2), 6 + i, 2, 1)
             },
+            ascent = 3, // Four pixels below the title bar on the same text row.
         )
         for (i in 0..7) {
             val w = 1 shl i
