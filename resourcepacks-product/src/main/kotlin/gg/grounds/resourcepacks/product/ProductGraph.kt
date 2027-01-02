@@ -127,7 +127,7 @@ internal object ProductGraph {
                     .withLicense(held.getValue(PLATFORM_LICENSE_SOURCE), PLATFORM_LICENSE_ENTRY)
                     .withTabArtwork(held)
                     .withChatFont(held)
-                    .withHud()
+                    .withHud(held)
                     .withSidebarFont(held)
                     .withMenu(held)
                     .withWelcomeFont(held)
@@ -428,7 +428,7 @@ internal object ProductGraph {
         )
     }
 
-    private fun PackContribution.withHud(): PackContribution =
+    private fun PackContribution.withHud(held: Map<String, HeldSourceFile>): PackContribution =
         PackContribution(
             id,
             supportedFormats,
@@ -438,7 +438,11 @@ internal object ProductGraph {
                     PackEntry.bytes("assets/grounds/textures/font/$name", bytes)
                 } +
                 HiddenBossBar.entries() +
-                QueueFont.entries(),
+                QueueFont.entries(
+                    held
+                        .getValue(QueueFont.SOCIAL_ICON)
+                        .readBytes(MENU_ARTWORK.getValue(QueueFont.SOCIAL_ICON).size)
+                ),
             vanillaClaims + HiddenBossBar.vanillaClaims,
             provides,
             requires,

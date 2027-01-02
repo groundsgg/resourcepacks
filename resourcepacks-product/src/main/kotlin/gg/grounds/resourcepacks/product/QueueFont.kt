@@ -11,43 +11,38 @@ import kotlin.math.roundToInt
 
 /** Compact queue HUD. Codepoints and private font names are a wire contract with plugin-match. */
 internal object QueueFont {
-    const val WIDTH = 160
-    private const val HEIGHT = 6
-    private const val DEEP = 0x181D20
-    private const val SURFACE = 0x272E32
-    private const val PRIMARY = 0xF3F0EA
-    private const val SECONDARY = 0xC1B9AA
-    private const val ENERGY = 0x67D9EC
-    private val energyShade = mix(SURFACE, ENERGY, .45)
+    const val WIDTH = 184
+    private const val HEIGHT = 19
     private val resources by lazy { create() }
 
     fun textures(): Map<String, ByteArray> = resources.first
 
     fun fonts(): Map<String, String> = resources.second
 
-    fun entries(): List<PackEntry> =
-        fonts().map { (name, json) -> PackEntry.text("assets/grounds/font/$name", json) } +
+    const val SOCIAL_ICON = "menu/v4_current_icon_social.png"
+
+    fun entries(socialIcon: ByteArray): List<PackEntry> {
+        val people = ImageIO.read(ByteArrayInputStream(socialIcon))
+        val fadedIcons =
+            (0 until 24).map { level ->
+                val file = "queue_fade_%02d_people.png".format(Locale.ROOT, level)
+                PackEntry.bytes("assets/grounds/textures/font/$file", png(fade(people, level)))
+            }
+        return fadedIcons +
+            fonts().map { (name, json) -> PackEntry.text("assets/grounds/font/$name", json) } +
             textures().map { (name, bytes) ->
                 PackEntry.bytes("assets/grounds/textures/font/$name", bytes)
             }
+    }
 
     private fun create(): Pair<Map<String, ByteArray>, Map<String, String>> {
         val source = linkedMapOf<String, BufferedImage>()
         val glyphs = linkedMapOf<Int, String>()
-        repeat(24) { frame ->
-            val name = "search_%02d".format(Locale.ROOT, frame)
-            source[name] = rail(frame)
-            glyphs[0xE700 + frame] = name
-        }
-        source["found"] = rail(null)
-        glyphs[0xE720] = "found"
-        repeat(2) { frame ->
-            val name = "preparing_$frame"
-            source[name] = rail(null)
-            glyphs[0xE721 + frame] = name
-        }
-        source["people"] = people()
-        glyphs[0xE730] = "people"
+        source["dots"] =
+            BufferedImage(15, 3, BufferedImage.TYPE_INT_ARGB).apply {
+                for (x in 0..14) if (x % 6 < 3) for (y in 0..2) setRGB(x, y, 0xffeb961f.toInt())
+            }
+        glyphs[0xE731] = "dots"
         val atlases =
             QueueFontSources.atlases.associateWith { atlas ->
                 val bytes =
@@ -64,6 +59,7 @@ internal object QueueFont {
         val textures = linkedMapOf<String, ByteArray>()
         val fonts = linkedMapOf<String, String>()
         source.forEach { (name, image) -> textures["queue_$name.png"] = png(image) }
+        textures["queue_card.png"] = png(card())
         fonts["queue.json"] = font(glyphs, null)
         repeat(25) { level ->
             val prefix = "queue_fade_%02d".format(Locale.ROOT, level)
@@ -90,12 +86,16 @@ internal object QueueFont {
         }
         val providers =
             mutableListOf("""{"type":"space","advances":{${advances.joinToString(",")}}}""")
+        val people = if (level == null || level == 24) SOCIAL_ICON else "${prefix}_people.png"
+        providers +=
+            """{"type":"bitmap","file":"grounds:font/$people","height":10,"ascent":7,"chars":["${u(0xE730)}"]}"""
         glyphs.forEach { (code, name) ->
-            val height = if (name == "people") 7 else HEIGHT
-            val ascent = if (name == "people") 7 else -3
             providers +=
-                """{"type":"bitmap","file":"grounds:font/${prefix}_$name.png","height":$height,"ascent":$ascent,"chars":["${u(code)}"]}"""
+                """{"type":"bitmap","file":"grounds:font/${prefix}_$name.png","height":3,"ascent":3,"chars":["${u(code)}"]}"""
         }
+        if (level == null)
+            providers +=
+                """{"type":"bitmap","file":"grounds:font/queue_card.png","height":$HEIGHT,"ascent":11,"chars":["${u(0xE760)}"]}"""
         if (level != null)
             QueueFontSources.atlases.forEach { atlas ->
                 val rows =
@@ -103,60 +103,21 @@ internal object QueueFont {
                         "\"" + row.map { u(it.code) }.joinToString("") + "\""
                     }
                 providers +=
-                    """{"type":"bitmap","file":"grounds:font/${prefix}_${atlas.file}","height":${atlas.height},"ascent":${atlas.ascent},"chars":[$rows]}"""
+                    """{"type":"bitmap","file":"grounds:font/${prefix}_${atlas.file}","height":${atlas.height},"ascent":${atlas.ascent - 2},"chars":[$rows]}"""
             }
         providers += """{"type":"reference","id":"minecraft:default"}"""
         return """{"providers":[${providers.joinToString(",")}]}"""
     }
 
-    private fun rail(frame: Int?): BufferedImage {
+    // Match the sidebar's four-pixel corners. Bitmap glyphs use fixed opacity.
+    private fun card(): BufferedImage {
         val image = BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_ARGB)
-        for (y in 0..4) for (x in 0 until WIDTH) {
-            val cap = minOf(x, WIDTH - 1 - x, 3)
-            val color =
-                when {
-                    (y == 0 || y == 4) && cap == 0 -> null
-                    y == 0 || y == 4 || cap == 0 -> DEEP
-                    (y == 1 || y == 3) && cap in 1..2 -> SECONDARY
-                    else -> SURFACE
-                }
-            if (color != null) image.setRGB(x, y, color or (0xff shl 24))
+        for (x in 0 until WIDTH) for (y in 0 until HEIGHT) {
+            val dx = (3.5 - minOf(x, WIDTH - 1 - x)).coerceAtLeast(0.0)
+            val dy = (3.5 - minOf(y, HEIGHT - 1 - y)).coerceAtLeast(0.0)
+            val coverage = (4.5 - kotlin.math.hypot(dx, dy)).coerceIn(0.0, 1.0)
+            image.setRGB(x, y, (128 * coverage).roundToInt() shl 24)
         }
-        if (frame == null) {
-            for ((y, color) in listOf(1 to PRIMARY, 2 to ENERGY, 3 to energyShade)) for (x in
-                3..156) image.setRGB(x, y, color or (0xff shl 24))
-        } else {
-            val pos = 3 + (frame / 23.0 * 138).roundToInt()
-            for (x in pos..pos + 15) image.setRGB(x, 2, energyShade or (0xff shl 24))
-            for (x in pos + 5..pos + 11) image.setRGB(x, 2, ENERGY or (0xff shl 24))
-            for (x in pos + 8..pos + 9) image.setRGB(x, 2, PRIMARY or (0xff shl 24))
-        }
-        for ((x, y, color) in
-            listOf(
-                Triple(1, 2, PRIMARY),
-                Triple(2, 2, ENERGY),
-                Triple(2, 1, energyShade),
-                Triple(2, 3, energyShade),
-            )) {
-            image.setRGB(x, y, color or (0xff shl 24))
-            image.setRGB(WIDTH - 1 - x, y, color or (0xff shl 24))
-        }
-        return image
-    }
-
-    private fun people(): BufferedImage {
-        val image = BufferedImage(7, 7, BufferedImage.TYPE_INT_ARGB)
-        for ((left, top, right, bottom) in
-            listOf(
-                listOf(1, 0, 2, 1),
-                listOf(4, 1, 5, 2),
-                listOf(0, 3, 3, 5),
-                listOf(4, 4, 6, 6),
-            )) for (x in left..right) for (y in top..bottom) image.setRGB(
-            x,
-            y,
-            SECONDARY or (0xff shl 24),
-        )
         return image
     }
 
@@ -170,15 +131,6 @@ internal object QueueFont {
         }
         return result
     }
-
-    private fun mix(first: Int, second: Int, weight: Double): Int =
-        listOf(16, 8, 0).fold(0) { result, shift ->
-            val channel =
-                (((first ushr shift) and 255) * (1 - weight) +
-                        ((second ushr shift) and 255) * weight)
-                    .roundToInt()
-            result or (channel shl shift)
-        }
 
     private fun u(code: Int) = "\\u%04X".format(Locale.ROOT, code)
 
